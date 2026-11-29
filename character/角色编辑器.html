@@ -279,9 +279,12 @@
     </section>
     <section>
         <h2>经历的时间线</h2>
-        <div class="list-head"><button class="mini" @click="add('timeline')">+ 添加</button></div>
+        <div class="list-head">
+            <span class="lbl">共 {{ character.timeline.length }} 条</span>
+            <button class="mini" @click="add('timeline')">+ 末尾添加</button>
+        </div>
         <div v-if="!character.timeline.length" class="empty">暂无。</div>
-        <div v-for="(t,i) in character.timeline" :key="'tl'+i" class="list-item" style="grid-template-columns: auto 1fr 2fr auto auto auto;">
+        <div v-for="(t,i) in character.timeline" :key="'tl'+i" class="list-item" style="grid-template-columns: auto 1fr 2fr auto auto auto auto;">
             <select v-model="t.type" style="border:1px solid #cbd5d4; border-radius:3px; padding:5px 7px; font-size:13px;">
                 <option value="start">开始</option>
                 <option value="event">事件</option>
@@ -291,6 +294,7 @@
             <input v-model="t.event" placeholder="事件">
             <button class="mini" @click="moveUp('timeline', i)" :disabled="i === 0" title="上移">↑</button>
             <button class="mini" @click="moveDown('timeline', i)" :disabled="i === character.timeline.length - 1" title="下移">↓</button>
+            <button class="mini" @click="insertAfter('timeline', i)" title="在下方插入">➕</button>
             <button class="mini" @click="remove('timeline', i)">删</button>
         </div>
     </section>
@@ -478,6 +482,19 @@ createApp({
             const arr = this.character[field];
             if (i >= arr.length - 1) return;
             const tmp = arr[i]; arr[i] = arr[i + 1]; arr[i + 1] = tmp;
+        },
+        insertAfter(field, i) {
+            const shapes = {
+                training: { name: '', effect: '' },
+                carriedItems: { name: '', detail: '' },
+                armorItems: { name: '', detail: '' },
+                weapons: { name: '', skill: '', damage: '', armorPiercing: '', range: '' },
+                relationships: { name: '', description: '', value: '', isDG: false },
+                permanentConditions: { name: '' },
+                timeline: { type: 'event', time: '', event: '' }
+            };
+            const arr = this.character[field];
+            arr.splice(i + 1, 0, Object.assign({}, shapes[field] || {}));
         },
         addMentalIllness() { this.character.background.mentalIllnesses.push(''); },
         removeMentalIllness(i) { this.character.background.mentalIllnesses.splice(i, 1); },
