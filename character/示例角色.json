@@ -94,6 +94,8 @@
     { "name": "旧伤" }
   ],
   "timeline": [
-    { "time": "2015.08", "event": "加入组织" }
+    { "type": "start", "time": "2015.08", "event": "加入组织" },
+    { "type": "event", "time": "2016.03", "event": "第一次任务" },
+    { "type": "end", "time": "2017.01", "event": "调任" }
   ]
 }

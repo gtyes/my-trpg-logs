@@ -281,10 +281,13 @@
         <h2>经历的时间线</h2>
         <div class="list-head"><button class="mini" @click="add('timeline')">+ 添加</button></div>
         <div v-if="!character.timeline.length" class="empty">暂无。</div>
-        <div v-for="(t,i) in character.timeline" :key="'tl'+i" class="list-item" style="grid-template-columns: 1fr auto 1fr 2fr auto;">
-            <input v-model="t.time" placeholder="起始时间">
-            <span style="color:#7b8794; font-size:12px;">至</span>
-            <input v-model="t.endTime" placeholder="结束时间">
+        <div v-for="(t,i) in character.timeline" :key="'tl'+i" class="list-item" style="grid-template-columns: auto 1fr 2fr auto;">
+            <select v-model="t.type" style="border:1px solid #cbd5d4; border-radius:3px; padding:5px 7px; font-size:13px;">
+                <option value="start">开始</option>
+                <option value="event">事件</option>
+                <option value="end">结束</option>
+            </select>
+            <input v-model="t.time" placeholder="时间">
             <input v-model="t.event" placeholder="事件">
             <button class="mini" @click="remove('timeline', i)">删</button>
         </div>
@@ -422,8 +425,8 @@ function normalizeCharacter(d) {
         base[f] = Array.isArray(d[f]) ? d[f] : [];
     });
     base.timeline = (Array.isArray(d.timeline) ? d.timeline : []).map(t => ({
+        type: (t && (t.type === 'start' || t.type === 'end' || t.type === 'event')) ? t.type : 'event',
         time: (t && t.time) || '',
-        endTime: (t && t.endTime) || '',
         event: (t && t.event) || ''
     }));
     base.weapons = (Array.isArray(d.weapons) ? d.weapons : []).map(w => ({
@@ -459,7 +462,7 @@ createApp({
                 weapons: { name: '', skill: '', damage: '', armorPiercing: '', range: '' },
                 relationships: { name: '', description: '', value: '', isDG: false },
                 permanentConditions: { name: '' },
-                timeline: { time: '', endTime: '', event: '' }
+                timeline: { type: 'event', time: '', event: '' }
             };
             this.character[field].push(Object.assign({}, shapes[field] || {}));
         },
