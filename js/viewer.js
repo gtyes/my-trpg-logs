@@ -2649,19 +2649,28 @@
             }
             el.innerHTML = list.map(c => {
                 const v = c.variable || {};
-                const pick = (obj, k) => (obj && obj[k] && obj[k].value != null && obj[k].value !== '') ? obj[k].value : '—';
-                const bp = (v.breakingPoint != null && v.breakingPoint !== '') ? v.breakingPoint : '—';
                 const avatarImg = c.avatar
                     ? '<img src="' + escapeHtml(c.avatar) + '" alt="">'
                     : escapeHtml((c.name || c.code || '角').charAt(0));
+                const makeBar = (obj, abbr) => {
+                    const cur = Number(obj && obj.value);
+                    const max = Number(obj && obj.max);
+                    if (!obj || cur == null || cur === '' || max == null || max === '' || max <= 0) return '';
+                    const pct = Math.min(100, Math.max(0, cur / max * 100));
+                    return '<span class="stat-bar-row">' +
+                        '<span class="stat-bar-lbl">' + abbr + '</span>' +
+                        '<span class="stat-bar"><span class="stat-bar-fill" style="width:' + pct + '%"></span></span>' +
+                        '<span class="stat-bar-num">' + cur + '/' + max + '</span>' +
+                    '</span>';
+                };
+                const hpBar = makeBar(v.hp, 'HP');
+                const wpBar = makeBar(v.wp, 'WP');
+                const sanBar = makeBar(v.san, 'SAN');
+                const bp = (v.breakingPoint != null && v.breakingPoint !== '') ? escapeHtml(v.breakingPoint) : '—';
                 return '<div class="char-status-item">' +
                     '<span class="avatar">' + avatarImg + '</span>' +
-                    '<span class="vals">' +
-                        '<span><i class="lbl">HP</i>' + escapeHtml(pick(v, 'hp')) + '</span>' +
-                        '<span><i class="lbl">WP</i>' + escapeHtml(pick(v, 'wp')) + '</span>' +
-                        '<span><i class="lbl">SAN</i>' + escapeHtml(pick(v, 'san')) + '</span>' +
-                        '<span><i class="lbl">崩</i>' + escapeHtml(bp) + '</span>' +
-                    '</span>' +
+                    '<span class="stat-bars">' + hpBar + wpBar + sanBar + '</span>' +
+                    '<span class="stat-bp">BP ' + bp + '</span>' +
                 '</div>';
             }).join('');
         }
