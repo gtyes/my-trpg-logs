@@ -1,4 +1,4 @@
-* {
+﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -896,31 +896,34 @@
             flex: 1;
             min-width: 0;
         }
-        .char-status-item .stat-bar {
-            font-family: 'Consolas', monospace;
-        }
+        .char-status-item .stat-bar { margin-bottom: 4px; font-family: 'Consolas', monospace; }
         .char-status-item .stat-bar .bar-label {
             display: flex;
             justify-content: space-between;
             font-size: 13px;
-            color: rgba(255,255,255,0.85);
+            color: #a8cbb8;
             text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
         }
         .char-status-item .stat-bar .bar-track {
             position: relative;
             height: 8px;
-            background: rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.25);
-            border-radius: 4px;
+            background: #0a120e;
+            border: 1px solid #1f4d3a;
             margin-top: 3px;
             overflow: hidden;
         }
         .char-status-item .stat-bar .bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.6));
-            border-radius: 3px;
+            background: linear-gradient(90deg, #00ff88, #22c55e);
             transition: width 0.3s ease;
         }
+        .char-status-item .stat-bar-bp .bar-fill {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+        }
+        .char-status-item .stat-bar-bp .bar-label span:first-child {
+            color: #ef4444;
+        }
+
 
         .char-panel {
             position: absolute;

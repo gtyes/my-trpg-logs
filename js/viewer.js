@@ -1,4 +1,4 @@
-// 全局变量
+﻿// 全局变量
         let vnBgmEvents = [];
         let vnBackgroundEvents = [];
         let vnForegroundEvents = [];
@@ -2665,9 +2665,12 @@
                 const hpBar = makeBar(v.hp, 'HP');
                 const wpBar = makeBar(v.wp, 'WP');
                 const sanBar = makeBar(v.san, 'SAN');
+                const sanMax = Number((v.san && v.san.max)) || 0;
+                const bpPct = sanMax > 0 ? Math.min(100, Math.max(0, Number(v.breakingPoint) / sanMax * 100)) : 0;
                 const bpVal = (v.breakingPoint != null && v.breakingPoint !== '') ? escapeHtml(v.breakingPoint) : '—';
-                const bpRow = '<div class="stat-bar" style="border-bottom:none">' +
+                const bpRow = '<div class="stat-bar stat-bar-bp">' +
                     '<div class="bar-label"><span>BP</span><span style="color:#ef4444;font-weight:700">' + bpVal + '</span></div>' +
+                    '<div class="bar-track"><div class="bar-fill" style="width:' + bpPct + '%"></div></div>' +
                 '</div>';
                 return '<div class="char-status-item">' +
                     '<span class="avatar">' + avatarImg + '</span>' +
