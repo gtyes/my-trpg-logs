@@ -588,9 +588,6 @@
             font-family: 'Consolas, Monaco, monospace';
             font-size: 1em;
         }
-        /* ========== 全屏时锁定对话框高度为像素值，不跟随 vh 变化 ========== */
-        .vn-overlay.vn-fullscreen { --vn-dialog-height: var(--vn-dialog-height-px, 160px); }
-
         /* ========== 对话阅读模式 ========== */
         .vn-overlay {
             display: none;
@@ -599,8 +596,7 @@
             z-index: 2000;
             overflow: hidden;
             background: #111;
-            /* 桌面端：固定像素，不再随窗口 vh 变 */
-            --vn-dialog-height: 160px;
+            --vn-dialog-height: 235px;
         }
 
         .vn-overlay.show {
@@ -693,7 +689,7 @@
         .vn-dialog-area {
             position: absolute;
             left: 50%;
-            bottom: 30px;       /* 固定像素，按钮区和屏幕底之间留一条缝 */
+            bottom: 50px;
             transform: translateX(-50%);
             width: min(1180px, 92vw);
             z-index: 2;
@@ -2210,26 +2206,27 @@
             opacity: 1;
         }
 
-        /* ===== 手机横屏对话模式（高度只有 340~400px，空间极宝贵）===== */
+        /* ===== 手机横屏对话模式 ===== */
         @media (max-width: 1024px) and (orientation: landscape) {
             .vn-dialog-area {
-                bottom: 2vh;       /* 横屏高度极小，2vh ≈ 7.5px，刚好一条缝 */
-                width: min(72vw, 860px);
+                bottom: 34px;
+                width: calc(100vw - 256px);
+                max-width: calc(100vw - 256px);
                 left: 50%;
                 transform: translateX(-50%);
             }
 
             .vn-overlay {
-                --vn-dialog-height: 20vh;  /* 横屏对话框 20vh，比 18vh 多一点呼吸 */
+                --vn-dialog-height: 34vh;
             }
 
             .vn-dialog {
-                padding: 8px 14px 14px;
+                padding: 8px 14px 16px;
             }
 
             .vn-name {
                 font-size: 15px;
-                margin-bottom: 2px;
+                margin-bottom: 3px;
             }
 
             .vn-overlay.vn-theme-theater .vn-name {
@@ -2237,21 +2234,16 @@
             }
 
             .vn-text {
-                font-size: 13px;
-                line-height: 1.4;
+                font-size: 14px;
+                line-height: 1.45;
             }
 
-            /* 立绘恢复合理值：36vh 在 375px 屏 ≈ 135px */
             .vn-portrait-slot {
-                height: min(36vh, 240px);
+                height: 42vh;
             }
 
-            /* 横屏空间太小，topbar 必须向上长（base 是向下长，会被推出屏幕）*/
             .vn-topbar {
-                top: auto;
-                bottom: 100%;
-                right: 0;
-                margin-bottom: 4px;
+                top: calc(100% + 4px);
                 gap: 4px;
             }
 
