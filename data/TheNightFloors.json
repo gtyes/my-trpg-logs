@@ -459906,7 +459906,15 @@
     }
   },
   "openingVideo": null,
-  "bgmEvents": [],
+  "bgmEvents": [
+    {
+      "id": "bgm-event-1795992406081",
+      "messageId": "msg-1",
+      "position": 1,
+      "messageIndex": 1,
+      "url": "audio/dusted.mp3"
+    }
+  ],
   "sfxEvents": [],
   "backgroundEvents": [
     {
@@ -461181,7 +461189,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-11-29T22:30:33.948Z",
+    "exportedAt": "2026-11-29T22:46:50.785Z",
     "totalMessages": 14789,
     "version": "8.0",
     "features": [
