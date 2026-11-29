@@ -2216,7 +2216,7 @@
             }
 
             .vn-overlay {
-                --vn-dialog-height: 34vh;
+                --vn-dialog-height: 28vh;
             }
 
             .vn-dialog {
@@ -2238,7 +2238,7 @@
             }
 
             .vn-portrait-slot {
-                height: 42vh;
+                height: 50vh;
             }
 
             .vn-topbar {

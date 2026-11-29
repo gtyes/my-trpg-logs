@@ -2494,6 +2494,7 @@
         // ===== 角色档案展示面板 =====
         let charListData = [];
         let charCurrentIndex = -1;
+        let charLogNameMap = new Map();   // 日志角色名（勾选列表里的 name）→ 角色对象
 
         const CHAR_ATTRIBUTES = [
             { key: 'str', name: '力量', abbr: 'STR' },
@@ -2573,27 +2574,32 @@
                 if (charCurrentIndex < 0 || charCurrentIndex >= charListData.length) selectChar(0);
                 return;
             }
-            const files = getLogCharacterFiles();
-            if (!files.length) {
+            const entries = getLogCharacterEntries();
+            if (!entries.length) {
                 document.getElementById('charList').innerHTML =
                     '<div class="char-list-empty">本日志未配置角色信息。</div>';
                 document.getElementById('charCard').innerHTML = '';
                 return;
             }
             const list = [];
+            charLogNameMap = new Map();
             try {
-                for (const f of files) {
-                    const name = String(f).trim();
-                    if (!name) continue;
+                for (const entry of entries) {
+                    const file = entry.file;
+                    if (!file) continue;
                     try {
-                        const res = await fetch('character/' + encodeURIComponent(name), { cache: 'no-store' });
+                        const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
                         if (!res.ok) continue;
                         const data = await res.json();
-                        if (data && typeof data === 'object' && !Array.isArray(data)) list.push(data);
+                        if (data && typeof data === 'object' && !Array.isArray(data)) {
+                            list.push(data);
+                            if (entry.name) charLogNameMap.set(entry.name, data);
+                        }
                     } catch (e) { /* 跳过单个文件读取失败 */ }
                 }
             } catch (e) { /* ignore */ }
             charListData = list;
+            applyVariableChanges();
             renderCharList();
             if (charListData.length) selectChar(0);
         }
@@ -2610,6 +2616,52 @@
                 .map(c => (typeof c === 'string' ? c : (c.file || '')))
                 .map(f => String(f).trim())
                 .filter(Boolean);
+        }
+
+        function getLogCharacterEntries() {
+            const chars = (logData && Array.isArray(logData.characters)) ? logData.characters : [];
+            return chars
+                .filter(c => c && c.enabled !== false)
+                .map(c => (typeof c === 'string'
+                    ? { name: '', file: c }
+                    : { name: String(c.name || '').trim(), file: String(c.file || '').trim() }))
+                .filter(e => e.file);
+        }
+
+        function findCharacterByName(name) {
+            const key = String(name || '').trim();
+            if (!key) return null;
+            if (charLogNameMap.has(key)) return charLogNameMap.get(key);
+            for (const [logName, char] of charLogNameMap) {
+                if (logName.startsWith(key) || key.startsWith(logName)
+                    || logName.includes(key) || key.includes(logName)) {
+                    return char;
+                }
+            }
+            return null;
+        }
+
+        function applyVariableChanges() {
+            const logs = (logData && Array.isArray(logData.logs)) ? logData.logs : [];
+            if (!logs.length || !charListData.length) return;
+            const statKey = { HP: 'hp', WP: 'wp', SAN: 'san' };
+            const re = /\[\s*([^\]\[]+?)\s*\]\s*(HP|WP|SAN)\s*[:：]\s*(\d+)\s*→\s*(\d+)/gi;
+            for (const msg of logs) {
+                if (!msg || msg.isChapter) continue;
+                const text = String(msg.text || '');
+                re.lastIndex = 0;
+                let m;
+                while ((m = re.exec(text)) !== null) {
+                    const name = m[1].trim();
+                    const key = statKey[(m[2] || '').toUpperCase()];
+                    const newVal = Number(m[4]);
+                    if (!key || !Number.isFinite(newVal)) continue;
+                    const char = findCharacterByName(name);
+                    if (char && char.variable && char.variable[key]) {
+                        char.variable[key].value = newVal;
+                    }
+                }
+            }
         }
 
         function updateCharButton() {
@@ -2884,6 +2936,10 @@
                 
                 logData = await response.json();
                 console.log('日志数据加载成功，消息数:', (logData.logs || []).length);
+                // 角色档案：换日志时清空缓存，重新加载并重新计算 HP/WP/SAN 变化
+                charListData = [];
+                charCurrentIndex = -1;
+                charLogNameMap = new Map();
                 initVnTheme();
                 applyVnOrnament();
                 applyVnDialogBackground();
