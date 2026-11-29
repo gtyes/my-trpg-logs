@@ -896,32 +896,54 @@
             flex: 1;
             min-width: 0;
         }
-        .char-status-item .stat-bar { margin-bottom: 4px; font-family: 'Consolas', monospace; }
+        .char-status-item .stat-bar { margin-bottom: 6px; font-family: 'Consolas', monospace; }
         .char-status-item .stat-bar .bar-label {
             display: flex;
             justify-content: space-between;
             font-size: 13px;
-            color: #a8cbb8;
+            color: rgba(255,255,255,0.9);
             text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
         }
         .char-status-item .stat-bar .bar-track {
             position: relative;
             height: 8px;
-            background: #0a120e;
-            border: 1px solid #1f4d3a;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.3);
             margin-top: 3px;
-            overflow: hidden;
+            overflow: visible;
         }
         .char-status-item .stat-bar .bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #00ff88, #22c55e);
-            transition: width 0.3s ease;
+            background: #ffffff;
         }
-        .char-status-item .stat-bar-bp .bar-fill {
-            background: linear-gradient(90deg, #dc2626, #ef4444);
+        .char-status-item .stat-bar-san { padding-bottom: 28px; }
+        .char-status-item .stat-bar .bar-bp-line {
+            position: absolute;
+            top: -3px; bottom: -3px;
+            width: 2px;
+            background: #ffffff;
         }
-        .char-status-item .stat-bar-bp .bar-label span:first-child {
+        .char-status-item .stat-bp-marker {
+            position: absolute;
+            bottom: 0;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        .char-status-item .stat-bp-tri {
+            color: #ffffff;
+            font-size: 10px;
+            line-height: 1;
+        }
+        .char-status-item .stat-bp-label {
+            color: rgba(255,255,255,0.85);
+            font-size: 11px;
+            white-space: nowrap;
+            margin-top: 2px;
+            text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+        .char-status-item .stat-bp-label .bp-num {
             color: #ef4444;
+            font-weight: 700;
         }
 
 
