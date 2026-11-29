@@ -1240,7 +1240,7 @@
             .char-card-cols { grid-template-columns: 1fr; gap: 0; }
             .char-attr-panel { padding: 0; border-left: none; gap: 5px; }
             .char-attr-row { font-size: 13px; }
-            .char-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 6px; }
+            .char-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
             .char-skill-grid { grid-template-columns: 1fr 1fr; column-gap: 8px; }
             .char-stat { padding: 6px 8px; font-size: 12px; }
             .char-stat .v { font-size: 15px; }
