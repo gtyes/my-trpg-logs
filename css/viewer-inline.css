@@ -910,6 +910,7 @@
             font-size: 16px;
         }
         .char-status-item .stat-bar {
+            display: inline-block;     /* ← span 默认 inline，flex:1 对它无效！加这个才能撑满 */
             position: relative;
             flex: 1;
             min-width: 0;

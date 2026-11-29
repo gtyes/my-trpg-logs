@@ -2666,11 +2666,14 @@
                 const hpBar = makeBar(v.hp, 'HP');
                 const wpBar = makeBar(v.wp, 'WP');
                 const sanBar = makeBar(v.san, 'SAN');
-                const bp = (v.breakingPoint != null && v.breakingPoint !== '') ? escapeHtml(v.breakingPoint) : '—';
+                const bpVal = (v.breakingPoint != null && v.breakingPoint !== '') ? escapeHtml(v.breakingPoint) : '—';
+                const bpRow = '<span class="stat-bar-row">' +
+                    '<span class="stat-bar-lbl" style="color:rgba(255,255,255,0.9)">BP</span>' +
+                    '<span class="stat-bar-num" style="color:#ef4444; font-weight:700">' + bpVal + '</span>' +
+                '</span>';
                 return '<div class="char-status-item">' +
                     '<span class="avatar">' + avatarImg + '</span>' +
-                    '<span class="stat-bars">' + hpBar + wpBar + sanBar + '</span>' +
-                    '<span class="stat-bp">BP ' + bp + '</span>' +
+                    '<span class="stat-bars">' + hpBar + wpBar + sanBar + bpRow + '</span>' +
                 '</div>';
             }).join('');
         }
