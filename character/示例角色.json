@@ -4,6 +4,7 @@
   "avatar": "",
   "gender": "男",
   "department": "外勤组",
+  "occupation": "特工",
   "attributes": {
     "str": { "value": "50", "note": "" },
     "con": { "value": "55", "note": "" },
@@ -67,7 +68,9 @@
   },
   "background": {
     "appearance": "中等身材，短发。",
-    "motivations": ["查清真相。"],
+    "motivations": [
+      { "text": "查清真相。", "struck": false }
+    ],
     "mentalIllnesses": ["轻微失眠"],
     "story": "示例角色背景故事。"
   },
@@ -88,7 +91,7 @@
     { "name": "上级", "description": "直属长官", "value": "25", "isDG": true }
   ],
   "permanentConditions": [
-    { "name": "旧伤", "detail": "左腿旧伤" }
+    { "name": "旧伤" }
   ],
   "timeline": [
     { "time": "2015.08", "event": "加入组织" }
