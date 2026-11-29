@@ -1,4 +1,4 @@
-﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -2180,27 +2180,28 @@
             opacity: 1;
         }
 
-        /* ===== 手机横屏时的对话模式尺寸适配 ===== */
+        /* ===== 手机横屏对话模式（高度只有 340~400px，空间极宝贵）===== */
         @media (max-width: 1024px) and (orientation: landscape) {
+            /* 整体往上推 10vh，留出呼吸空间，避免底部 overflow */
             .vn-dialog-area {
-                bottom: 2vh;        /* 横屏高度非常小，尽量贴底 */
-                width: min(70vw, 820px);
+                bottom: 10vh;
+                width: min(72vw, 860px);
                 left: 50%;
                 transform: translateX(-50%);
             }
 
-            /* 横屏对话框高度从 20vh 降到 16vh，避免撑爆小屏幕 */
+            /* 对话框 18vh：375px 屏 ≈ 67px，比之前 16vh(60px) 多 7px 内容区 */
             .vn-overlay {
-                --vn-dialog-height: 16vh;
+                --vn-dialog-height: 18vh;
             }
 
             .vn-dialog {
-                padding: 8px 14px 14px;
+                padding: 8px 14px 12px;
             }
 
             .vn-name {
                 font-size: 15px;
-                margin-bottom: 3px;
+                margin-bottom: 2px;
             }
 
             .vn-overlay.vn-theme-theater .vn-name {
@@ -2208,23 +2209,30 @@
             }
 
             .vn-text {
-                font-size: 13px;     /* 横屏再小一号 */
+                font-size: 13px;
                 line-height: 1.4;
             }
 
-            /* 立绘也跟着缩，否则 52vh 默认值会把对话框顶飞 */
+            /* 立绘缩到 28vh，确保 portrait + dialog + bottom 三者总和不超视口 */
             .vn-portrait-slot {
-                height: min(36vh, 240px);
+                height: min(28vh, 180px);
             }
 
+            /* 关键修复：横屏把 topbar 从「dialog 下方」移到「dialog 上方」
+               之前 topbar 在 dialog 底部往下长，375px 屏上会被推出视口外消失
+               现在 bottom:100% 让它贴着 dialog 上缘往上，落在 portrait 区域内 */
             .vn-topbar {
-                top: calc(100% + 4px);
+                top: auto;              /* 抵消 base 的 top: calc(100%+8px) */
+                bottom: 100%;           /* 锚定在 dialog-area 上边缘 */
+                right: 0;
+                margin-bottom: 4px;     /* 和 dialog 顶边留一点点间隙 */
                 gap: 4px;
             }
 
             .vn-btn {
-                padding: 6px 8px;
+                padding: 5px 8px;
                 font-size: 11px;
+                white-space: nowrap;
             }
 
             .vn-hint {
