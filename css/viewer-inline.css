@@ -39,8 +39,10 @@
             position: fixed;
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 100vh;
+            right: 0;
+            bottom: 0;
+            width: auto;
+            height: auto;
 
             background-color: #111;
             background-size: cover;
@@ -1541,7 +1543,7 @@
         .vn-overlay.vn-log-open .vn-chapter-card,
         .vn-overlay.vn-log-open .vn-extend-image-overlay {
             left: 2.5vw;
-            right: calc(25% + 2.5vw);
+            right: calc(25vw + 2.5vw);
         }
 
         .vn-overlay.vn-log-open .vn-dialog-area {
@@ -2183,7 +2185,7 @@
             }
 
             .vn-overlay {
-                --vn-dialog-height: 30vh;   /* ★ 对话框高度调低 */
+                --vn-dialog-height: 20vh;   /* ★ 对话框高度调低 */
             }
 
             .vn-dialog {
