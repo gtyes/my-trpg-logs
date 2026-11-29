@@ -5132,17 +5132,14 @@
         }
 
         function renderRadar(attrs) {
+            const MAX = 20;
             const values = CHAR_ATTRIBUTES.map(a => {
                 const v = Number((attrs[a.key] || {}).value) || 0;
-                return Math.min(100, Math.max(0, v));
+                return Math.min(MAX, Math.max(0, v));
             });
-            const cx = 105, cy = 105, r = 74;
+            const cx = 115, cy = 115, r = 76;
             const n = values.length;
             const angles = values.map((_, i) => -Math.PI / 2 + i * 2 * Math.PI / n);
-            const pt = (i, radius) => {
-                const a = angles[i];
-                return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
-            };
             const poly = (radius) => angles.map((a) =>
                 (cx + radius * Math.cos(a)).toFixed(1) + ',' + (cy + radius * Math.sin(a)).toFixed(1)
             ).join(' ');
@@ -5151,29 +5148,35 @@
             [25, 50, 75, 100].forEach(pct => {
                 s += '<polygon points="' + poly(r * pct / 100) + '" fill="none" stroke="rgba(34,197,94,0.15)" stroke-width="1"/>';
             });
-            angles.forEach((a, i) => {
-                const [x, y] = pt(i, r);
-                s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(34,197,94,0.2)" stroke-width="1"/>';
+            angles.forEach((a) => {
+                s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r * Math.cos(a)).toFixed(1) + '" y2="' + (cy + r * Math.sin(a)).toFixed(1) + '" stroke="rgba(34,197,94,0.2)" stroke-width="1"/>';
             });
-            s += '<polygon points="' + poly(r * values[0] / 100) + '" fill="none" stroke="transparent"/>';
             const valPts = values.map((v, i) => {
-                const rr = r * v / 100;
+                const rr = r * v / MAX;
                 const a = angles[i];
                 return (cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1);
             }).join(' ');
             s += '<polygon points="' + valPts + '" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="1.5"/>';
             values.forEach((v, i) => {
-                const rr = r * v / 100;
+                const rr = r * v / MAX;
                 const a = angles[i];
-                s += '<circle cx="' + (cx + rr * Math.cos(a)).toFixed(1) + '" cy="' + (cy + rr * Math.sin(a)).toFixed(1) + '" r="2.5" fill="#22c55e"/>';
+                const x = cx + rr * Math.cos(a);
+                const y = cy + rr * Math.sin(a);
+                s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.5" fill="#22c55e"/>';
+                const lx = cx + (rr + 13) * Math.cos(a);
+                const ly = cy + (rr + 13) * Math.sin(a);
+                s += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" fill="#d5f0e2" font-size="10" text-anchor="middle" dominant-baseline="middle">' + v + '</text>';
             });
             angles.forEach((a, i) => {
-                const rr = r + 16;
+                const rr = r + 24;
                 const x = (cx + rr * Math.cos(a)).toFixed(1);
                 const y = (cy + rr * Math.sin(a)).toFixed(1);
-                s += '<text x="' + x + '" y="' + y + '" fill="#8fbfa4" font-size="11" text-anchor="middle" dominant-baseline="middle">' + escapeHtml(CHAR_ATTRIBUTES[i].name) + '</text>';
+                s += '<text x="' + x + '" y="' + y + '" fill="#8fbfa4" font-size="11" text-anchor="middle">' +
+                    '<tspan x="' + x + '" dy="-7">' + escapeHtml(CHAR_ATTRIBUTES[i].name) + '</tspan>' +
+                    '<tspan x="' + x + '" dy="13" font-size="9" fill="#5c8a74">' + CHAR_ATTRIBUTES[i].abbr + '</tspan>' +
+                '</text>';
             });
-            return '<svg class="char-radar" viewBox="0 0 210 210" aria-label="属性雷达图">' + s + '</svg>';
+            return '<svg class="char-radar" viewBox="0 0 230 230" aria-label="属性雷达图">' + s + '</svg>';
         }
 
         function renderTimeline(items) {
@@ -5202,8 +5205,11 @@
             const fact = (label, val) => (val ? '<div class="char-fact"><span class="lbl">' + escapeHtml(label) + '</span><span>' + escapeHtml(val) + '</span></div>' : '');
             const attrRows = CHAR_ATTRIBUTES.map(a => {
                 const d = attrs[a.key] || {};
-                const note = d.note ? ' <span class="char-note">' + escapeHtml(d.note) + '</span>' : '';
-                return '<div class="char-attr-row"><span class="k">' + escapeHtml(a.name) + '</span><span class="v">' + escapeHtml(d.value == null ? '' : d.value) + note + '</span></div>';
+                return '<div class="char-attr-row">' +
+                    '<span class="k">' + escapeHtml(a.name) + '</span>' +
+                    '<span class="v">' + escapeHtml(d.value == null ? '' : d.value) + '</span>' +
+                    '<span class="note">' + (d.note ? escapeHtml(d.note) : '') + '</span>' +
+                '</div>';
             }).join('');
             const attrPanel = '<div class="char-attr-panel">' + attrRows + '</div>';
             const radarSvg = renderRadar(attrs);
@@ -5213,9 +5219,8 @@
                     '<div class="char-card-avatar' + (c.avatar ? '' : ' empty') + '">' + avatar + '</div>' +
                     '<div class="char-card-identity">' +
                         '<div class="char-card-name">' + escapeHtml(c.name || c.code || 'UNKNOWN') + '</div>' +
-                        (c.code ? '<div class="char-card-code">' + escapeHtml(c.code) + '</div>' : '') +
                         '<div class="char-card-facts">' +
-                            fact('性别', c.gender) + fact('部门', c.department) + fact('职业', c.occupation) +
+                            fact('代号', c.code) + fact('性别', c.gender) + fact('部门', c.department) + fact('职业', c.occupation) +
                         '</div>' +
                     '</div>' +
                     attrPanel +
@@ -5241,7 +5246,7 @@
                 varInner += '<div class="char-kv"><span class="k">适应</span><span>' +
                     (v.adaptedViolence ? '暴力 ✓　' : '') + (v.adaptedHelplessness ? '无力 ✓' : '') + '</span></div>';
             }
-            const varHtml = charSection('变化值', varInner);
+            const varHtml = '<div class="char-sec">' + varInner + '</div>';
 
             // 技能（只显示填了值的）
             const skills = c.skills || {};
@@ -5302,20 +5307,23 @@
                 {label:'武器名', key:'name'}, {label:'对应技能', key:'skill'}, {label:'伤害/致死', key:'damage'}, {label:'穿甲', key:'armorPiercing'}, {label:'基础射程', key:'range'}
             ]));
             const chaValue = (attrs.cha || {}).value;
-            const relationInner = (c.relationships || []).map(r => {
+            const relationRows = (c.relationships || []).map(r => {
                 const val = r.value == null ? '' : r.value;
                 const valStr = String(val).trim();
                 const struck = valStr !== '' && Number(valStr) === 0;
                 const maxShow = (chaValue != null && chaValue !== '') ? '/' + escapeHtml(chaValue) : '';
                 const dg = r.isDG ? '√' : (r.isDG === false ? '×' : '');
-                const strikeStyle = struck ? ' style="text-decoration:line-through;opacity:.6;"' : '';
-                return '<div class="char-kv"><span class="k"' + strikeStyle + '>' + escapeHtml(r.name) + '</span><span' + strikeStyle + '>' +
-                    escapeHtml(r.description || '') +
-                    (valStr !== '' ? '　关系值 ' + escapeHtml(val) + maxShow : '') +
-                    (dg ? '　DG ' + dg : '') +
-                    '</span></div>';
+                const st = struck ? ' style="text-decoration:line-through;opacity:.6;"' : '';
+                return '<tr' + st + '>' +
+                    '<td>' + escapeHtml(r.name || '') + '</td>' +
+                    '<td>' + nl2br(r.description || '') + '</td>' +
+                    '<td>' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
+                    '<td>' + dg + '</td>' +
+                '</tr>';
             }).join('');
-            const relationHtml = charSection('重要关系', relationInner);
+            const relationHtml = charSection('重要关系', relationRows
+                ? '<table class="char-table"><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table>'
+                : '');
             const condInner = (c.permanentConditions || []).map((p) =>
                 '<span class="char-li">' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span>'
             ).join('');
@@ -5326,8 +5334,8 @@
                 ? charSection('近战加成', '<div class="char-text">+' + escapeHtml(c.meleeBonus) + '</div>')
                 : '';
 
-            const col1 = varHtml;
-            const col2 = skillHtml + bgHtml;
+            const col1 = varHtml + skillHtml;
+            const col2 = bgHtml;
             const col3 = meleeHtml + weaponHtml + relationHtml + carriedHtml + armorHtml + trainHtml + condHtml + timelineHtml;
 
             el.innerHTML = hero +

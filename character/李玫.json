@@ -255,7 +255,12 @@
   "meleeBonus": 1,
   "training": [],
   "carriedItems": [],
-  "armorItems": [],
+  "armorItems": [
+    {
+      "name": "凯夫拉尔防弹背心",
+      "detail": "3"
+    }
+  ],
   "weapons": [
     {
       "name": "中型手枪",
