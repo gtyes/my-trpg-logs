@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -32,7 +32,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
-            min-height: 100vh;
+            min-right: 0;
             background: transparent;
         }
         #pageBackground {
@@ -2007,8 +2007,8 @@
 
         .vn-opening-stage {
             position: relative;
-            width: 100vw;
-            height: 100vh;
+            left: 0;
+            right: 0;
             aspect-ratio: auto;
             background: #000;
         }
