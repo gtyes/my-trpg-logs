@@ -1,4 +1,4 @@
-* {
+﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -980,15 +980,14 @@
         .char-fact .lbl { color: #6f9c83; min-width: 36px; flex-shrink: 0; }
 
         .char-attr-panel {
-            /* flex-basis:100% 强制独占 hero 的下一行，和头像/身份/雷达分开 */
-            flex: 0 0 100%;
-            width: 100%;
+            /* 和头像/身份/雷达同一行，不强制换行 */
+            flex-shrink: 0;
             min-width: 0;
             display: flex;
             flex-direction: column;
             gap: 7px;
-            padding: 8px 2%;
-            border-top: 1px dashed rgba(34, 197, 94, 0.25);
+            padding: 0 2%;
+            border-left: 1px solid rgba(34, 197, 94, 0.15);
         }
         /* 关键：auto auto 会把左两列撑到 max-content，note 的 1fr 没空间 */
         /* 用 max-content 明确限制：只按实际内容宽度来 */
