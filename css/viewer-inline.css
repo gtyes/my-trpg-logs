@@ -959,6 +959,7 @@
             .char-status-item .stat-bar-san { padding-bottom: 18px; }
             .char-status-item .stat-bp-tri { font-size: 8px; }
             .char-status-item .stat-bp-label { font-size: 9px; margin-top: 1px; }
+            .char-status-panel { max-width: 160px; }
         }
 
         .char-panel {
@@ -1249,6 +1250,8 @@
             .char-table { min-width: 360px; }
             .char-tl-item { gap: 8px; padding-bottom: 12px; }
             .char-tl-time-col { flex: 0 0 90px; }
+            .char-tl-item { flex-direction: column; align-items: flex-start; gap: 2px; }
+            .char-tl-time-col { flex: none; width: 100%; }
             .char-tl-time { font-size: 12px; }
             .char-sec { margin-bottom: 14px; }
             .char-panel-header { padding: 8px 12px; }
