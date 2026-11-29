@@ -927,8 +927,8 @@
 
         .char-card-hero { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 22px; }
         .char-card-avatar {
-            width: clamp(96px, 18vw, 150px);
-            height: clamp(96px, 18vw, 150px);
+            width: clamp(150px, 22vw, 200px);
+            height: clamp(150px, 22vw, 200px);
             flex-shrink: 0;
             position: relative;
             border: 1px solid #2c5842;
@@ -1026,8 +1026,8 @@
         }
         .char-bar .bar-track { position: relative; height: 8px; background: #0a120e; border: 1px solid #1f4d3a; margin-top: 3px; }
         .char-bar .bar-fill { height: 100%; background: linear-gradient(90deg, #00ff88, #22c55e); }
-        .char-bar-san { position: relative; padding-top: 36px; margin-bottom: 14px; }
-        .char-bp-wrap { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+        .char-bar-san { position: relative; padding-bottom: 42px; margin-bottom: 14px; }
+        .char-bp-wrap { position: absolute; bottom: 0; transform: translateX(-50%); text-align: center; }
         .char-bp-tri { color: #22c55e; font-size: 11px; line-height: 1; }
         .char-bp-label { color: #8fbfa4; font-size: 12px; white-space: nowrap; margin-top: 2px; }
         .bar-bp-line { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #22c55e; }
@@ -5170,7 +5170,7 @@
                 const v = Number((attrs[a.key] || {}).value) || 0;
                 return Math.min(MAX, Math.max(0, v));
             });
-            const cx = 115, cy = 115, r = 76;
+            const cx = 115, cy = 122, r = 74;
             const n = values.length;
             const angles = values.map((_, i) => -Math.PI / 2 + i * 2 * Math.PI / n);
             const poly = (radius) => angles.map((a) =>
@@ -5209,7 +5209,7 @@
                     '<tspan x="' + x + '" dy="13" font-size="9" fill="#5c8a74">' + CHAR_ATTRIBUTES[i].abbr + '</tspan>' +
                 '</text>';
             });
-            return '<svg class="char-radar" viewBox="0 0 230 230" aria-label="属性雷达图">' + s + '</svg>';
+            return '<svg class="char-radar" viewBox="0 0 230 245" aria-label="属性雷达图">' + s + '</svg>';
         }
 
         function renderTimeline(items) {
@@ -5279,8 +5279,8 @@
                     : '';
                 return '<div class="char-bar' + (isSan ? ' char-bar-san' : '') + '">' +
                     '<div class="bar-label"><span>' + escapeHtml(item.name) + ' ' + item.abbr + '</span><span>' + escapeHtml(d.value == null ? '' : d.value) + ' / ' + escapeHtml(d.max == null ? '' : d.max) + '</span></div>' +
-                    bpMarker +
                     '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div>' + bpLine + '</div>' +
+                    bpMarker +
                 '</div>';
             }).join('');
             if (v.adaptedViolence || v.adaptedHelplessness) {
@@ -5302,9 +5302,10 @@
             }).join('');
             const skillHtml = charSection('技能', '<div class="char-skill-grid">' + skillInner + '</div>');
 
-            // 背景（对象：外貌 / 人生动力 / 精神疾病 / 背景故事；兼容旧字符串）
+            // 背景（对象：外貌 / 人生动力 / 精神疾病；背景故事单独）
             const bg = c.background;
-            let bgHtml = '';
+            let bgInfoHtml = '';
+            let bgStoryHtml = '';
             if (bg && typeof bg === 'object') {
                 let inner = '';
                 if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><span class="w">' + nl2br(bg.appearance) + '</span></div>';
@@ -5322,10 +5323,10 @@
                     inner += '<div class="char-kv"><span class="k">精神疾病</span><span class="w">' +
                         bg.mentalIllnesses.map((m) => '<span class="char-li">' + escapeHtml(m) + '</span>').join('') + '</span></div>';
                 }
-                if (bg.story) inner += '<div class="char-kv"><span class="k">背景故事</span><span class="w">' + nl2br(bg.story) + '</span></div>';
-                bgHtml = charSection('背景', inner);
+                bgInfoHtml = charSection('背景', inner);
+                if (bg.story) bgStoryHtml = charSection('背景故事', '<div class="char-text">' + nl2br(bg.story) + '</div>');
             } else if (typeof c.background === 'string' && c.background) {
-                bgHtml = charSection('背景', '<div class="char-text">' + nl2br(c.background) + '</div>');
+                bgInfoHtml = charSection('背景', '<div class="char-text">' + nl2br(c.background) + '</div>');
             }
 
             // 特训
@@ -5375,8 +5376,8 @@
                 ? '<div class="char-melee">近战加成 <span class="val">+' + escapeHtml(c.meleeBonus) + '</span></div>'
                 : '';
 
-            const col1 = varHtml + skillHtml + armorHtml + meleeHtml + weaponHtml + trainHtml + carriedHtml;
-            const col2 = condHtml + bgHtml + relationHtml + timelineHtml;
+            const col1 = varHtml + skillHtml + armorHtml + meleeHtml + weaponHtml + trainHtml + carriedHtml + timelineHtml;
+            const col2 = condHtml + bgInfoHtml + relationHtml + bgStoryHtml;
 
             el.innerHTML = hero +
                 '<div class="char-card-cols">' +
