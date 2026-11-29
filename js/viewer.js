@@ -2881,7 +2881,7 @@
                 const type = (it && (it.type === 'start' || it.type === 'end')) ? it.type : 'event';
                 const time = (it && it.time) ? String(it.time).trim() : '';
                 const event = (it && it.event) ? it.event : '';
-                const suffix = type === 'start' ? ' 开始' : (type === 'end' ? ' 结束' : '');
+                const suffix = '';
                 const dotClass = type === 'event' ? 'char-tl-dot' : 'char-tl-dot solid';
                 if (type === 'start') inSegment = true;
                 const segClass = (inSegment && type !== 'end' && i < arr.length - 1) ? ' seg-strong' : '';
