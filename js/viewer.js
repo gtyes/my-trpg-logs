@@ -1,4 +1,4 @@
-// 全局变量
+﻿// 全局变量
         let vnBgmEvents = [];
         let vnBackgroundEvents = [];
         let vnForegroundEvents = [];
@@ -1293,7 +1293,8 @@
             vnOrientationBlocked = false;
             const hint = document.getElementById('vnRotateHint');
             if (hint) hint.classList.remove('show');
-
+            // 退出对话模式时同时关闭状态面板
+            closeStatusPanel();
             // 退出对话模式时停止 BGM
             stopVnBgm();
             stopVnSfx();
