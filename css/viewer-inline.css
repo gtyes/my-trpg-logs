@@ -853,40 +853,35 @@
             top: 12px;
             left: 12px;
             z-index: 2600;
-            min-width: 180px;
-            max-width: 320px;
-            /* 无框无背景 —— 半透明深色字贴画面上 */
-            background: rgba(0, 0, 0, 0.35);
-            padding: 4px 10px;
-            border-radius: 4px;
+            /* 无框无背景无 padding 无圆角 —— 彻底裸 */
+            padding: 0;
+            background: transparent;
         }
         .char-status-header {
-            display: none;    /* 干掉标题栏 + × 按钮 */
+            display: none;
         }
         .char-status-list { 
             max-height: 60vh; 
             overflow-y: auto; 
         }
-        .char-status-empty { color: rgba(200, 230, 208, 0.5); font-size: 12px; padding: 4px 0; }
+        .char-status-empty { color: rgba(255,255,255,0.4); font-size: 11px; padding: 0; }
         .char-status-item {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 3px 0;
-            font-size: 13px;
-            line-height: 1.5;
+            gap: 6px;
+            padding: 2px 0;
         }
         .char-status-item .avatar {
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             flex-shrink: 0;
             border-radius: 3px;
-            background: rgba(34, 197, 94, 0.15);
+            background: rgba(255,255,255,0.08);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
-            color: rgba(200, 230, 208, 0.85);
+            font-size: 10px;
+            color: rgba(255,255,255,0.7);
             overflow: hidden;
         }
         .char-status-item .avatar img {
@@ -896,14 +891,55 @@
         }
         .char-status-item .vals {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             font-family: 'Consolas', monospace;
-            font-size: 12px;
-            color: rgba(213, 240, 226, 0.85);
+            font-size: 11px;
+            color: rgba(255,255,255,0.85);
             white-space: nowrap;
         }
-        .char-status-item .vals span { display: inline-flex; gap: 3px; }
-        .char-status-item .vals .lbl { color: rgba(111, 156, 131, 0.85); font-style: normal; }
+        .char-status-item .vals span { display: inline-flex; gap: 2px; }
+        .char-status-item .vals .lbl { color: rgba(255,255,255,0.45); font-style: normal; font-size: 10px; }
+        /* 简洁风数值条 */
+        .char-status-item .stat-bars {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+        .char-status-item .stat-bar {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            height: 5px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 2px;
+        }
+        .char-status-item .stat-bar-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.75);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .char-status-item .stat-bar-num {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Consolas', monospace;
+            font-size: 10px;
+            color: rgba(255,255,255,0.85);
+            white-space: nowrap;
+        }
+        .char-status-item .stat-bp {
+            font-family: 'Consolas', monospace;
+            font-size: 11px;
+            color: #ef4444;
+            flex-shrink: 0;
+            margin-left: 4px;
+        }
         .char-panel {
             position: absolute;
             inset: 4% 5%;
