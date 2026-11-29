@@ -310,88 +310,93 @@
   ],
   "timeline": [
     {
+      "type": "event",
       "time": "1976.09.01",
-      "endTime": "",
       "event": "出生"
     },
     {
+      "type": "event",
       "time": "1994",
-      "endTime": "",
       "event": "就读于宾夕法尼亚大学"
     },
     {
+      "type": "event",
       "time": "1998",
-      "endTime": "",
       "event": "遇见诺琳"
     },
     {
+      "type": "event",
       "time": "2000",
-      "endTime": "",
       "event": "认识艾丽西亚"
     },
     {
+      "type": "event",
       "time": "2002",
-      "endTime": "",
       "event": "毕业，恋爱，进入FBI"
     },
     {
+      "type": "event",
       "time": "2004.06.23",
-      "endTime": "2004.06.28",
       "event": "静物行动"
     },
     {
+      "type": "event",
       "time": "2004.09.02",
-      "endTime": "",
       "event": "加入绿色三角洲"
     },
     {
+      "type": "event",
       "time": "2005.02.14",
-      "endTime": "",
       "event": "分手"
     },
     {
+      "type": "start",
       "time": "2005.04.19",
-      "endTime": "2005.04.26",
       "event": "囚室号行动"
     },
     {
+      "type": "end",
+      "time": "2005.04.26",
+      "event": "囚室号行动"
+    },
+    {
+      "type": "event",
       "time": "2007.08.10",
-      "endTime": "2007.08.16",
       "event": "爱丽丝行动"
     },
     {
+      "type": "event",
       "time": "2007.01.30",
-      "endTime": "2007.02.03",
       "event": "灰土行动"
     },
     {
+      "type": "event",
       "time": "2007.05.06",
-      "endTime": "2007.05.10",
       "event": "安眠行动"
     },
     {
+      "type": "event",
       "time": "2007.05.16",
-      "endTime": "",
       "event": "李安宜死亡"
     },
     {
+      "type": "event",
       "time": "2009.12.17",
-      "endTime": "2009.12.31",
       "event": "致电行动"
     },
     {
+      "type": "event",
       "time": "2015.02.22",
-      "endTime": "2015.03.12",
       "event": "旧日来信行动"
     },
     {
+      "type": "event",
       "time": "2015.08.30",
-      "endTime": "",
       "event": "收到邀请函"
     },
     {
+      "type": "event",
       "time": "2015.09.01",
-      "endTime": "",
       "event": "印第安之月行动"
     }
   ]
