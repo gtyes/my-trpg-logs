@@ -916,7 +916,7 @@
             height: 100%;
             background: #ffffff;
         }
-        .char-status-item .stat-bar-san { padding-bottom: 28px; }
+        .char-status-item .stat-bar-san { position: relative; padding-bottom: 28px; }
         .char-status-item .stat-bar .bar-bp-line {
             position: absolute;
             top: -3px; bottom: -3px;
