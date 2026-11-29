@@ -1,4 +1,4 @@
-* {
+﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -588,7 +588,7 @@
             z-index: 2000;
             overflow: hidden;
             background: #111;
-            --vn-dialog-height: 23vh;   /* 对话框高度基准，装饰图按其比例定位 */
+            --vn-dialog-height: 25vh;   /* 对话框高度基准，装饰图按其比例定位 */
         }
 
         .vn-overlay.show {
