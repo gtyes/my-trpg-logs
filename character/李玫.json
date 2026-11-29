@@ -311,23 +311,33 @@
   "timeline": [
     {
       "time": "1976.09.01",
+      "endTime": "",
       "event": "出生"
     },
     {
       "time": "1994",
+      "endTime": "",
       "event": "就读于宾夕法尼亚大学"
     },
     {
       "time": "1998",
+      "endTime": "",
       "event": "遇见诺琳"
     },
     {
       "time": "2000",
+      "endTime": "",
       "event": "认识艾丽西亚"
     },
     {
       "time": "2002",
+      "endTime": "",
       "event": "毕业，恋爱，进入FBI"
+    },
+    {
+      "time": "2004.06.23",
+      "endTime": "2004.06.28",
+      "event": "静物行动"
     }
   ]
 }

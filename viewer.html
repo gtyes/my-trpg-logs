@@ -5215,11 +5215,15 @@
         function renderTimeline(items) {
             if (!items || !items.length) return '';
             const inner = items.map(it => {
-                const time = (it && it.time) ? it.time : '';
+                const time = (it && it.time) ? String(it.time).trim() : '';
+                const endTime = (it && it.endTime) ? String(it.endTime).trim() : '';
                 const event = (it && it.event) ? it.event : '';
+                const timeText = time
+                    ? (endTime ? time + ' ~ ' + endTime : time)
+                    : endTime;
                 return '<div class="char-tl-item">' +
                     '<span class="char-tl-dot"></span>' +
-                    (time ? '<div class="char-tl-time">' + escapeHtml(time) + '</div>' : '') +
+                    (timeText ? '<div class="char-tl-time">' + escapeHtml(timeText) + '</div>' : '') +
                     (event ? '<div class="char-tl-event">' + nl2br(event) + '</div>' : '') +
                 '</div>';
             }).join('');
