@@ -894,8 +894,8 @@
         .char-panel-body { display: flex; flex: 1; min-height: 0; position: relative; z-index: 1; }
 
         .char-list {
-            width: 240px;
-            flex-shrink: 0;
+            flex: 0 0 22%;
+            min-width: 0;
             overflow-y: auto;
             border-right: 1px solid #1f4d3a;
             background: #08100c;
@@ -925,10 +925,10 @@
             background-size: 28px 28px;
         }
 
-        .char-card-hero { display: flex; gap: 20px; margin-bottom: 22px; }
+        .char-card-hero { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 22px; }
         .char-card-avatar {
-            width: 150px;
-            height: 150px;
+            width: clamp(96px, 18vw, 150px);
+            height: clamp(96px, 18vw, 150px);
             flex-shrink: 0;
             position: relative;
             border: 1px solid #2c5842;
@@ -982,7 +982,7 @@
             display: flex;
             flex-direction: column;
             gap: 3px;
-            padding: 0 20px;
+            padding: 0 2%;
             border-left: 1px solid rgba(34, 197, 94, 0.15);
         }
         .char-attr-row { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; align-items: baseline; font-size: 13px; font-family: 'Consolas', monospace; padding: 1px 0; }
@@ -990,7 +990,7 @@
         .char-attr-row .v { color: #d5f0e2; font-weight: 700; }
         .char-attr-row .note { color: #8fbfa4; font-size: 11px; text-align: center; }
 
-        .char-radar { width: 200px; height: 200px; flex-shrink: 0; }
+        .char-radar { width: clamp(140px, 24vw, 200px); height: clamp(140px, 24vw, 200px); flex-shrink: 0; }
 
         .char-sec { margin-bottom: 20px; }
         .char-sec-title {
@@ -1069,10 +1069,11 @@
 
         @media (max-width: 768px) {
             .char-panel-body { flex-direction: column; }
-            .char-list { width: 100%; flex-shrink: 0; border-right: none; border-bottom: 1px solid #1f4d3a; max-height: 40%; }
-            .char-card-hero { flex-direction: column; }
+            .char-list { flex: 0 0 100%; border-right: none; border-bottom: 1px solid #1f4d3a; max-height: 40%; }
+            .char-card-hero { flex-direction: column; align-items: flex-start; }
             .char-card-cols { grid-template-columns: 1fr; }
             .char-skill-grid { grid-template-columns: 1fr 1fr; }
+            .char-attr-panel { padding: 0; border-left: none; }
         }
         @media (max-width: 480px) {
             .char-skill-grid { grid-template-columns: 1fr; }
@@ -5242,7 +5243,6 @@
             const hero =
                 '<div class="char-card-hero">' +
                     '<div class="char-card-avatar' + (c.avatar ? '' : ' empty') + '">' + avatar + '</div>' +
-                    attrPanel +
                     '<div class="char-card-identity">' +
                         '<div class="char-card-name">' + escapeHtml(c.name || c.code || 'UNKNOWN') + '</div>' +
                         '<div class="char-card-facts">' +
@@ -5250,6 +5250,7 @@
                         '</div>' +
                     '</div>' +
                     radarSvg +
+                    attrPanel +
                 '</div>';
 
             // 变化值
