@@ -689,7 +689,7 @@
         .vn-dialog-area {
             position: absolute;
             left: 50%;
-            bottom: 30px;
+            bottom: 40px;
             transform: translateX(-50%);
             width: min(1180px, 92vw);
             z-index: 2;

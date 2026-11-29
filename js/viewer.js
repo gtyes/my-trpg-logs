@@ -2572,10 +2572,11 @@
             const entries = getLogCharacterEntries();
             if (!entries.length) return false;
             charBaseData = [];
+            const seenFiles = new Set();
             try {
                 for (const entry of entries) {
                     const file = entry.file;
-                    if (!file) continue;
+                    if (!file || seenFiles.has(file)) continue;
                     try {
                         const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
                         if (!res.ok) continue;
@@ -2583,6 +2584,7 @@
                         if (data && typeof data === 'object' && !Array.isArray(data)) {
                             data._logName = entry.name || '';
                             charBaseData.push(data);
+                            seenFiles.add(file);
                         }
                     } catch (e) { /* 跳过单个文件读取失败 */ }
                 }
