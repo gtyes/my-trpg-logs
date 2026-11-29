@@ -496,19 +496,6 @@ createApp({
             const arr = this.character[field];
             arr.splice(i + 1, 0, Object.assign({}, shapes[field] || {}));
         },
-        insertAfter(field, i) {
-            const shapes = {
-                training: { name: '', effect: '' },
-                carriedItems: { name: '', detail: '' },
-                armorItems: { name: '', detail: '' },
-                weapons: { name: '', skill: '', damage: '', armorPiercing: '', range: '' },
-                relationships: { name: '', description: '', value: '', isDG: false },
-                permanentConditions: { name: '' },
-                timeline: { type: 'event', time: '', event: '' }
-            };
-            const arr = this.character[field];
-            arr.splice(i + 1, 0, Object.assign({}, shapes[field] || {}));
-        },
         addMentalIllness() { this.character.background.mentalIllnesses.push(''); },
         removeMentalIllness(i) { this.character.background.mentalIllnesses.splice(i, 1); },
         addMotivation() { this.character.background.motivations.push({ text: '', struck: false }); },

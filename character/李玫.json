@@ -335,8 +335,13 @@
       "event": "毕业，恋爱，进入FBI"
     },
     {
-      "type": "event",
+      "type": "start",
       "time": "2004.06.23",
+      "event": "静物行动"
+    },
+    {
+      "type": "end",
+      "time": "2004.06.28",
       "event": "静物行动"
     },
     {
@@ -360,18 +365,33 @@
       "event": "囚室号行动"
     },
     {
-      "type": "event",
+      "type": "start",
       "time": "2007.08.10",
       "event": "爱丽丝行动"
     },
     {
-      "type": "event",
+      "type": "end",
+      "time": "2007.08.16",
+      "event": "爱丽丝行动"
+    },
+    {
+      "type": "start",
       "time": "2007.01.30",
       "event": "灰土行动"
     },
     {
-      "type": "event",
+      "type": "end",
+      "time": "2007.02.03",
+      "event": "灰土行动"
+    },
+    {
+      "type": "start",
       "time": "2007.05.06",
+      "event": "安眠行动"
+    },
+    {
+      "type": "end",
+      "time": "2007.05.10",
       "event": "安眠行动"
     },
     {
