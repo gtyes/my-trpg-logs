@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -580,7 +580,7 @@
             font-size: 1em;
         }
         /* ========== 全屏时锁定对话框高度为像素值，不跟随 vh 变化 ========== */
-        .vn-overlay.vn-fullscreen { --vn-dialog-height: var(--vn-dialog-height-px, 25vh); }
+        .vn-overlay.vn-fullscreen { --vn-dialog-height: var(--vn-dialog-height-px, 160px); }
 
         /* ========== 对话阅读模式 ========== */
         .vn-overlay {
@@ -590,7 +590,8 @@
             z-index: 2000;
             overflow: hidden;
             background: #111;
-            --vn-dialog-height: 23vh;   /* 对话框高度基准，装饰图按其比例定位 */
+            /* 桌面端：固定像素，不再随窗口 vh 变 */
+            --vn-dialog-height: 160px;
         }
 
         .vn-overlay.show {
@@ -683,9 +684,9 @@
         .vn-dialog-area {
             position: absolute;
             left: 50%;
-            bottom: 3vh;    /* 只留一条缝，不贴着也不远离 */
+            bottom: 30px;       /* 固定像素，按钮区和屏幕底之间留一条缝 */
             transform: translateX(-50%);
-            width: min(1180px, 92vw);  /* 对话框左右拉长 */
+            width: min(1180px, 92vw);
             z-index: 2;
         }
 
@@ -2196,19 +2197,18 @@
         /* ===== 手机横屏对话模式（高度只有 340~400px，空间极宝贵）===== */
         @media (max-width: 1024px) and (orientation: landscape) {
             .vn-dialog-area {
-                bottom: 3vh;
+                bottom: 2vh;       /* 横屏高度极小，2vh ≈ 7.5px，刚好一条缝 */
                 width: min(72vw, 860px);
                 left: 50%;
                 transform: translateX(-50%);
             }
 
-            /* 对话框 18vh：375px 屏 ≈ 67px，比之前 16vh(60px) 多 7px 内容区 */
             .vn-overlay {
-                --vn-dialog-height: 18vh;
+                --vn-dialog-height: 20vh;  /* 横屏对话框 20vh，比 18vh 多一点呼吸 */
             }
 
             .vn-dialog {
-                padding: 8px 14px 12px;
+                padding: 8px 14px 14px;
             }
 
             .vn-name {
@@ -2225,19 +2225,17 @@
                 line-height: 1.4;
             }
 
-            /* 立绘缩到 28vh，确保 portrait + dialog + bottom 三者总和不超视口 */
+            /* 立绘恢复合理值：36vh 在 375px 屏 ≈ 135px */
             .vn-portrait-slot {
-                height: min(28vh, 180px);
+                height: min(36vh, 240px);
             }
 
-            /* 关键修复：横屏把 topbar 从「dialog 下方」移到「dialog 上方」
-               之前 topbar 在 dialog 底部往下长，375px 屏上会被推出视口外消失
-               现在 bottom:100% 让它贴着 dialog 上缘往上，落在 portrait 区域内 */
+            /* 横屏空间太小，topbar 必须向上长（base 是向下长，会被推出屏幕）*/
             .vn-topbar {
-                top: auto;              /* 抵消 base 的 top: calc(100%+8px) */
-                bottom: 100%;           /* 锚定在 dialog-area 上边缘 */
+                top: auto;
+                bottom: 100%;
                 right: 0;
-                margin-bottom: 4px;     /* 和 dialog 顶边留一点点间隙 */
+                margin-bottom: 4px;
                 gap: 4px;
             }
 
