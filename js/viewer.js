@@ -2492,9 +2492,11 @@
         }
 
         // ===== 角色档案展示面板 =====
-        let charListData = [];
+        let charBaseData = [];           // 基础角色数据（原始 JSON，含 _logName）
+        let charListData = [];           // 展示用数据（应用了 HP/WP/SAN 变化）
         let charCurrentIndex = -1;
-        let charLogNameMap = new Map();   // 日志角色名（勾选列表里的 name）→ 角色对象
+        let charLogNameMap = new Map();  // 日志角色名（勾选列表里的 name）→ 角色对象
+        let charLoaded = false;          // 基础数据是否已加载
 
         const CHAR_ATTRIBUTES = [
             { key: 'str', name: '力量', abbr: 'STR' },
@@ -2569,39 +2571,53 @@
             const overlay = document.getElementById('charPanelOverlay');
             if (!overlay) return;
             overlay.classList.add('show');
-            if (charListData.length) {
-                renderCharList();
-                if (charCurrentIndex < 0 || charCurrentIndex >= charListData.length) selectChar(0);
-                return;
+
+            // 首次打开时加载基础角色数据（只加载一次）
+            if (!charLoaded) {
+                const entries = getLogCharacterEntries();
+                if (!entries.length) {
+                    document.getElementById('charList').innerHTML =
+                        '<div class="char-list-empty">本日志未配置角色信息。</div>';
+                    document.getElementById('charCard').innerHTML = '';
+                    return;
+                }
+                charBaseData = [];
+                try {
+                    for (const entry of entries) {
+                        const file = entry.file;
+                        if (!file) continue;
+                        try {
+                            const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
+                            if (!res.ok) continue;
+                            const data = await res.json();
+                            if (data && typeof data === 'object' && !Array.isArray(data)) {
+                                data._logName = entry.name || '';
+                                charBaseData.push(data);
+                            }
+                        } catch (e) { /* 跳过单个文件读取失败 */ }
+                    }
+                } catch (e) { /* ignore */ }
+                charLoaded = true;
             }
-            const entries = getLogCharacterEntries();
-            if (!entries.length) {
+
+            if (!charBaseData.length) {
                 document.getElementById('charList').innerHTML =
-                    '<div class="char-list-empty">本日志未配置角色信息。</div>';
+                    '<div class="char-list-empty">未加载到角色数据。</div>';
                 document.getElementById('charCard').innerHTML = '';
                 return;
             }
-            const list = [];
+
+            // 每次打开：用基础数据深拷贝一份，再按当前进度应用 HP/WP/SAN 变化
+            charListData = JSON.parse(JSON.stringify(charBaseData));
             charLogNameMap = new Map();
-            try {
-                for (const entry of entries) {
-                    const file = entry.file;
-                    if (!file) continue;
-                    try {
-                        const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
-                        if (!res.ok) continue;
-                        const data = await res.json();
-                        if (data && typeof data === 'object' && !Array.isArray(data)) {
-                            list.push(data);
-                            if (entry.name) charLogNameMap.set(entry.name, data);
-                        }
-                    } catch (e) { /* 跳过单个文件读取失败 */ }
-                }
-            } catch (e) { /* ignore */ }
-            charListData = list;
-            applyVariableChanges();
+            charListData.forEach(c => {
+                if (c._logName) charLogNameMap.set(normalizeCharName(c._logName), c);
+            });
+            applyVariableChanges(getCurrentVnPosition());
+
             renderCharList();
-            if (charListData.length) selectChar(0);
+            if (charCurrentIndex < 0 || charCurrentIndex >= charListData.length) charCurrentIndex = 0;
+            selectChar(charCurrentIndex);
         }
 
         function closeCharPanel() {
@@ -2649,13 +2665,23 @@
             return null;
         }
 
-        function applyVariableChanges() {
+        function getCurrentVnPosition() {
+            const step = (vnSteps && vnSteps[vnIndex]) || null;
+            const pos = step ? Number(step.position) : 0;
+            return (Number.isFinite(pos) && pos > 0) ? pos : Infinity;
+        }
+
+        function applyVariableChanges(maxPosition) {
             const logs = (logData && Array.isArray(logData.logs)) ? logData.logs : [];
             if (!logs.length || !charListData.length) return;
             const statKey = { HP: 'hp', WP: 'wp', SAN: 'san' };
             const re = /\[\s*([^\]\[]+?)\s*\]\s*(HP|WP|SAN)\s*[:：]\s*(\d+)\s*(?:→|->)\s*(\d+)/gi;
+            const limit = (Number.isFinite(maxPosition) && maxPosition >= 0)
+                ? Math.min(maxPosition, logs.length)
+                : logs.length;
             let matched = 0;
-            for (const msg of logs) {
+            for (let i = 0; i < limit; i++) {
+                const msg = logs[i];
                 if (!msg || msg.isChapter) continue;
                 const text = String(msg.text || '');
                 re.lastIndex = 0;
@@ -2672,7 +2698,7 @@
                     }
                 }
             }
-            console.log('[角色] 变量变化已应用', matched, '处；角色映射', charLogNameMap.size, '个；', Array.from(charLogNameMap.keys()));
+            console.log('[角色] 变量变化已应用', matched, '处（扫描到第', limit, '条）；角色映射', charLogNameMap.size, '个；', Array.from(charLogNameMap.keys()));
         }
 
         function updateCharButton() {
@@ -2948,9 +2974,11 @@
                 logData = await response.json();
                 console.log('日志数据加载成功，消息数:', (logData.logs || []).length);
                 // 角色档案：换日志时清空缓存，重新加载并重新计算 HP/WP/SAN 变化
+                charBaseData = [];
                 charListData = [];
                 charCurrentIndex = -1;
                 charLogNameMap = new Map();
+                charLoaded = false;
                 initVnTheme();
                 applyVnOrnament();
                 applyVnDialogBackground();
