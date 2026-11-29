@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -133,20 +133,6 @@
         /* 避免底部内容被固定栏挡住 */
         body {
             padding-bottom: 70px;
-        }
-
-        /* ========== 手机端：黑条 + 横向溢出 ========== */
-        @media (max-width: 768px) {
-            html, body { overflow-x: hidden; }
-            #pageBackground {
-                width: 100%;
-                height: 100%;
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-            }
         }
 
         .top-controls.right-controls {
