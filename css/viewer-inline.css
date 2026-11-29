@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -27,6 +27,7 @@
         /* ========== 网站背景 ========== */
         html {
             background: #111;
+            overflow-x: hidden;   /* 锁死根元素横向滚动（某些浏览器根滚动是 html 不是 body） */
         }
         body {
             margin: 0;
@@ -34,7 +35,8 @@
             font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
             min-right: 0;
             background: transparent;
-            overflow-x: hidden;   /* 锁死横向滚动条，手机端尤其重要 */
+            overflow-x: hidden;   /* 锁死横向滚动条 */
+            max-width: 100%;      /* 保险：任何元素都不能把 body 横向撑出 */
         }
         #pageBackground {
             position: fixed;
@@ -1800,6 +1802,17 @@
         }
 
         @media (max-width: 768px) {
+            /* 手机端隐藏所有滚动条 —— 手机本来就是覆盖式滚动条，
+               强制给 ::-webkit-scrollbar 设宽度会变成一个常驻白条卡中间 */
+            *::-webkit-scrollbar {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+            }
+            * {
+                scrollbar-width: none !important;  /* Firefox */
+            }
+
             /* 顶部标题栏：保持普通布局，随页面正常滚走 */
             .top-header {
                 flex-direction: column;
