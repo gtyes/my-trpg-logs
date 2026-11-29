@@ -2425,9 +2425,22 @@
             /* 手机/平板端：强制两列技能 + 表格换行 + 时间线纵排 + attr名字换行 */
             .char-skill-grid { grid-template-columns: 1fr 1fr !important; }
             .char-attr-row .k { flex-shrink: 1; min-width: 0; white-space: normal !important; word-break: break-all; }
-            .char-attr-row .v { flex-shrink: 1; min-width: 0; }
-            .char-tl-item { flex-direction: column !important; align-items: flex-start; gap: 2px; }
+            .char-tl-item {
+                display: grid !important;
+                grid-template-columns: 14px 1fr;
+                grid-template-rows: auto auto;
+                gap: 0 6px;
+                align-items: start;
+            }
+            .char-tl-item .char-tl-rail { grid-column: 1; grid-row: 1 / span 2; width: 14px; }
+            .char-tl-item .char-tl-time-col { grid-column: 2; grid-row: 1; flex: none; width: 100%; }
+            .char-tl-item .char-tl-event { grid-column: 2; grid-row: 2; }
             .char-tl-time-col { flex: none !important; width: 100% !important; }
+                        .char-table { table-layout: fixed !important; }
+            .char-table th:nth-child(1), .char-table td:nth-child(1) { width: 40%; }
+            .char-table th:nth-child(2), .char-table td:nth-child(2) { width: 30%; }
+            .char-table th:nth-child(3), .char-table td:nth-child(3) { width: 15%; }
+            .char-table th:nth-child(4), .char-table td:nth-child(4) { width: 15%; }
             .char-table td, .char-table th { white-space: normal !important; word-break: break-all; }
         }
         input,
