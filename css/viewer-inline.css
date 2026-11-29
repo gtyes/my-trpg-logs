@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -34,6 +34,7 @@
             font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
             min-right: 0;
             background: transparent;
+            overflow-x: hidden;   /* 锁死横向滚动条，手机端尤其重要 */
         }
         #pageBackground {
             position: fixed;
@@ -242,21 +243,22 @@
 
         /* ========== 顶部标题栏 ========== */
         .top-header {
-            /* 背景设置 - 可以设置颜色或图片 */
-            /*background: rgba(0, 0, 0, 0.4);  深蓝色半透明 */
-            /* 图片背景示例（取消注释使用）: */
-            
             background-image: url('https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/6543cc9b219cc8d56aa000ed9e658292aca59f747fc620e764a842801019ab3d?t=1763109742381');
             background-size: cover;
-            
             padding: 15px 30px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.2);
             display: flex;
             justify-content: center;
             align-items: center;
-            position: sticky;
+
+            position: sticky;         /* 电脑端：粘在视口顶部 */
             top: 0;
             z-index: 1000;
+
+            /* 关键：sticky 的祖先链上不能有 overflow: hidden/auto/scroll */
+            /* body、html、.main-container 都没设 overflow，所以这里能正常粘住 */
+            overflow: visible;
+
             backdrop-filter: blur(5px);
         }
         
@@ -2177,19 +2179,19 @@
         /* ===== 手机横屏时的对话模式尺寸适配 ===== */
         @media (max-width: 1024px) and (orientation: landscape) {
             .vn-dialog-area {
-                bottom: 6vh;        /* 横屏高度小，留够按钮空间 */
-                width: calc(100vw - 256px);
-                max-width: calc(100vw - 256px);
+                bottom: 2vh;        /* 横屏高度非常小，尽量贴底 */
+                width: min(70vw, 820px);
                 left: 50%;
                 transform: translateX(-50%);
             }
 
+            /* 横屏对话框高度从 20vh 降到 16vh，避免撑爆小屏幕 */
             .vn-overlay {
-                --vn-dialog-height: 20vh;   /* ★ 对话框高度调低 */
+                --vn-dialog-height: 16vh;
             }
 
             .vn-dialog {
-                padding: 8px 14px 16px;
+                padding: 8px 14px 14px;
             }
 
             .vn-name {
@@ -2197,22 +2199,22 @@
                 margin-bottom: 3px;
             }
 
-            /* 手机端角色名保持原样，不跟随主题放大 */
             .vn-overlay.vn-theme-theater .vn-name {
                 font-size: 15px;
             }
 
             .vn-text {
-                font-size: 14px;
-                line-height: 1.45;
+                font-size: 13px;     /* 横屏再小一号 */
+                line-height: 1.4;
             }
 
+            /* 立绘也跟着缩，否则 52vh 默认值会把对话框顶飞 */
             .vn-portrait-slot {
-                height: 42vh;
+                height: min(36vh, 240px);
             }
 
             .vn-topbar {
-                top: calc(100% + 4px);   /* 保持对话框下方，但现在有空间了 */
+                top: calc(100% + 4px);
                 gap: 4px;
             }
 
