@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -27,6 +27,10 @@
         /* ========== 网站背景 ========== */
         html {
             background: #111;
+            overflow-x: hidden;  /* ← 锁死横向滚动，100vw 溢出也不会出滚动条 */
+        }
+        body {
+            overflow-x: hidden;  /* ← 双重保险 */
         }
 
         body {
@@ -38,10 +42,10 @@
         }
         #pageBackground {
             position: fixed;
-            inset: 0;  /* top/left/right/bottom 同时设 0，精确覆盖 */
-
-            width: 100dvw;
-            height: 100dvh;       /* 动态视口高度：跟随地址栏折叠实时变化 */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;  /* ← 用四向锚定，精确覆盖 */
 
             background-color: #111;
             background-size: cover;
@@ -2006,7 +2010,7 @@
 
         .vn-opening-stage {
             position: relative;
-            width: 100dvw;
+            width: 100vw;
             height: 100vh;
             aspect-ratio: auto;
             background: #000;
@@ -2177,8 +2181,8 @@
         @media (max-width: 1024px) and (orientation: landscape) {
             .vn-dialog-area {
                 bottom: 6vh;        /* 横屏高度小，留够按钮空间 */
-                width: calc(100dvw - 256px);
-                max-width: calc(100dvw - 256px);
+                width: calc(100vw - 256px);
+                max-width: calc(100vw - 256px);
                 left: 50%;
                 transform: translateX(-50%);
             }
