@@ -991,11 +991,12 @@
         }
         /* 关键：auto auto 会把左两列撑到 max-content，note 的 1fr 没空间 */
         /* 用 max-content 明确限制：只按实际内容宽度来 */
-        .char-attr-row { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; align-items: baseline; font-size: 15px; font-family: 'Consolas', monospace; padding: 2px 0; }
-        /* k 和 v 挤在第一列里靠紧显示 */
-        .char-attr-row .k { color: #6f9c83; white-space: nowrap; display: inline; margin-right: 3px; }
-        .char-attr-row .v { color: #d5f0e2; font-weight: 700; white-space: nowrap; display: inline; }
-        .char-attr-row .note { color: #8fbfa4; font-size: 12px; text-align: left; word-break: break-word; overflow-wrap: anywhere; min-width: 0; }
+        .char-attr-row { display: grid; grid-template-columns: max-content 1fr; gap: 2px 0; align-items: baseline; font-size: 15px; font-family: 'Consolas', monospace; padding: 2px 0; }
+        /* k 和 v 强制挤到 grid 第一列，紧挨显示 */
+        .char-attr-row .k { grid-column: 1; color: #6f9c83; display: inline; }
+        .char-attr-row .v { grid-column: 1; color: #d5f0e2; font-weight: 700; display: inline; margin-left: 0; }
+        /* note 强制放到 grid 第二列，自动换行 */
+        .char-attr-row .note { grid-column: 2; color: #8fbfa4; font-size: 12px; text-align: left; word-break: break-word; overflow-wrap: anywhere; min-width: 0; padding-left: 10px; }
 
         .char-radar { width: clamp(140px, 24vw, 200px); height: clamp(140px, 24vw, 200px); flex-shrink: 0; }
 
