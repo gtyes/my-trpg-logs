@@ -946,12 +946,20 @@
             font-family: 'Consolas', monospace;
         }
         .char-card-hero-info { flex: 1; }
+        .char-card-name {
+            color: #e8f5ee;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            word-break: break-all;
+        }
         .char-card-code {
             color: #22c55e;
             font-family: 'Consolas', 'Menlo', monospace;
-            font-size: 28px;
-            font-weight: 700;
+            font-size: 19px;
+            font-weight: 600;
             letter-spacing: 2px;
+            margin-top: 2px;
             word-break: break-all;
         }
         .char-card-meta { color: #6f9c83; font-size: 13px; margin-top: 8px; font-family: 'Consolas', monospace; }
@@ -5104,9 +5112,9 @@
                 '<div class="char-card-hero">' +
                     '<div class="char-card-avatar' + (c.avatar ? '' : ' empty') + '">' + avatar + '</div>' +
                     '<div class="char-card-hero-info">' +
-                        '<div class="char-card-code">' + escapeHtml(c.code || c.name || 'UNKNOWN') + '</div>' +
+                        '<div class="char-card-name">' + escapeHtml(c.name || c.code || 'UNKNOWN') + '</div>' +
+                        (c.code ? '<div class="char-card-code">' + escapeHtml(c.code) + '</div>' : '') +
                         '<div class="char-card-meta">' +
-                            (c.name ? '<span>姓名 ' + escapeHtml(c.name) + '</span>' : '') +
                             (c.gender ? '<span>性别 ' + escapeHtml(c.gender) + '</span>' : '') +
                             (c.department ? '<span>部门 ' + escapeHtml(c.department) + '</span>' : '') +
                         '</div>' +
@@ -5154,8 +5162,8 @@
             }).map(s => {
                 const d = skills[s.key] || {};
                 const detail = (d.detail && d.detail !== '') ? '（' + escapeHtml(d.detail) + '）' : '';
-                return '<div class="char-skill-item"><span class="name">' + escapeHtml(s.name) + '</span>' +
-                    '<span class="val">' + escapeHtml(d.value == null ? '' : d.value) + detail + '</span></div>';
+                return '<div class="char-skill-item"><span class="name">' + escapeHtml(s.name) + detail + '</span>' +
+                    '<span class="val">' + escapeHtml(d.value == null ? '' : d.value) + '</span></div>';
             }).join('');
             const skillHtml = charSection('技能', '<div class="char-skill-grid">' + skillInner + '</div>');
 
@@ -5167,7 +5175,11 @@
                 if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><span>' + escapeHtml(bg.appearance) + '</span></div>';
                 if (Array.isArray(bg.motivations) && bg.motivations.length) {
                     inner += '<div class="char-kv"><span class="k">人生动力</span><span>' +
-                        bg.motivations.map((m, i) => (i + 1) + '. ' + escapeHtml(m)).join('<br>') + '</span></div>';
+                        bg.motivations.map((m, i) => {
+                            const text = (typeof m === 'string') ? m : (m && m.text) || '';
+                            const struck = (typeof m === 'object' && m && m.struck);
+                            return (i + 1) + '. <span' + (struck ? ' style="text-decoration:line-through;opacity:.6;"' : '') + '>' + escapeHtml(text) + '</span>';
+                        }).join('<br>') + '</span></div>';
                 } else if (bg.motivation) {
                     inner += '<div class="char-kv"><span class="k">人生动力</span><span>' + escapeHtml(bg.motivation) + '</span></div>';
                 }
@@ -5203,11 +5215,14 @@
             const chaValue = (attrs.cha || {}).value;
             const relationInner = (c.relationships || []).map(r => {
                 const val = r.value == null ? '' : r.value;
+                const valStr = String(val).trim();
+                const struck = valStr !== '' && Number(valStr) === 0;
                 const maxShow = (chaValue != null && chaValue !== '') ? '/' + escapeHtml(chaValue) : '';
                 const dg = r.isDG ? '√' : (r.isDG === false ? '×' : '');
-                return '<div class="char-kv"><span class="k">' + escapeHtml(r.name) + '</span><span>' +
+                const strikeStyle = struck ? ' style="text-decoration:line-through;opacity:.6;"' : '';
+                return '<div class="char-kv"><span class="k"' + strikeStyle + '>' + escapeHtml(r.name) + '</span><span' + strikeStyle + '>' +
                     escapeHtml(r.description || '') +
-                    (val !== '' ? '　关系值 ' + escapeHtml(val) + maxShow : '') +
+                    (valStr !== '' ? '　关系值 ' + escapeHtml(val) + maxShow : '') +
                     (dg ? '　DG ' + dg : '') +
                     '</span></div>';
             }).join('');

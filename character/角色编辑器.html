@@ -165,9 +165,12 @@
         <div class="field"><label>外貌描述</label><textarea v-model="character.background.appearance" placeholder="外貌描述"></textarea></div>
         <div class="list-head"><span class="lbl">人生动力（可多条）</span><button class="mini" @click="addMotivation">+ 添加</button></div>
         <div v-if="!character.background.motivations.length" class="empty">暂无。</div>
-        <div v-for="(m,i) in character.background.motivations" :key="'mo'+i" class="list-item cols2">
+        <div v-for="(m,i) in character.background.motivations" :key="'mo'+i" class="list-item" style="grid-template-columns: auto 1fr auto auto;">
             <span style="color:#7b8794;">{{ i+1 }}.</span>
-            <input v-model="character.background.motivations[i]" placeholder="人生动力">
+            <input v-model="m.text" placeholder="人生动力">
+            <label style="display:flex; align-items:center; gap:4px; font-size:12px; white-space:nowrap;">
+                <input type="checkbox" v-model="m.struck"> 划掉
+            </label>
             <button class="mini" @click="removeMotivation(i)">删</button>
         </div>
         <div class="list-head"><span class="lbl">精神疾病（可多条）</span><button class="mini" @click="addMentalIllness">+ 添加</button></div>
@@ -345,7 +348,7 @@ function emptyCharacter() {
     const skills = {};
     SKILLS.forEach(s => { skills[s.key] = { value: '', detail: s.specific ? '' : '' }; });
     return {
-        name: '', code: '', avatar: '', gender: '', department: '',
+        name: '', code: '', avatar: '', gender: '', department: '', occupation: '',
         attributes,
         variable: {
             hp: { value: '', max: '' },
@@ -397,8 +400,10 @@ function normalizeCharacter(d) {
         base.background = {
             appearance: d.background.appearance || '',
             motivations: Array.isArray(d.background.motivations)
-                ? d.background.motivations
-                : (d.background.motivation ? [d.background.motivation] : []),
+                ? d.background.motivations.map(m => (typeof m === 'string'
+                    ? { text: m, struck: false }
+                    : { text: (m && m.text) || '', struck: !!(m && m.struck) }))
+                : (d.background.motivation ? [{ text: d.background.motivation, struck: false }] : []),
             mentalIllnesses: Array.isArray(d.background.mentalIllnesses) ? d.background.mentalIllnesses : [],
             story: d.background.story || ''
         };
@@ -448,7 +453,7 @@ createApp({
         remove(field, i) { this.character[field].splice(i, 1); },
         addMentalIllness() { this.character.background.mentalIllnesses.push(''); },
         removeMentalIllness(i) { this.character.background.mentalIllnesses.splice(i, 1); },
-        addMotivation() { this.character.background.motivations.push(''); },
+        addMotivation() { this.character.background.motivations.push({ text: '', struck: false }); },
         removeMotivation(i) { this.character.background.motivations.splice(i, 1); },
         autoFillVariable() {
             const con = Number(this.character.attributes.con.value);
