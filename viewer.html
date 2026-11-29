@@ -945,7 +945,7 @@
             letter-spacing: 2px;
             font-family: 'Consolas', monospace;
         }
-        .char-card-hero-info { flex: 1; }
+        .char-card-identity { min-width: 0; flex-shrink: 0; }
         .char-card-name {
             color: #e8f5ee;
             font-size: 28px;
@@ -962,8 +962,24 @@
             margin-top: 2px;
             word-break: break-all;
         }
-        .char-card-meta { color: #6f9c83; font-size: 13px; margin-top: 8px; font-family: 'Consolas', monospace; }
-        .char-card-meta span { margin-right: 18px; }
+        .char-card-facts { margin-top: 10px; }
+        .char-fact { display: flex; gap: 8px; font-size: 13px; color: #c8e6d0; padding: 2px 0; }
+        .char-fact .lbl { color: #6f9c83; min-width: 36px; flex-shrink: 0; }
+
+        .char-attr-panel {
+            flex-shrink: 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 0 20px;
+            border-left: 1px solid rgba(34, 197, 94, 0.15);
+        }
+        .char-attr-row { display: flex; justify-content: space-between; gap: 14px; font-size: 13px; font-family: 'Consolas', monospace; }
+        .char-attr-row .k { color: #6f9c83; }
+        .char-attr-row .v { color: #d5f0e2; font-weight: 700; }
+
+        .char-radar { width: 190px; height: 190px; flex-shrink: 0; }
 
         .char-sec { margin-bottom: 20px; }
         .char-sec-title {
@@ -1002,7 +1018,18 @@
 
         .char-kv { display: flex; gap: 10px; font-size: 13px; color: #c8e6d0; padding: 3px 0; }
         .char-kv .k { color: #6f9c83; min-width: 100px; flex-shrink: 0; }
+        .char-kv .w { line-height: 1.7; }
+        .char-li { display: block; padding-left: 14px; position: relative; line-height: 1.7; }
+        .char-li::before { content: '•'; position: absolute; left: 2px; color: #22c55e; }
         .char-text { color: #c8e6d0; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+
+        .char-timeline { position: relative; padding-left: 16px; }
+        .char-timeline::before { content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 1px; background: rgba(34, 197, 94, 0.25); }
+        .char-tl-item { position: relative; padding: 0 0 14px 8px; }
+        .char-tl-item:last-child { padding-bottom: 0; }
+        .char-tl-dot { position: absolute; left: -16px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #0a120e; border: 2px solid #22c55e; box-sizing: border-box; }
+        .char-tl-time { color: #22c55e; font-family: 'Consolas', monospace; font-size: 12px; letter-spacing: 1px; }
+        .char-tl-event { color: #c8e6d0; font-size: 13px; line-height: 1.6; margin-top: 2px; }
 
         .char-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .char-table th, .char-table td { border: 1px solid #1a3a2a; padding: 7px 9px; text-align: left; color: #c8e6d0; }
@@ -5021,6 +5048,10 @@
                 .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
+        function nl2br(s) {
+            return escapeHtml(s).replace(/\r\n/g, '\n').replace(/\n/g, '<br>');
+        }
+
         async function openCharPanel() {
             const overlay = document.getElementById('charPanelOverlay');
             if (!overlay) return;
@@ -5145,6 +5176,20 @@
             return '<svg class="char-radar" viewBox="0 0 210 210" aria-label="属性雷达图">' + s + '</svg>';
         }
 
+        function renderTimeline(items) {
+            if (!items || !items.length) return '';
+            const inner = items.map(it => {
+                const time = (it && it.time) ? it.time : '';
+                const event = (it && it.event) ? it.event : '';
+                return '<div class="char-tl-item">' +
+                    '<span class="char-tl-dot"></span>' +
+                    (time ? '<div class="char-tl-time">' + escapeHtml(time) + '</div>' : '') +
+                    (event ? '<div class="char-tl-event">' + nl2br(event) + '</div>' : '') +
+                '</div>';
+            }).join('');
+            return charSection('经历时间线', '<div class="char-timeline">' + inner + '</div>');
+        }
+
         function renderCharCard(c) {
             const el = document.getElementById('charCard');
             if (!el) return;
@@ -5216,25 +5261,25 @@
             let bgHtml = '';
             if (bg && typeof bg === 'object') {
                 let inner = '';
-                if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><span>' + escapeHtml(bg.appearance) + '</span></div>';
+                if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><span class="w">' + nl2br(bg.appearance) + '</span></div>';
                 if (Array.isArray(bg.motivations) && bg.motivations.length) {
-                    inner += '<div class="char-kv"><span class="k">人生动力</span><span>' +
-                        bg.motivations.map((m, i) => {
+                    inner += '<div class="char-kv"><span class="k">人生动力</span><span class="w">' +
+                        bg.motivations.map((m) => {
                             const text = (typeof m === 'string') ? m : (m && m.text) || '';
                             const struck = (typeof m === 'object' && m && m.struck);
-                            return (i + 1) + '. <span' + (struck ? ' style="text-decoration:line-through;opacity:.6;"' : '') + '>' + escapeHtml(text) + '</span>';
-                        }).join('<br>') + '</span></div>';
+                            return '<span class="char-li"' + (struck ? ' style="text-decoration:line-through;opacity:.6;"' : '') + '>' + escapeHtml(text) + '</span>';
+                        }).join('') + '</span></div>';
                 } else if (bg.motivation) {
-                    inner += '<div class="char-kv"><span class="k">人生动力</span><span>' + escapeHtml(bg.motivation) + '</span></div>';
+                    inner += '<div class="char-kv"><span class="k">人生动力</span><span class="w">' + escapeHtml(bg.motivation) + '</span></div>';
                 }
                 if (Array.isArray(bg.mentalIllnesses) && bg.mentalIllnesses.length) {
-                    inner += '<div class="char-kv"><span class="k">精神疾病</span><span>' +
-                        bg.mentalIllnesses.map((m, i) => (i + 1) + '. ' + escapeHtml(m)).join('<br>') + '</span></div>';
+                    inner += '<div class="char-kv"><span class="k">精神疾病</span><span class="w">' +
+                        bg.mentalIllnesses.map((m) => '<span class="char-li">' + escapeHtml(m) + '</span>').join('') + '</span></div>';
                 }
-                if (bg.story) inner += '<div class="char-kv"><span class="k">背景故事</span><span>' + escapeHtml(bg.story) + '</span></div>';
+                if (bg.story) inner += '<div class="char-kv"><span class="k">背景故事</span><span class="w">' + nl2br(bg.story) + '</span></div>';
                 bgHtml = charSection('背景', inner);
             } else if (typeof c.background === 'string' && c.background) {
-                bgHtml = charSection('背景', '<div class="char-text">' + escapeHtml(c.background) + '</div>');
+                bgHtml = charSection('背景', '<div class="char-text">' + nl2br(c.background) + '</div>');
             }
 
             // 特训
@@ -5271,17 +5316,17 @@
                     '</span></div>';
             }).join('');
             const relationHtml = charSection('重要关系', relationInner);
-            const condInner = (c.permanentConditions || []).map((p, i) =>
-                '<div class="char-kv"><span class="k">' + (i + 1) + '</span><span>' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span></div>'
+            const condInner = (c.permanentConditions || []).map((p) =>
+                '<span class="char-li">' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span>'
             ).join('');
-            const condHtml = charSection('永久伤残 / 顽疾 / 成瘾', condInner);
-            const timelineHtml = charSection('经历时间线', tableOf(c.timeline, [{label:'时间', key:'time'}, {label:'事件', key:'event'}]));
+            const condHtml = charSection('永久伤残 / 顽疾 / 成瘾', condInner ? '<div>' + condInner + '</div>' : '');
+            const timelineHtml = renderTimeline(c.timeline);
 
             const meleeHtml = (c.meleeBonus != null && c.meleeBonus !== '')
                 ? charSection('近战加成', '<div class="char-text">+' + escapeHtml(c.meleeBonus) + '</div>')
                 : '';
 
-            const col1 = attrHtml + varHtml;
+            const col1 = varHtml;
             const col2 = skillHtml + bgHtml;
             const col3 = meleeHtml + weaponHtml + relationHtml + carriedHtml + armorHtml + trainHtml + condHtml + timelineHtml;
 
