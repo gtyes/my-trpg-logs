@@ -2888,9 +2888,9 @@
                                         </div>
                                     </div>
                                 </div>
-
+                                <div class="format-setting-group" v-show="!characterInfoListCollapsed"></div>
                                 <!-- 角色信息列表 -->
-                                <div class="format-setting-group">
+                                <div class="format-setting-group" v-show="!characterInfoListCollapsed">
                                     <div class="format-setting-title">角色信息列表</div>
                                     <div style="font-size: 12px; color: #666; margin-bottom: 8px;">
                                         勾选当前日志中出现的角色，并填写对应的角色 JSON 文件名（位于 character 文件夹）；全部不勾选则不显示角色按钮。
@@ -4189,6 +4189,7 @@
                 channelRuleListCollapsed: true,
                 characterRuleListCollapsed: true,
                 logs: [],
+                characterInfoListCollapsed: true,            
                 characters: [],   // 角色信息列表：[{ file, enabled }]
                 currentFileHandle: null,
                 currentFileName: '',
