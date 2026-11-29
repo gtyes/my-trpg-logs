@@ -1681,6 +1681,14 @@
         }
 
         function renderVnStep() {
+            // 状态面板实时同步变量变化
+            refreshCharDisplay();
+            const panel = document.getElementById('charStatusPanel');
+            if (panel && panel.style.display !== 'none' && panel.offsetParent !== null) {
+                renderStatusPanel();
+            }
+
+            clearVnTimers();
             clearVnTimers();
             refreshVnLogMenuCurrent();
             const chapterMenu = document.getElementById('vnChapterMenu');
