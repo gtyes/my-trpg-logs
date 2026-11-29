@@ -2618,18 +2618,26 @@
                 .filter(Boolean);
         }
 
+        function normalizeCharName(s) {
+            return String(s || '')
+                .normalize('NFKC')
+                .replace(/[・‧⋅∙]/g, '·')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
         function getLogCharacterEntries() {
             const chars = (logData && Array.isArray(logData.characters)) ? logData.characters : [];
             return chars
                 .filter(c => c && c.enabled !== false)
                 .map(c => (typeof c === 'string'
                     ? { name: '', file: c }
-                    : { name: String(c.name || '').trim(), file: String(c.file || '').trim() }))
+                    : { name: normalizeCharName(c.name), file: String(c.file || '').trim() }))
                 .filter(e => e.file);
         }
 
         function findCharacterByName(name) {
-            const key = String(name || '').trim();
+            const key = normalizeCharName(name);
             if (!key) return null;
             if (charLogNameMap.has(key)) return charLogNameMap.get(key);
             for (const [logName, char] of charLogNameMap) {
