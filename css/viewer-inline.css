@@ -596,7 +596,7 @@
             z-index: 2000;
             overflow: hidden;
             background: #111;
-            --vn-dialog-height: 235px;
+            --vn-dialog-height: 210px;
         }
 
         .vn-overlay.show {
@@ -689,7 +689,7 @@
         .vn-dialog-area {
             position: absolute;
             left: 50%;
-            bottom: 50px;
+            bottom: 30px;
             transform: translateX(-50%);
             width: min(1180px, 92vw);
             z-index: 2;
@@ -847,6 +847,76 @@
             -webkit-backdrop-filter: blur(2px);
         }
         .char-panel-overlay.show { display: block; }
+
+        .char-status-panel {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 2600;
+            min-width: 240px;
+            max-width: 360px;
+            background: rgba(7, 13, 10, 0.82);
+            border: 1px solid #1f4d3a;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+        .char-status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-bottom: 1px solid #1f4d3a;
+            color: #22c55e;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .char-status-close {
+            background: transparent;
+            border: 1px solid #22c55e;
+            color: #22c55e;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1;
+        }
+        .char-status-close:hover { background: #22c55e; color: #04130c; }
+        .char-status-list { max-height: 60vh; overflow-y: auto; }
+        .char-status-empty { color: #4c6b5a; font-size: 12px; padding: 12px; }
+        .char-status-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 6px 12px;
+            border-bottom: 1px solid rgba(34, 197, 94, 0.08);
+            font-size: 13px;
+        }
+        .char-status-item:last-child { border-bottom: none; }
+        .char-status-item .name {
+            color: #c8e6d0;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .char-status-item .vals {
+            display: flex;
+            gap: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            color: #d5f0e2;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .char-status-item .vals span { display: inline-flex; gap: 3px; }
+        .char-status-item .vals .lbl { color: #6f9c83; font-style: normal; }
 
         .char-panel {
             position: absolute;
@@ -2231,7 +2301,7 @@
         /* ===== 手机横屏对话模式 ===== */
         @media (max-width: 1024px) and (orientation: landscape) {
             .vn-dialog-area {
-                bottom: 34px;
+                bottom: 30px;
                 width: calc(100vw - 256px);
                 max-width: calc(100vw - 256px);
                 left: 50%;
