@@ -899,54 +899,82 @@
         }
         .char-status-item .vals span { display: inline-flex; gap: 2px; }
         .char-status-item .vals .lbl { color: rgba(255,255,255,0.45); font-style: normal; font-size: 10px; }
-        /* 简洁风数值条 */
         /* 简洁风数值条（竖排堆叠） */
+        .char-status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 0;
+        }
+        .char-status-item .avatar {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: rgba(255,255,255,0.8);
+            overflow: hidden;
+        }
+        .char-status-item .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
         .char-status-item .stat-bars {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 3px;
             flex: 1;
             min-width: 0;
         }
         .char-status-item .stat-bar-row {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
             font-family: 'Consolas', monospace;
-            font-size: 10px;
+            font-size: 13px;
         }
         .char-status-item .stat-bar-lbl {
-            color: rgba(255,255,255,0.5);
+            color: rgba(255,255,255,0.55);
             flex-shrink: 0;
-            width: 22px;
+            width: 28px;
+            font-size: 12px;
         }
         .char-status-item .stat-bar {
             position: relative;
             flex: 1;
             min-width: 0;
-            height: 5px;
+            height: 8px;
             background: rgba(255,255,255,0.15);
-            border-radius: 2px;
+            border-radius: 3px;
         }
         .char-status-item .stat-bar-fill {
             position: absolute;
             left: 0;
             top: 0;
             bottom: 0;
-            background: rgba(255,255,255,0.75);
-            border-radius: 2px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 3px;
             transition: width 0.3s ease;
         }
         .char-status-item .stat-bar-num {
-            color: rgba(255,255,255,0.85);
+            color: rgba(255,255,255,0.9);
             flex-shrink: 0;
+            font-size: 12px;
+            min-width: 40px;
+            text-align: right;
         }
         .char-status-item .stat-bp {
             font-family: 'Consolas', monospace;
-            font-size: 11px;
+            font-size: 14px;
             color: #ef4444;
             flex-shrink: 0;
-            margin-top: 2px;
+            margin-top: 4px;
+            font-weight: 700;
         }
         .char-panel {
             position: absolute;
