@@ -1159,7 +1159,7 @@
             const overlay = document.getElementById('vnOverlay');
             const dialog = document.querySelector('.vn-dialog');
             if (overlay && dialog) overlay.style.setProperty('--vn-dialog-height-px', dialog.offsetHeight + 'px');
-
+            overlay.classList.add('vn-fullscreen');
             const el = document.documentElement;
 
             console.log('[Fullscreen] enabled =', document.fullscreenEnabled);
@@ -1200,7 +1200,7 @@
 
             if (fsEl) {
                 document.getElementById('vnOverlay').style.removeProperty('--vn-dialog-height-px');
-
+                document.getElementById('vnOverlay').classList.remove('vn-fullscreen');
                 if (document.exitFullscreen) {
                     document.exitFullscreen().catch(() => {});
                 } else if (document.webkitExitFullscreen) {
