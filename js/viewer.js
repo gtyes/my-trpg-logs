@@ -2657,19 +2657,24 @@
                     const max = Number(obj && obj.max);
                     if (!obj || cur == null || cur === '' || max == null || max === '' || max <= 0) return '';
                     const pct = Math.min(100, Math.max(0, cur / max * 100));
-                    return '<span class="stat-bar-row">' +
-                        '<span class="stat-bar-lbl">' + abbr + '</span>' +
-                        '<span class="stat-bar"><span class="stat-bar-fill" style="width:' + pct + '%"></span></span>' +
-                        '<span class="stat-bar-num">' + cur + '/' + max + '</span>' +
-                    '</span>';
+                    return '<div class="stat-bar">' +
+                        '<div class="bar-label"><span>' + abbr + '</span><span>' + cur + ' / ' + max + '</span></div>' +
+                        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+                    '</div>';
                 };
                 const hpBar = makeBar(v.hp, 'HP');
                 const wpBar = makeBar(v.wp, 'WP');
                 const sanBar = makeBar(v.san, 'SAN');
                 const bpVal = (v.breakingPoint != null && v.breakingPoint !== '') ? escapeHtml(v.breakingPoint) : '—';
-                const bpRow = '<span class="stat-bar-row">' +
-                    '<span class="stat-bar-lbl" style="color:rgba(255,255,255,0.9)">BP</span>' +
-                    '<span class="stat-bar-num" style="color:#ef4444; font-weight:700">' + bpVal + '</span>' +
+                const bpRow = '<div class="stat-bar" style="border-bottom:none">' +
+                    '<div class="bar-label"><span>BP</span><span style="color:#ef4444;font-weight:700">' + bpVal + '</span></div>' +
+                '</div>';
+                return '<div class="char-status-item">' +
+                    '<span class="avatar">' + avatarImg + '</span>' +
+                    '<div class="stat-bars">' + hpBar + wpBar + sanBar + bpRow + '</div>' +
+                '</div>';
+            }).join('');
+700">' + bpVal + '</span>' +
                 '</span>';
                 return '<div class="char-status-item">' +
                     '<span class="avatar">' + avatarImg + '</span>' +
