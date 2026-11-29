@@ -48859,6 +48859,68 @@
       "ttsCharCount": 31
     },
     {
+      "id": "msg-1596",
+      "time": "2026-06-11T13:41:02.703301Z",
+      "name": "李玫，特工简",
+      "text": "“附近都有哪些酒店？说不定它改过名字。”我凑过去一起看。",
+      "color": "#e83929",
+      "channel": "主频道",
+      "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/7cea46f8c38d758951bbb35022c4ca74363fd9066f705548e22520e0cbe22e35?t=1780770573192",
+      "to": null,
+      "dice": null,
+      "extend": null,
+      "messageImage": null,
+      "isChapter": false,
+      "nameUseImage": false,
+      "nameBackground": null,
+      "nameOpacity": 0.85,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleUseImage": false,
+      "bubbleColor": null,
+      "bubbleOpacity": 0.85,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false,
+      "ttsHash": "82ddfddf226357d1ffc168a3bab89efd7e9eb85581b4e3717bb8a23cfca23665",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/82/82ddfddf226357d1ffc168a3bab89efd7e9eb85581b4e3717bb8a23cfca23665.mp3",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Erinome",
+      "ttsCharCount": 28
+    },
+    {
+      "id": "msg-1597",
+      "time": "2026-06-11T13:41:55.392912Z",
+      "name": "赫里斯·埃马尔",
+      "text": "我看看那里附近的酒店名都是什么。",
+      "color": "#ffc107",
+      "channel": "主频道",
+      "icon": "https://storage.ccfolia-cdn.net/users/gZf3RgiWiIgyKe5KyfnYV5HPdex2/files/62e7f5d4d1bde6aa51bfe5f6602f755e2714ecf799264b60276cda6b564b2293?t=1780753861618",
+      "to": null,
+      "dice": null,
+      "extend": null,
+      "messageImage": null,
+      "isChapter": false,
+      "nameUseImage": false,
+      "nameBackground": null,
+      "nameOpacity": 0.85,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleUseImage": false,
+      "bubbleColor": null,
+      "bubbleOpacity": 0.85,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false,
+      "ttsHash": "af031b3b9c7f930c44fc475af98c4dd11b2c7a404da50fd5014d7a94a2353924",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/af/af031b3b9c7f930c44fc475af98c4dd11b2c7a404da50fd5014d7a94a2353924.mp3",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Achird",
+      "ttsCharCount": 16
+    },
+    {
       "id": "msg-1585",
       "time": "2026-06-11T13:35:32.046335Z",
       "name": "掌局者",
@@ -49198,68 +49260,6 @@
       "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/75/75b490f932873827eb8bb1d639d67da9f6f16642e778487377f8836ae23e628f.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
       "ttsCharCount": 20
-    },
-    {
-      "id": "msg-1596",
-      "time": "2026-06-11T13:41:02.703301Z",
-      "name": "李玫，特工简",
-      "text": "“附近都有哪些酒店？说不定它改过名字。”我凑过去一起看。",
-      "color": "#e83929",
-      "channel": "主频道",
-      "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/7cea46f8c38d758951bbb35022c4ca74363fd9066f705548e22520e0cbe22e35?t=1780770573192",
-      "to": null,
-      "dice": null,
-      "extend": null,
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "82ddfddf226357d1ffc168a3bab89efd7e9eb85581b4e3717bb8a23cfca23665",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/82/82ddfddf226357d1ffc168a3bab89efd7e9eb85581b4e3717bb8a23cfca23665.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Erinome",
-      "ttsCharCount": 28
-    },
-    {
-      "id": "msg-1597",
-      "time": "2026-06-11T13:41:55.392912Z",
-      "name": "赫里斯·埃马尔",
-      "text": "我看看那里附近的酒店名都是什么。",
-      "color": "#ffc107",
-      "channel": "主频道",
-      "icon": "https://storage.ccfolia-cdn.net/users/gZf3RgiWiIgyKe5KyfnYV5HPdex2/files/62e7f5d4d1bde6aa51bfe5f6602f755e2714ecf799264b60276cda6b564b2293?t=1780753861618",
-      "to": null,
-      "dice": null,
-      "extend": null,
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "af031b3b9c7f930c44fc475af98c4dd11b2c7a404da50fd5014d7a94a2353924",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/af/af031b3b9c7f930c44fc475af98c4dd11b2c7a404da50fd5014d7a94a2353924.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Achird",
-      "ttsCharCount": 16
     },
     {
       "id": "msg-1598",
@@ -49634,37 +49634,6 @@
       "ttsCharCount": 18
     },
     {
-      "id": "msg-1610",
-      "time": "2026-06-11T13:46:59.198292Z",
-      "name": "赫里斯·埃马尔",
-      "text": "在看酒店名字之余再对比一下约书亚发来的图片上的字迹。",
-      "color": "#ffc107",
-      "channel": "主频道",
-      "icon": "https://storage.ccfolia-cdn.net/users/gZf3RgiWiIgyKe5KyfnYV5HPdex2/files/62e7f5d4d1bde6aa51bfe5f6602f755e2714ecf799264b60276cda6b564b2293?t=1780753861618",
-      "to": null,
-      "dice": null,
-      "extend": null,
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "746bc8b6e4d2ebd2bd44fe00ca238ffc811633aa8452e0c9ebf6530955cc3699",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/74/746bc8b6e4d2ebd2bd44fe00ca238ffc811633aa8452e0c9ebf6530955cc3699.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Achird",
-      "ttsCharCount": 26
-    },
-    {
       "id": "msg-1611",
       "time": "2026-06-11T13:46:15.907784Z",
       "name": "掌局者",
@@ -49820,74 +49789,12 @@
       "ttsCharCount": 7
     },
     {
-      "id": "msg-1616",
-      "time": "2026-06-11T13:47:22.418535Z",
-      "name": "掌局者",
-      "text": "没了你回来吧",
-      "color": "#e0e0e0",
-      "channel": "闲聊",
-      "icon": null,
-      "to": null,
-      "dice": null,
-      "extend": null,
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "beed4a6b5a746f3fd0a0eef8e8561bf745601ecfc15fe65893373d8bcdd6c49d",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/be/beed4a6b5a746f3fd0a0eef8e8561bf745601ecfc15fe65893373d8bcdd6c49d.mp3",
-      "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 6
-    },
-    {
-      "id": "msg-1617",
-      "time": "2026-06-11T13:48:35.268328Z",
-      "name": "李玫，特工简",
-      "text": "辛苦了辛苦了",
-      "color": "#e83929",
-      "channel": "闲聊",
-      "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/7cea46f8c38d758951bbb35022c4ca74363fd9066f705548e22520e0cbe22e35?t=1780770573192",
-      "to": null,
-      "dice": null,
-      "extend": null,
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "d9de271cf577d65a132ec8beb19f98a16b43a3ec84962378aea7dd55a2ac4ed6",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/d9/d9de271cf577d65a132ec8beb19f98a16b43a3ec84962378aea7dd55a2ac4ed6.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Erinome",
-      "ttsCharCount": 6
-    },
-    {
-      "id": "msg-1618",
-      "time": "2026-06-11T13:49:08.058619Z",
+      "id": "msg-1610",
+      "time": "2026-06-11T13:46:59.198292Z",
       "name": "赫里斯·埃马尔",
-      "text": "辛苦了辛苦了",
+      "text": "在看酒店名字之余再对比一下约书亚发来的图片上的字迹。",
       "color": "#ffc107",
-      "channel": "闲聊",
+      "channel": "主频道",
       "icon": "https://storage.ccfolia-cdn.net/users/gZf3RgiWiIgyKe5KyfnYV5HPdex2/files/62e7f5d4d1bde6aa51bfe5f6602f755e2714ecf799264b60276cda6b564b2293?t=1780753861618",
       "to": null,
       "dice": null,
@@ -49907,10 +49814,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "2a751ba165462bf26a414a7f213fcbde4af4d16dce2296f8804c4d4c435e8c42",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/2a/2a751ba165462bf26a414a7f213fcbde4af4d16dce2296f8804c4d4c435e8c42.mp3",
+      "ttsHash": "746bc8b6e4d2ebd2bd44fe00ca238ffc811633aa8452e0c9ebf6530955cc3699",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/74/746bc8b6e4d2ebd2bd44fe00ca238ffc811633aa8452e0c9ebf6530955cc3699.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Achird",
-      "ttsCharCount": 6
+      "ttsCharCount": 26
     },
     {
       "id": "msg-1619",
@@ -51063,7 +50970,7 @@
       "id": "msg-1656",
       "time": "2026-06-11T14:04:02.632613Z",
       "name": "掌局者",
-      "text": "你们来到一家中餐馆，红色的照片，金色的字，写着“金龙饭店”四个繁体，门口蹲着两只不大的石狮子，内部也是经典的中餐厅装潢，红白格子的塑料桌布，墙上挂着山水画，你们选了靠窗的位置坐下。傍晚时分，窗玻璃上映着街灯的光，和店内的人影叠在一起，让你们有些分不清哪一层在里面、哪一层在外面。",
+      "text": "你们来到一家中餐馆，红色的招牌与金色的字，写着“金龙饭店”四个繁体，门口蹲着两只石狮子，内部也是经典的中餐厅装潢，红白格子的塑料桌布，墙上挂着山水画，你们选了靠窗的位置坐下。傍晚时分，窗玻璃上映着街灯的光，和店内的人影叠在一起，让你们有些分不清哪一层在里面、哪一层在外面。",
       "color": "#e0e0e0",
       "channel": "主频道",
       "icon": null,
@@ -51085,10 +50992,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "1581d755fc2102eac1775ebed85c4732f4c20bc7c0643ca27e8c028b7994f179",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/15/1581d755fc2102eac1775ebed85c4732f4c20bc7c0643ca27e8c028b7994f179.mp3",
+      "ttsHash": "8726e709254fdafe634ea7225c75b760531eefecd4321a74b201db6902876e1b",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/87/8726e709254fdafe634ea7225c75b760531eefecd4321a74b201db6902876e1b.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 139
+      "ttsCharCount": 136
     },
     {
       "id": "msg-1657",
@@ -51714,7 +51621,7 @@
       "id": "msg-1677",
       "time": "2026-06-11T14:11:22.436054Z",
       "name": "掌局者",
-      "text": "菜单上的招牌菜列了四个菜，排在第一个的是“香酥鸭”，后面跟着一长串描述，大概写的是外脆里嫩、秘制酱料。很快，你们的菜就被服务员送来了，一份宫保鸡丁——花生米和干辣椒段混在鸡丁里，酱汁收得很干；然后是金黄色的炒饭，蛋碎裹在米粒上，葱花均匀地撒在表面；芥菜饺子皮蒸得微微透明，能看到里面深绿色的馅；豆腐汤看着有些清淡，汤面上飘着几片嫩绿的葱花和几滴芝麻油，豆腐切成小方块洒在里面；最后端上来了香酥鸭，鸭皮烤成了诱人的深褐色，鸭肉还保持着湿润，渗出来的油脂和盘底垫着的生菜叶子粘在一起。",
+      "text": "菜单上的招牌菜列了四个菜，排在第一个的是“香酥鸭”，后面跟着一长串描述，大概写的是外脆里嫩、秘制酱料。很快，你们的菜就被服务员送来了，一份宫保鸡丁——花生米和干辣椒段混在鸡丁里，酱汁收干；然后是金黄色的炒饭，蛋碎裹在米粒上，葱花均匀地撒在表面；芥菜饺子皮蒸得微微透明，能看到里面深绿色的馅；豆腐汤看着有些清淡，汤面上飘着几片嫩绿的葱花和几滴芝麻油，豆腐切成小方块洒在里面；最后端上来了香酥鸭，鸭皮烤成了诱人的深褐色，鸭肉还保持着湿润，渗出来的油脂和盘底垫着的生菜叶子粘在一起。",
       "color": "#e0e0e0",
       "channel": "主频道",
       "icon": null,
@@ -51736,10 +51643,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "891b06f8bcb32fb41b335592b5b595f9813621deaf216cdd519a0d5c996b7199",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/89/891b06f8bcb32fb41b335592b5b595f9813621deaf216cdd519a0d5c996b7199.mp3",
+      "ttsHash": "b76f5d798094d5337fb55cdf29cd22ad3b6c2a0e957ed0a848d1d7fa72f21cb2",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/b7/b76f5d798094d5337fb55cdf29cd22ad3b6c2a0e957ed0a848d1d7fa72f21cb2.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 240
+      "ttsCharCount": 238
     },
     {
       "id": "msg-1678",
@@ -70880,7 +70787,7 @@
       "id": "msg-2297",
       "time": "2026-06-12T14:48:01.911333Z",
       "name": "掌局者",
-      "text": "你们从三楼继续向上，打开顶楼的门，外面的空气涌进来——比楼道里的空气凉了很多，混着远处某个地方飘来的烧烤的烟的气味，你们看到了开阔的纽约上空，暗黑色的天空在灯火辉煌的城市灯光映照下带上了些橙色，东三十二街从脚下延伸出去，街灯亮着排成两排，远处的楼群在天际线上挤成一排深色的剪影。",
+      "text": "你们从三楼继续向上，打开顶楼的门，外面的空气涌进来——比楼道里的空气凉了很多，混着远处某个地方飘来的烧烤的烟的气味，你们看到了开阔的纽约上空，暗黑色的天空在灯火辉煌的城市灯光映照下染上了些橙色，东三十二街从脚下延伸出去，街灯亮着排成两排，远处的楼群在天际线上挤成一排深色的剪影。",
       "color": "#e0e0e0",
       "channel": "主频道",
       "icon": null,
@@ -70902,8 +70809,8 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "397f7ee76df9e18576ba24b48aa112ecc9bde4c935f20a4848551a03085355bb",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/39/397f7ee76df9e18576ba24b48aa112ecc9bde4c935f20a4848551a03085355bb.mp3",
+      "ttsHash": "776da336c8d4a079a01eb48513e0d6cea685bb99b2fd1e159a9a03f3c2b89429",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/77/776da336c8d4a079a01eb48513e0d6cea685bb99b2fd1e159a9a03f3c2b89429.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
       "ttsCharCount": 139
     },
@@ -70911,7 +70818,7 @@
       "id": "msg-2298",
       "time": "2026-06-12T14:49:34.209544Z",
       "name": "掌局者",
-      "text": "楼顶的天台是平的，什么东西都没放，简单地用石质围栏围了一圈。",
+      "text": "楼顶的天台十分平坦，什么东西都没放，简单地用石质围栏围了一圈。",
       "color": "#e0e0e0",
       "channel": "主频道",
       "icon": null,
@@ -70933,10 +70840,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "fe7f719a5bc48ded5c2e4417f54e64619a45775901df758305d8a64a81dd5672",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/fe/fe7f719a5bc48ded5c2e4417f54e64619a45775901df758305d8a64a81dd5672.mp3",
+      "ttsHash": "033bf76da063fce3d49e03d2d66a54c66045a1cca06fdab391ea6db6f756debf",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/03/033bf76da063fce3d49e03d2d66a54c66045a1cca06fdab391ea6db6f756debf.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 30
+      "ttsCharCount": 31
     },
     {
       "id": "msg-2299",
@@ -88716,7 +88623,7 @@
       "id": "msg-2865",
       "channel": "主频道",
       "name": "掌局者",
-      "text": "艺术人生公司的地址在东第二大道二十三号街区，你下楼后，开车上路，过了几条街，拐了两个弯，然后在一栋不起眼的砖楼前靠边停下。这栋楼比麦卡利斯塔大楼新一些，但也没有新到哪里去，入口是一扇玻璃门，旁边钉着一个金属牌子，上面刻着“艺术人生”四个字。",
+      "text": "艺术人生公司的地址在东第二大道二十三号街区，你下楼后，开车上路，过了几条街，拐了两个弯，然后在一栋不起眼的砖楼前靠边停下。这栋楼比麦卡利斯塔大楼新一些，但也没有新到哪里去，入口是一扇玻璃门，旁边钉着一个金属牌子，上面标着“艺术人生”。",
       "color": "#e0e0e0",
       "isDice": false,
       "extend": null,
@@ -88739,10 +88646,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "ee43f9dc0a439dd4b61e1116306be28a0460e058bcc2e4604461eab7fc51aa6c",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/ee/ee43f9dc0a439dd4b61e1116306be28a0460e058bcc2e4604461eab7fc51aa6c.mp3",
+      "ttsHash": "25ad0790f7b88e7e8bf116f8d7c2fced1ef4b98f1291abf8fc788437efa1499a",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/25/25ad0790f7b88e7e8bf116f8d7c2fced1ef4b98f1291abf8fc788437efa1499a.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 120
+      "ttsCharCount": 117
     },
     {
       "id": "msg-2866",
@@ -98231,7 +98138,7 @@
       "id": "msg-3163",
       "channel": "主频道",
       "name": "掌局者",
-      "text": "前厅的信箱室还是老样子，没有任何变化，只是踩过那些旧报纸时声响更脆更干了。楼道里比外面要凉爽一些，但一样的干燥。",
+      "text": "前厅的信箱室还是老样子，没有任何变化，只是踩过那些旧报纸时发出声响又大了些。楼道里比外面要凉爽一些，但一样的干燥。",
       "color": "#e0e0e0",
       "isDice": false,
       "extend": null,
@@ -98254,10 +98161,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "cc8ada1d37839d349bbe2c981637a09f36df97b9f87754271e31655fdd492457",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/cc/cc8ada1d37839d349bbe2c981637a09f36df97b9f87754271e31655fdd492457.mp3",
+      "ttsHash": "bc957bd682e270e469de6036a09a33ce00c1ee6b675595cb7473ede7e8aeb59f",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/bc/bc957bd682e270e469de6036a09a33ce00c1ee6b675595cb7473ede7e8aeb59f.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 56
+      "ttsCharCount": 57
     },
     {
       "id": "msg-3164",
@@ -99728,70 +99635,6 @@
       "ttsCharCount": 40
     },
     {
-      "id": "msg-3210",
-      "channel": "闲聊",
-      "name": "李玫，特工简",
-      "text": "卧槽可能真是未来的",
-      "color": "#e83929",
-      "isDice": false,
-      "extend": null,
-      "dice": null,
-      "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/6288373c8d89e054a9dd88e0089eaf2d5f8f5913f28ab35f81f0fdd78d434c5d?t=1780770388689",
-      "to": null,
-      "time": "2026-06-19T15:50:01.195Z",
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "4b3409dffd5cad8a2fa99b9adb89a04c2d91d77dd7a0711dd1f82d23516b2200",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/4b/4b3409dffd5cad8a2fa99b9adb89a04c2d91d77dd7a0711dd1f82d23516b2200.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Erinome",
-      "ttsCharCount": 9
-    },
-    {
-      "id": "msg-3211",
-      "channel": "闲聊",
-      "name": "李玫，特工简",
-      "text": "FBI数据库里能用一个名字来搜公民个人信息吗 是不是还没到那个时代",
-      "color": "#e83929",
-      "isDice": false,
-      "extend": null,
-      "dice": null,
-      "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/6288373c8d89e054a9dd88e0089eaf2d5f8f5913f28ab35f81f0fdd78d434c5d?t=1780770388689",
-      "to": null,
-      "time": "2026-06-19T15:50:01.195Z",
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "0d95606a45679d6b7c26ceebb4db1168753be1dda40fc3d862dd6c4597b2d4b6",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/0d/0d95606a45679d6b7c26ceebb4db1168753be1dda40fc3d862dd6c4597b2d4b6.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Erinome",
-      "ttsCharCount": 33
-    },
-    {
       "id": "msg-3212",
       "channel": "李玫，特工简",
       "name": "掌局者",
@@ -99822,70 +99665,6 @@
       "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/42/424d4e7440e3703065cfab5f52e0d29ba595c16fae5a179f6624b732400ecf73.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
       "ttsCharCount": 11
-    },
-    {
-      "id": "msg-3213",
-      "channel": "闲聊",
-      "name": "赫里斯·埃马尔",
-      "text": "其实我们走进这栋楼就是走进了卡尔克萨所以时空错乱发生了（胡言乱语",
-      "color": "#ffc107",
-      "isDice": false,
-      "extend": null,
-      "dice": null,
-      "icon": "https://storage.ccfolia-cdn.net/users/gZf3RgiWiIgyKe5KyfnYV5HPdex2/files/62e7f5d4d1bde6aa51bfe5f6602f755e2714ecf799264b60276cda6b564b2293?t=1780753861618",
-      "to": null,
-      "time": "2026-06-19T15:50:01.195Z",
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "9c440ef08e2bbcac2d8d25156185b361220d3afa9b55067695ea36e3adf86aee",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/9c/9c440ef08e2bbcac2d8d25156185b361220d3afa9b55067695ea36e3adf86aee.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Achird",
-      "ttsCharCount": 32
-    },
-    {
-      "id": "msg-3214",
-      "channel": "闲聊",
-      "name": "约书亚·扎卡里，特工约拿",
-      "text": "其实我们走进这栋楼就是走进了卡尔克萨所以时空错乱发生了（胡言乱语",
-      "color": "#7e5bfa",
-      "isDice": false,
-      "extend": null,
-      "dice": null,
-      "icon": "https://storage.ccfolia-cdn.net/users/A9JKBn4GnqSp18gfayhx1yoHQZi2/files/6aad29ce593e1aa37815490583f89dfc5d18d4732e2ecd92d94a3d0abfb8a58a?t=1780401624734",
-      "to": null,
-      "time": "2026-06-19T15:50:01.195Z",
-      "messageImage": null,
-      "isChapter": false,
-      "nameUseImage": false,
-      "nameBackground": null,
-      "nameOpacity": 0.85,
-      "nameImage": "",
-      "nameImageSize": "cover",
-      "nameImageOpacity": 1,
-      "bubbleUseImage": false,
-      "bubbleColor": null,
-      "bubbleOpacity": 0.85,
-      "bubbleImage": "",
-      "bubbleImageSize": "cover",
-      "bubbleImageOpacity": 1,
-      "ttsDisabled": false,
-      "ttsHash": "dc507e36e2d4aa8ff62a231c135b57b1ed685b5d25f6c37b380aff89be6f015e",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/dc/dc507e36e2d4aa8ff62a231c135b57b1ed685b5d25f6c37b380aff89be6f015e.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Puck",
-      "ttsCharCount": 32
     },
     {
       "id": "msg-3215",
@@ -99950,6 +99729,134 @@
       "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/8a/8abbbd10aec602e75230f5e7c983f03efbf2180e693604f539b7ca69ecd2bb3f.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
       "ttsCharCount": 29
+    },
+    {
+      "id": "msg-3210",
+      "channel": "闲聊",
+      "name": "李玫，特工简",
+      "text": "卧槽可能真是未来的",
+      "color": "#e83929",
+      "isDice": false,
+      "extend": null,
+      "dice": null,
+      "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/6288373c8d89e054a9dd88e0089eaf2d5f8f5913f28ab35f81f0fdd78d434c5d?t=1780770388689",
+      "to": null,
+      "time": "2026-06-19T15:50:01.195Z",
+      "messageImage": null,
+      "isChapter": false,
+      "nameUseImage": false,
+      "nameBackground": null,
+      "nameOpacity": 0.85,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleUseImage": false,
+      "bubbleColor": null,
+      "bubbleOpacity": 0.85,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false,
+      "ttsHash": "4b3409dffd5cad8a2fa99b9adb89a04c2d91d77dd7a0711dd1f82d23516b2200",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/4b/4b3409dffd5cad8a2fa99b9adb89a04c2d91d77dd7a0711dd1f82d23516b2200.mp3",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Erinome",
+      "ttsCharCount": 9
+    },
+    {
+      "id": "msg-3211",
+      "channel": "闲聊",
+      "name": "李玫，特工简",
+      "text": "FBI数据库里能用一个名字来搜公民个人信息吗 是不是还没到那个时代",
+      "color": "#e83929",
+      "isDice": false,
+      "extend": null,
+      "dice": null,
+      "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/6288373c8d89e054a9dd88e0089eaf2d5f8f5913f28ab35f81f0fdd78d434c5d?t=1780770388689",
+      "to": null,
+      "time": "2026-06-19T15:50:01.195Z",
+      "messageImage": null,
+      "isChapter": false,
+      "nameUseImage": false,
+      "nameBackground": null,
+      "nameOpacity": 0.85,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleUseImage": false,
+      "bubbleColor": null,
+      "bubbleOpacity": 0.85,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false,
+      "ttsHash": "0d95606a45679d6b7c26ceebb4db1168753be1dda40fc3d862dd6c4597b2d4b6",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/0d/0d95606a45679d6b7c26ceebb4db1168753be1dda40fc3d862dd6c4597b2d4b6.mp3",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Erinome",
+      "ttsCharCount": 33
+    },
+    {
+      "id": "msg-3213",
+      "channel": "闲聊",
+      "name": "赫里斯·埃马尔",
+      "text": "其实我们走进这栋楼就是走进了卡尔克萨所以时空错乱发生了（胡言乱语",
+      "color": "#ffc107",
+      "isDice": false,
+      "extend": null,
+      "dice": null,
+      "icon": "https://storage.ccfolia-cdn.net/users/gZf3RgiWiIgyKe5KyfnYV5HPdex2/files/62e7f5d4d1bde6aa51bfe5f6602f755e2714ecf799264b60276cda6b564b2293?t=1780753861618",
+      "to": null,
+      "time": "2026-06-19T15:50:01.195Z",
+      "messageImage": null,
+      "isChapter": false,
+      "nameUseImage": false,
+      "nameBackground": null,
+      "nameOpacity": 0.85,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleUseImage": false,
+      "bubbleColor": null,
+      "bubbleOpacity": 0.85,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false,
+      "ttsHash": "9c440ef08e2bbcac2d8d25156185b361220d3afa9b55067695ea36e3adf86aee",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/9c/9c440ef08e2bbcac2d8d25156185b361220d3afa9b55067695ea36e3adf86aee.mp3",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Achird",
+      "ttsCharCount": 32
+    },
+    {
+      "id": "msg-3214",
+      "channel": "闲聊",
+      "name": "约书亚·扎卡里，特工约拿",
+      "text": "其实我们走进这栋楼就是走进了卡尔克萨所以时空错乱发生了（胡言乱语",
+      "color": "#7e5bfa",
+      "isDice": false,
+      "extend": null,
+      "dice": null,
+      "icon": "https://storage.ccfolia-cdn.net/users/A9JKBn4GnqSp18gfayhx1yoHQZi2/files/6aad29ce593e1aa37815490583f89dfc5d18d4732e2ecd92d94a3d0abfb8a58a?t=1780401624734",
+      "to": null,
+      "time": "2026-06-19T15:50:01.195Z",
+      "messageImage": null,
+      "isChapter": false,
+      "nameUseImage": false,
+      "nameBackground": null,
+      "nameOpacity": 0.85,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleUseImage": false,
+      "bubbleColor": null,
+      "bubbleOpacity": 0.85,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false,
+      "ttsHash": "dc507e36e2d4aa8ff62a231c135b57b1ed685b5d25f6c37b380aff89be6f015e",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/dc/dc507e36e2d4aa8ff62a231c135b57b1ed685b5d25f6c37b380aff89be6f015e.mp3",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Puck",
+      "ttsCharCount": 32
     },
     {
       "id": "msg-3217",
@@ -101011,10 +100918,10 @@
       "id": "msg-3250",
       "channel": "李玫，特工简",
       "name": "李玫，特工简",
-      "text": "cc<=79 SAN CHECK (1D100<=79) 獎勵・懲罰骰[0] ＞ 98 ＞ 98 ＞ 失敗",
+      "text": "cc<=79 SAN CHECK",
       "color": "#e83929",
       "isDice": true,
-      "extend": "cc<=79 SAN CHECK (1D100<=79) ＞ 98 ＞ 98 ＞ 失败",
+      "extend": "(1D100<=79) ＞ 98 ＞ 失败",
       "dice": null,
       "icon": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/6288373c8d89e054a9dd88e0089eaf2d5f8f5913f28ab35f81f0fdd78d434c5d?t=1780770388689",
       "to": null,
@@ -101033,7 +100940,9 @@
       "bubbleImage": "",
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
-      "ttsDisabled": false
+      "ttsDisabled": false,
+      "ttsHash": "",
+      "ttsAudioUrl": ""
     },
     {
       "id": "msg-3251",
@@ -104417,7 +104326,7 @@
       "id": "msg-3357",
       "channel": "约书亚·扎卡里，代号约拿",
       "name": "罗杰·卡伦",
-      "text": "他的目光在你的脸上停了一小会儿，“我记得你们前几天才来问过。”语气不算冷淡也不算热情。",
+      "text": "他的目光在你的脸上停了一小会儿，“我记得你们前几天才来问过。”语气说不算冷淡也不怎么热情。",
       "color": "#888888",
       "isDice": false,
       "extend": null,
@@ -104440,10 +104349,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "03ca17e475e87c9cff93cdf6eaccd7e348156c711b76a8098f532e49a8b34a8f",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/03/03ca17e475e87c9cff93cdf6eaccd7e348156c711b76a8098f532e49a8b34a8f.mp3",
+      "ttsHash": "ba33d3517f6202c75a8cc535c66078b16bb643c6bced5dc2c7d5fbc68e860f15",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/ba/ba33d3517f6202c75a8cc535c66078b16bb643c6bced5dc2c7d5fbc68e860f15.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Algieba",
-      "ttsCharCount": 43
+      "ttsCharCount": 45
     },
     {
       "id": "msg-3358",
@@ -104801,7 +104710,7 @@
       "id": "msg-3369",
       "channel": "约书亚·扎卡里，代号约拿",
       "name": "掌局者",
-      "text": "他身后的房间跟着一起露了出来。客厅不算小，但被塞得有些满，一张深褐色的皮沙发，对面的矮柜上摆着一台老式电视机，旁边堆着几本杂志，衣物和书籍混在一起散落在地板和沙发的边角上，但不算凌乱到让人觉得无法落脚的夸张程度，大概是房间的主人习惯在顺手的地方放下东西，然后就不再刻意去规整它们。",
+      "text": "他身后的房间跟着一起露了出来。客厅不算小但有些挤，一张深褐色的皮沙发，对面的矮柜上摆着一台老式电视机，旁边堆着几本杂志，衣物和书籍混在一起散落在地板和沙发的边角上，但不算凌乱到让人觉得无法落脚的夸张程度，大概是房间的主人习惯在顺手的地方放下东西，然后就不再刻意去规整它们。",
       "color": "#e0e0e0",
       "isDice": false,
       "extend": null,
@@ -104824,10 +104733,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "7908df3192b1a74f654c90c482834b95f0009ee6b334bc6f96c4588e2e1c266f",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/79/7908df3192b1a74f654c90c482834b95f0009ee6b334bc6f96c4588e2e1c266f.mp3",
+      "ttsHash": "84b8c9c127448ff954e70bae6e74db2cf166416afb1257478a47eb53cf0b8edf",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/84/84b8c9c127448ff954e70bae6e74db2cf166416afb1257478a47eb53cf0b8edf.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 140
+      "ttsCharCount": 136
     },
     {
       "id": "msg-3370",
@@ -459229,6 +459138,163 @@
       "ttsCharCount": 1
     }
   ],
+  "characters": [
+    {
+      "name": "？？？",
+      "file": "？？？.json",
+      "enabled": false
+    },
+    {
+      "name": "“诺琳·K·琼斯”",
+      "file": "“诺琳·K·琼斯”.json",
+      "enabled": false
+    },
+    {
+      "name": "艾丹恩·温贝鲁伊",
+      "file": "艾丹恩·温贝鲁伊.json",
+      "enabled": false
+    },
+    {
+      "name": "艾丽西亚",
+      "file": "艾丽西亚.json",
+      "enabled": false
+    },
+    {
+      "name": "保罗·米勒",
+      "file": "保罗·米勒.json",
+      "enabled": false
+    },
+    {
+      "name": "弗里达·菲尔德",
+      "file": "弗里达·菲尔德.json",
+      "enabled": false
+    },
+    {
+      "name": "格雷厄姆·朱拉丹达",
+      "file": "格雷厄姆·朱拉丹达.json",
+      "enabled": false
+    },
+    {
+      "name": "工作人员",
+      "file": "工作人员.json",
+      "enabled": false
+    },
+    {
+      "name": "赫里斯·埃马尔",
+      "file": "赫里斯·埃马尔.json",
+      "enabled": false
+    },
+    {
+      "name": "赫里斯·埃马尔，特工约尔丹",
+      "file": "赫里斯·埃马尔，特工约尔丹.json",
+      "enabled": false
+    },
+    {
+      "name": "亨利·卡斯泰因",
+      "file": "亨利·卡斯泰因.json",
+      "enabled": false
+    },
+    {
+      "name": "杰拉德·格雷",
+      "file": "杰拉德·格雷.json",
+      "enabled": false
+    },
+    {
+      "name": "卡门·瓦格纳",
+      "file": "卡门·瓦格纳.json",
+      "enabled": false
+    },
+    {
+      "name": "卡米拉",
+      "file": "卡米拉.json",
+      "enabled": false
+    },
+    {
+      "name": "卡西露达",
+      "file": "卡西露达.json",
+      "enabled": false
+    },
+    {
+      "name": "凯瑟琳·哈蒙德",
+      "file": "凯瑟琳·哈蒙德.json",
+      "enabled": false
+    },
+    {
+      "name": "李玫，特工简",
+      "file": "李玫，特工简.json",
+      "enabled": false
+    },
+    {
+      "name": "路人",
+      "file": "路人.json",
+      "enabled": false
+    },
+    {
+      "name": "路易斯·波斯特",
+      "file": "路易斯·波斯特.json",
+      "enabled": false
+    },
+    {
+      "name": "罗杰·卡伦",
+      "file": "罗杰·卡伦.json",
+      "enabled": false
+    },
+    {
+      "name": "马克·罗克",
+      "file": "马克·罗克.json",
+      "enabled": false
+    },
+    {
+      "name": "迈克·布伦南",
+      "file": "迈克·布伦南.json",
+      "enabled": false
+    },
+    {
+      "name": "米歇尔·范菲茨",
+      "file": "米歇尔·范菲茨.json",
+      "enabled": false
+    },
+    {
+      "name": "瑞贝卡·扎卡里",
+      "file": "瑞贝卡·扎卡里.json",
+      "enabled": false
+    },
+    {
+      "name": "探员马库斯",
+      "file": "探员马库斯.json",
+      "enabled": false
+    },
+    {
+      "name": "托马斯·曼努埃尔",
+      "file": "托马斯·曼努埃尔.json",
+      "enabled": false
+    },
+    {
+      "name": "肖恩·莱特",
+      "file": "肖恩·莱特.json",
+      "enabled": false
+    },
+    {
+      "name": "辛西娅·莱尚斯",
+      "file": "辛西娅·莱尚斯.json",
+      "enabled": false
+    },
+    {
+      "name": "约书亚·扎卡里，特工约拿",
+      "file": "约书亚·扎卡里，特工约拿.json",
+      "enabled": false
+    },
+    {
+      "name": "掌局者",
+      "file": "掌局者.json",
+      "enabled": false
+    },
+    {
+      "name": "B.R. 罗伯特",
+      "file": "B.R. 罗伯特.json",
+      "enabled": false
+    }
+  ],
   "ttsConfig": {
     "version": 1,
     "includeChat": true,
@@ -459975,6 +460041,223 @@
       "position": 1433,
       "messageIndex": 1433,
       "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1784727224082"
+    },
+    {
+      "id": "bg-event-1795989059837",
+      "messageId": "msg-1507",
+      "position": 1505,
+      "messageIndex": 1505,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/0212cc28aa206e8ae1836d82979f479e759c0360216c989ca8bd63f2e90554a7?t=1781177320428"
+    },
+    {
+      "id": "bg-event-1795989093223",
+      "messageId": "msg-1561",
+      "position": 1559,
+      "messageIndex": 1559,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1784727224082"
+    },
+    {
+      "id": "bg-event-1795989105917",
+      "messageId": "msg-1565",
+      "position": 1563,
+      "messageIndex": 1563,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/0212cc28aa206e8ae1836d82979f479e759c0360216c989ca8bd63f2e90554a7?t=1781177320428"
+    },
+    {
+      "id": "bg-event-1795989137013",
+      "messageId": "msg-1582",
+      "position": 1580,
+      "messageIndex": 1580,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1784727224082"
+    },
+    {
+      "id": "bg-event-1795989153874",
+      "messageId": "msg-1585",
+      "position": 1585,
+      "messageIndex": 1585,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/0212cc28aa206e8ae1836d82979f479e759c0360216c989ca8bd63f2e90554a7?t=1781177320428"
+    },
+    {
+      "id": "bg-event-1795989259962",
+      "messageId": "msg-1610",
+      "position": 1613,
+      "messageIndex": 1613,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1784727224082"
+    },
+    {
+      "id": "bg-event-1795989298919",
+      "messageId": "msg-1623",
+      "position": 1618,
+      "messageIndex": 1618,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/0212cc28aa206e8ae1836d82979f479e759c0360216c989ca8bd63f2e90554a7?t=1781177320428"
+    },
+    {
+      "id": "bg-event-1795989323949",
+      "messageId": "msg-1632",
+      "position": 1627,
+      "messageIndex": 1627,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/3b7aa47656f457734f3d4158ff5f9cfa152de2ad3b7e8680806ceceb8787a740?t=1781186747026"
+    },
+    {
+      "id": "bg-event-1795989525301",
+      "messageId": "msg-1816",
+      "position": 1811,
+      "messageIndex": 1811,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/93234b9e8a1c9fe0e388789a077a9b94751592d2ae0f442eeb44b9dbb875f513?t=1781266341282"
+    },
+    {
+      "id": "bg-event-1795989597103",
+      "messageId": "msg-1845",
+      "position": 1840,
+      "messageIndex": 1840,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/7c325f3aa1c539cd66811686e3e0ca5cc716e66a8d9458d5a82209401fa62bf1?t=1781260278629"
+    },
+    {
+      "id": "bg-event-1795989693471",
+      "messageId": "msg-2217",
+      "position": 2212,
+      "messageIndex": 2212,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/619993131be02c72ae43ac782e7adfee855b00ce9058597025b2ea62167d5822?t=1781260702188"
+    },
+    {
+      "id": "bg-event-1795989778677",
+      "messageId": "msg-2297",
+      "position": 2292,
+      "messageIndex": 2292,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d6cf658361e59376573a87848047a1b2c446fe2980d04f7b97fa267eee61ce92?t=1786699560533"
+    },
+    {
+      "id": "bg-event-1795989862795",
+      "messageId": "msg-2374",
+      "position": 2369,
+      "messageIndex": 2369,
+      "url": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/e271e2baa0f8d6cdf5976549dbb120b1f7a523cb4aeee7000d7f3f86227d5a89?t=1775234028732"
+    },
+    {
+      "id": "bg-event-1795989972953",
+      "messageId": "msg-2587",
+      "position": 2582,
+      "messageIndex": 2582,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/dbfb74a1fb79c12594a163d818cbb633ec70977e2a7fd6e59ae9f69dfac3f41d?t=1795989960245"
+    },
+    {
+      "id": "bg-event-1795990009997",
+      "messageId": "msg-2608",
+      "position": 2603,
+      "messageIndex": 2603,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/8b26586d8ceb42e9940e5dc5d76c7b446e85f6d5eca170d427460c5ba8595316?t=1780660546518"
+    },
+    {
+      "id": "bg-event-1795990079301",
+      "messageId": "msg-2641",
+      "position": 2636,
+      "messageIndex": 2636,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/de21803c76b5f89791f88d52aeb81f3a243ee1572d41f0d5cc6df0a5b8c14a75?t=1781692509288"
+    },
+    {
+      "id": "bg-event-1795990105555",
+      "messageId": "msg-2665",
+      "position": 2660,
+      "messageIndex": 2660,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/1c93cf1e00b13365f4a0af228542c0a09bacf7dce4d575b3cc63bc4543bf4aeb?t=1781578726566"
+    },
+    {
+      "id": "bg-event-1795990202996",
+      "messageId": "msg-2820",
+      "position": 2815,
+      "messageIndex": 2815,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/2d248f3c2a95ba47aa97896e48901e918f090bf48bd0750b4a45cba95cc449e7?t=1781578571914"
+    },
+    {
+      "id": "bg-event-1795990243827",
+      "messageId": "msg-2854",
+      "position": 2849,
+      "messageIndex": 2849,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/8a9c90de6be15213d678d309c7190e826b9c05bbbd995fc0823e717ca62b0161?t=1781692178922"
+    },
+    {
+      "id": "bg-event-1795990349995",
+      "messageId": "msg-2865",
+      "position": 2860,
+      "messageIndex": 2860,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/16ed02e1a26fd7368c38b3aeff142c1b1c75d6e19dd3a6df53ed6a9e0a2587fe?t=1781700288314"
+    },
+    {
+      "id": "bg-event-1795990381016",
+      "messageId": "msg-3016",
+      "position": 3011,
+      "messageIndex": 3011,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/37cbcc67756e310f8271115177808515c97ea5a4ef439515ed3cab479206aa2a?t=1781696892078"
+    },
+    {
+      "id": "bg-event-1795990467580",
+      "messageId": "msg-3127",
+      "position": 3122,
+      "messageIndex": 3122,
+      "url": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/e271e2baa0f8d6cdf5976549dbb120b1f7a523cb4aeee7000d7f3f86227d5a89?t=1775234028732"
+    },
+    {
+      "id": "bg-event-1795990510809",
+      "messageId": "msg-3141",
+      "position": 3136,
+      "messageIndex": 3136,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/60c99e6762a5b21fb3ff7fc39940e8899dfae0a31a06efd4232f8b977d937b52?t=1780809507420"
+    },
+    {
+      "id": "bg-event-1795990614503",
+      "messageId": "msg-3165",
+      "position": 3160,
+      "messageIndex": 3160,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1784727224082"
+    },
+    {
+      "id": "bg-event-1795990772425",
+      "messageId": "msg-3255",
+      "position": 3250,
+      "messageIndex": 3250,
+      "url": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/e271e2baa0f8d6cdf5976549dbb120b1f7a523cb4aeee7000d7f3f86227d5a89?t=1775234028732"
+    },
+    {
+      "id": "bg-event-1795990816972",
+      "messageId": "msg-3276",
+      "position": 3271,
+      "messageIndex": 3271,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/19888d6a17d2ae3b46c3e547cef61afcd8cd0b61b9fbfeb6be3504543dfa1779?t=1781869309817"
+    },
+    {
+      "id": "bg-event-1795990877259",
+      "messageId": "msg-3348",
+      "position": 3343,
+      "messageIndex": 3343,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d7083be804554309b1ec288bccbda5199ed7f5010a726475cb0a49fd88fad477?t=1781090607318"
+    },
+    {
+      "id": "bg-event-1795991177174",
+      "messageId": "msg-3369",
+      "position": 3364,
+      "messageIndex": 3364,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d104dfb115fb56e0b41ae55396d934666e1c29a54bac3b97eea07710f5d18ad9?t=1781869136551"
+    },
+    {
+      "id": "bg-event-1795991221966",
+      "messageId": "msg-3426",
+      "position": 3421,
+      "messageIndex": 3421,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d7083be804554309b1ec288bccbda5199ed7f5010a726475cb0a49fd88fad477?t=1781090607318"
+    },
+    {
+      "id": "bg-event-1795991249549",
+      "messageId": "msg-3443",
+      "position": 3438,
+      "messageIndex": 3438,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d104dfb115fb56e0b41ae55396d934666e1c29a54bac3b97eea07710f5d18ad9?t=1781869136551"
+    },
+    {
+      "id": "bg-event-1795991276512",
+      "messageId": "msg-3482",
+      "position": 3477,
+      "messageIndex": 3477,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d7083be804554309b1ec288bccbda5199ed7f5010a726475cb0a49fd88fad477?t=1781090607318"
     }
   ],
   "foregroundEvents": [],
@@ -460012,7 +460295,14 @@
       "lightColor": "#a88400",
       "darkColor": "#750000"
     },
-    "rightFloatingImage": ""
+    "rightFloatingImage": "",
+    "vnDialogTheme": "theater",
+    "vnDialogCornerImage": "",
+    "vnDialogOrnamentTop": 10,
+    "vnDialogOrnamentBottom": -15,
+    "vnDialogBgCustom": false,
+    "vnDialogBgColor": "#000000",
+    "vnDialogBgOpacity": 80
   },
   "chapters": [
     {
@@ -460059,231 +460349,231 @@
     },
     {
       "name": "Daimonion",
-      "position": 1813,
+      "position": 1810,
       "id": "msg-1815",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1780809378372",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "夜",
-      "position": 2184,
+      "position": 2181,
       "id": "msg-2186",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/619993131be02c72ae43ac782e7adfee855b00ce9058597025b2ea62167d5822?t=1781260702188",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "波特城堡",
-      "position": 2605,
+      "position": 2602,
       "id": "msg-2607",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/1c93cf1e00b13365f4a0af228542c0a09bacf7dce4d575b3cc63bc4543bf4aeb?t=1781578726566",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "艺术人生",
-      "position": 2851,
+      "position": 2848,
       "id": "msg-2853",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/16ed02e1a26fd7368c38b3aeff142c1b1c75d6e19dd3a6df53ed6a9e0a2587fe?t=1781700288314",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "画作",
-      "position": 3013,
+      "position": 3010,
       "id": "msg-3015",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/19888d6a17d2ae3b46c3e547cef61afcd8cd0b61b9fbfeb6be3504543dfa1779?t=1781869309817",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "住户们",
-      "position": 3347,
+      "position": 3344,
       "id": "msg-3349",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d104dfb115fb56e0b41ae55396d934666e1c29a54bac3b97eea07710f5d18ad9?t=1781869136551",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "答录机的留言",
-      "position": 3852,
+      "position": 3849,
       "id": "msg-3854",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/8a9276ed1ef2b173480dd1ad4537b9d6ff13342a1f63acc205717e98193a70f0?t=1782063192327",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "剧本书页",
-      "position": 4237,
+      "position": 4234,
       "id": "msg-4239",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/7c325f3aa1c539cd66811686e3e0ca5cc716e66a8d9458d5a82209401fa62bf1?t=1781260278629",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "楼上",
-      "position": 4723,
+      "position": 4720,
       "id": "msg-4741",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/619993131be02c72ae43ac782e7adfee855b00ce9058597025b2ea62167d5822?t=1781260702188",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "肖恩·莱特",
-      "position": 5077,
+      "position": 5074,
       "id": "msg-5095",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/cd6e99ad0aa530eb4a069420ba3dc8f395e46193032ef01b5856db002cdf2139?t=1782128652746",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "塔罗牌",
-      "position": 5642,
+      "position": 5639,
       "id": "msg-5660",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/3774d763da6c733426f6a03bc31e986dd8a45221745189cf19bea00a99afeef6?t=1781012016921",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "我曾见过黄印",
-      "position": 6135,
+      "position": 6132,
       "id": "msg-6153",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1780809378372",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "无门之界",
-      "position": 6461,
+      "position": 6458,
       "id": "msg-6479",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/452ec9b5412b259bceb86c611dc19af37b8c22995d50df0603583e0bcdcb39b4?t=1783104476701",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "吸烟室",
-      "position": 6787,
+      "position": 6784,
       "id": "msg-6805",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46f0b9663fc67f4e72cd1cf62fc7d3ff112ede95a7f76c2fb5db6bb77d3a9084?t=1780310279956"
     },
     {
       "name": "夜班经理",
-      "position": 7207,
+      "position": 7204,
       "id": "msg-7225",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/08faa88e137fb8bba55f3b221c88e8da968bd06b4aecb60d3ec66f735c07cc68?t=1782933175535",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "夜间楼层",
-      "position": 7450,
+      "position": 7447,
       "id": "msg-7468",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/716a1923b714e51e57f7bd906095ada305f73724667c0b75b894b4447296b6be?t=1782932475644",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "检索",
-      "position": 8277,
+      "position": 8274,
       "id": "msg-8295",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/93234b9e8a1c9fe0e388789a077a9b94751592d2ae0f442eeb44b9dbb875f513?t=1781266341282",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "布里斯托尔行动",
-      "position": 8713,
+      "position": 8710,
       "id": "msg-8731",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/0212cc28aa206e8ae1836d82979f479e759c0360216c989ca8bd63f2e90554a7?t=1781177320428",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "瓷偶",
-      "position": 8961,
+      "position": 8958,
       "id": "msg-8979",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/60c99e6762a5b21fb3ff7fc39940e8899dfae0a31a06efd4232f8b977d937b52?t=1780809507420",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "图纸",
-      "position": 9174,
+      "position": 9171,
       "id": "msg-9192",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/ca3bdfaabca01d8664b4be3735086d0592baae1a49072164c2ac48c045857a0e?t=1784727224082",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "30-08-1895",
-      "position": 9548,
+      "position": 9545,
       "id": "msg-9566",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/7c325f3aa1c539cd66811686e3e0ca5cc716e66a8d9458d5a82209401fa62bf1?t=1781260278629",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "The Night Floors",
-      "position": 10089,
+      "position": 10086,
       "id": "msg-10107",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/716a1923b714e51e57f7bd906095ada305f73724667c0b75b894b4447296b6be?t=1782932475644",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "我的瓶子在哪？",
-      "position": 10422,
+      "position": 10419,
       "id": "msg-10440",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/716a1923b714e51e57f7bd906095ada305f73724667c0b75b894b4447296b6be?t=1782932475644",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "金甲虫",
-      "position": 10755,
+      "position": 10752,
       "id": "msg-10773",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/716a1923b714e51e57f7bd906095ada305f73724667c0b75b894b4447296b6be?t=1782932475644",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "争吵",
-      "position": 11157,
+      "position": 11154,
       "id": "msg-11175",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/619993131be02c72ae43ac782e7adfee855b00ce9058597025b2ea62167d5822?t=1781260702188",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/31eed48e5e79240433871e8d77a8b0133341cccad9fc8b866c36673f33ff1004?t=1782746573558"
     },
     {
       "name": "梦",
-      "position": 11408,
+      "position": 11405,
       "id": "msg-11426",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/e4b5fe2c4355536851a14284e5fdc3c92b395a82e486406ce2b239d49832d00f?t=1785841450478",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46bc43f02d1ad4fccda5ea4de96fe33ff389b229de5985855bf08c8836c5b8ef?t=1785841025724"
     },
     {
       "name": "芝加哥",
-      "position": 11621,
+      "position": 11618,
       "id": "msg-11638",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/9dbb656bdc832b8f53e5d904ea2c4e5389ba0407bc300721140f9a8ed317c987?t=1786602617779",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46bc43f02d1ad4fccda5ea4de96fe33ff389b229de5985855bf08c8836c5b8ef?t=1785841025724"
     },
     {
       "name": "夜幕降临",
-      "position": 11972,
+      "position": 11969,
       "id": "msg-11989",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/452ec9b5412b259bceb86c611dc19af37b8c22995d50df0603583e0bcdcb39b4?t=1783104476701",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46bc43f02d1ad4fccda5ea4de96fe33ff389b229de5985855bf08c8836c5b8ef?t=1785841025724"
     },
     {
       "name": "Flesh Tonight or",
-      "position": 12482,
+      "position": 12479,
       "id": "msg-12499",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/716a1923b714e51e57f7bd906095ada305f73724667c0b75b894b4447296b6be?t=1782932475644",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/bd3f59a4790e7ad69363f0792d19486d586b1d25ae49d33dc1763aa0d59202aa?t=1782019246917"
     },
     {
       "name": "舞台道具",
-      "position": 12890,
+      "position": 12887,
       "id": "msg-12907",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/8aeb9d7c30aa7b79405303eb53da8c9ddd6f9d4242080937a5b8ee492d4f3094?t=1786693877522",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/bd3f59a4790e7ad69363f0792d19486d586b1d25ae49d33dc1763aa0d59202aa?t=1782019246917"
     },
     {
       "name": "书店",
-      "position": 13351,
+      "position": 13348,
       "id": "msg-13368",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/3774d763da6c733426f6a03bc31e986dd8a45221745189cf19bea00a99afeef6?t=1781012016921",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/46bc43f02d1ad4fccda5ea4de96fe33ff389b229de5985855bf08c8836c5b8ef?t=1785841025724"
     },
     {
       "name": "不可思议的风景",
-      "position": 13878,
+      "position": 13875,
       "id": "msg-13895",
       "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d6cf658361e59376573a87848047a1b2c446fe2980d04f7b97fa267eee61ce92?t=1786699560533",
       "rightImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/fb740987b2a1fe3c4dc9de84b950ab8c4b8a525d7d3a17ea83efeeef243c1b94?t=1786821860722"
     },
     {
       "name": "幕间",
-      "position": 14052,
+      "position": 14049,
       "id": "msg-14069",
       "backgroundImage": "",
       "rightImage": ""
@@ -460877,8 +461167,8 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-11-28T15:14:17.347Z",
-    "totalMessages": 14792,
+    "exportedAt": "2026-11-29T22:28:20.561Z",
+    "totalMessages": 14789,
     "version": "8.0",
     "features": [
       "image-backgrounds",
