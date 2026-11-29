@@ -1236,7 +1236,7 @@
             .char-card-hero { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
             .char-card-avatar { width: 100px; height: 100px; flex-shrink: 0; }
             .char-card-identity { width: 100%; }
-            .char-radar { width: 120px; height: 120px; align-self: center; }
+            .char-radar { width: 160px; height: 160px; align-self: center; }
             .char-card-cols { grid-template-columns: 1fr; gap: 0; }
             .char-attr-panel { padding: 0; border-left: none; gap: 5px; }
             .char-attr-row { font-size: 13px; }
