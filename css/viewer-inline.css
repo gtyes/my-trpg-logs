@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -584,7 +584,7 @@
             z-index: 2000;
             overflow: hidden;
             background: #111;
-            --vn-dialog-height: 235px;   /* 对话框高度基准，装饰图按其比例定位 */
+            --vn-dialog-height: 28vh;   /* 对话框高度基准，装饰图按其比例定位 */
         }
 
         .vn-overlay.show {
@@ -678,7 +678,7 @@
         .vn-dialog-area {
             position: absolute;
             left: 50%;
-            bottom: 50px;              /* 原来是 90px，往下移 */
+            bottom: 4vh;
             transform: translateX(-50%);
             width: min(1180px, 92vw);  /* 对话框左右拉长 */
             z-index: 2;
@@ -2174,7 +2174,7 @@
         /* ===== 手机横屏时的对话模式尺寸适配 ===== */
         @media (max-width: 1024px) and (orientation: landscape) {
             .vn-dialog-area {
-                bottom: 34px;        /* ★ 给下面按钮留位置 */
+                bottom: 6vh;        /* 横屏高度小，留够按钮空间 */
                 width: calc(100vw - 256px);
                 max-width: calc(100vw - 256px);
                 left: 50%;
