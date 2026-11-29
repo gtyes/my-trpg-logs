@@ -945,7 +945,21 @@
             color: #ef4444;
             font-weight: 700;
         }
-
+        @media (max-width: 768px) {
+            .char-status-item { gap: 6px; padding: 3px 0; }
+            .char-status-item .avatar {
+                width: 36px; height: 36px;
+                font-size: 14px;
+                border-radius: 4px;
+            }
+            .char-status-item .stat-bars { gap: 1px; min-width: 100px; }
+            .char-status-item .stat-bar { margin-bottom: 2px; }
+            .char-status-item .stat-bar .bar-label { font-size: 11px; }
+            .char-status-item .stat-bar .bar-track { height: 5px; margin-top: 2px; }
+            .char-status-item .stat-bar-san { padding-bottom: 18px; }
+            .char-status-item .stat-bp-tri { font-size: 8px; }
+            .char-status-item .stat-bp-label { font-size: 9px; margin-top: 1px; }
+        }
 
         .char-panel {
             position: absolute;
