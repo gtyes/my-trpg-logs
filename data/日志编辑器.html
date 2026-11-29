@@ -9001,6 +9001,14 @@ autoImportCharacterColors() {
                     }
 
                     this.date = parsedData.date || this.date;
+
+                    // 角色信息列表（文件名数组 或 {file, enabled} 数组）
+                    this.characters = Array.isArray(parsedData.characters)
+                        ? parsedData.characters.map(c => (typeof c === 'string'
+                            ? { file: c, enabled: true }
+                            : { file: (c && c.file) || '', enabled: !c || c.enabled !== false }))
+                        : [];
+
                     // ========== 加载网站设置（高度兼容） ==========
                     if (parsedData.websiteSettings) {
                         console.log('检测到网站设置，开始加载');

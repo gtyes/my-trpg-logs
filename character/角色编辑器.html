@@ -81,6 +81,16 @@
         </div>
     </div>
 
+    <!-- 快捷指令 -->
+    <section>
+        <h2>快捷指令填充</h2>
+        <div class="hint">粘贴 .st 指令（如 .st 力量65体质70…），自动按名字填入对应数值栏。</div>
+        <div style="display:flex; gap:8px;">
+            <input type="text" v-model="quickCommand" placeholder=".st 力量65体质70智力80…" style="flex:1;">
+            <button @click="applyQuickCommand">应用</button>
+        </div>
+    </section>
+
     <!-- 基础信息 -->
     <section>
         <h2>基础信息</h2>
@@ -406,6 +416,7 @@ createApp({
             ATTRIBUTES,
             SKILLS,
             status: '',
+            quickCommand: '',
             character: emptyCharacter(),
             currentFileHandle: null,
             currentFileName: ''
@@ -427,6 +438,36 @@ createApp({
         remove(field, i) { this.character[field].splice(i, 1); },
         addMentalIllness() { this.character.background.mentalIllnesses.push(''); },
         removeMentalIllness(i) { this.character.background.mentalIllnesses.splice(i, 1); },
+        applyQuickCommand() {
+            const cmd = this.quickCommand.trim();
+            if (!cmd) { this.status = '请输入 .st 指令。'; return; }
+            const text = cmd.replace(/^\.st\s*/i, '');
+            const pairs = [];
+            const re = /([一-龥]+)(\d+)/g;
+            let m;
+            while ((m = re.exec(text)) !== null) pairs.push([m[1], m[2]]);
+            if (!pairs.length) { this.status = '未识别到「名字+数值」的内容。'; return; }
+            let filled = 0;
+            pairs.forEach(([name, num]) => {
+                if (this.fillValue(name, Number(num))) filled++;
+            });
+            this.status = '已填充 ' + filled + ' / ' + pairs.length + ' 项数值。';
+        },
+        fillValue(name, num) {
+            const attrMap = { '力量': 'str', '体质': 'con', '敏捷': 'dex', '智力': 'int', '意志': 'pow', '魅力': 'cha' };
+            if (attrMap[name]) { this.character.attributes[attrMap[name]].value = num; return true; }
+            const varMap = { '体力': 'hp', '毅力': 'wp', '理智': 'san' };
+            if (varMap[name]) { this.character.variable[varMap[name]].value = num; return true; }
+            if (name === '崩溃点') { this.character.variable.breakingPoint = num; return true; }
+            const skill = SKILLS.find(s => s.name === name);
+            if (skill) { this.character.skills[skill.key].value = num; return true; }
+            if (/学$/.test(name)) {
+                this.character.skills.science.value = num;
+                this.character.skills.science.detail = name;
+                return true;
+            }
+            return false;
+        },
         resetCharacter() {
             this.character = emptyCharacter();
             this.currentFileHandle = null;
