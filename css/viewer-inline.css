@@ -1231,12 +1231,28 @@
 
         @media (max-width: 768px) {
             .char-panel-body { flex-direction: column; }
-            .char-list { flex: 0 0 100%; border-right: none; border-bottom: 1px solid #1f4d3a; max-height: 40%; }
-            .char-card-hero { flex-direction: column; align-items: flex-start; }
-            .char-card-cols { grid-template-columns: 1fr; }
-            .char-skill-grid { grid-template-columns: 1fr 1fr; }
-            .char-attr-panel { padding: 0; border-left: none; }
-            .char-table { min-width: 460px; }
+            .char-list { flex: 0 0 100%; border-right: none; border-bottom: 1px solid #1f4d3a; max-height: 35%; min-height: 100px; }
+            .char-card { padding: 14px 12px; }
+            .char-card-hero { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+            .char-card-avatar { width: 100px; height: 100px; flex-shrink: 0; }
+            .char-card-identity { width: 100%; }
+            .char-radar { width: 120px; height: 120px; align-self: center; }
+            .char-card-cols { grid-template-columns: 1fr; gap: 0; }
+            .char-attr-panel { padding: 0; border-left: none; gap: 5px; }
+            .char-attr-row { font-size: 13px; }
+            .char-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 6px; }
+            .char-skill-grid { grid-template-columns: 1fr 1fr; column-gap: 8px; }
+            .char-stat { padding: 6px 8px; font-size: 12px; }
+            .char-stat .v { font-size: 15px; }
+            .char-bar { margin-bottom: 6px; }
+            .char-bar-san { padding-bottom: 36px; margin-bottom: 10px; }
+            .char-table { min-width: 360px; }
+            .char-tl-item { gap: 8px; padding-bottom: 12px; }
+            .char-tl-time-col { flex: 0 0 90px; }
+            .char-tl-time { font-size: 12px; }
+            .char-sec { margin-bottom: 14px; }
+            .char-panel-header { padding: 8px 12px; }
+            .char-close { width: 28px; height: 28px; font-size: 14px; }
         }
 
         /* ========== 对话主题皮肤 ========== */
