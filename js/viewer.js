@@ -2691,7 +2691,7 @@
                 const time = (it && it.time) ? String(it.time).trim() : '';
                 const event = (it && it.event) ? it.event : '';
                 const suffix = type === 'start' ? ' 开始' : (type === 'end' ? ' 结束' : '');
-                const dotClass = 'char-tl-dot';
+                const dotClass = type === 'event' ? 'char-tl-dot' : 'char-tl-dot solid';
                 return '<div class="char-tl-item">' +
                     '<div class="char-tl-rail"><span class="' + dotClass + '"></span></div>' +
                     '<div class="char-tl-time-col">' + (time ? '<div class="char-tl-time">' + escapeHtml(time) + escapeHtml(suffix) + '</div>' : '') + '</div>' +

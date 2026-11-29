@@ -1,4 +1,4 @@
-﻿* {
+﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -1038,11 +1038,12 @@
         .char-p + .char-p { margin-top: 0.5em; }
 
         .char-timeline { position: relative; }
-        .char-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: rgba(34, 197, 94, 0.55); }
+        .char-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: rgba(34, 197, 94, 0.3); }
         .char-tl-item { display: flex; align-items: center; gap: 14px; padding: 0 0 16px 0; }
         .char-tl-item:last-child { padding-bottom: 0; }
         .char-tl-rail { display: flex; align-items: center; justify-content: center; width: 14px; flex-shrink: 0; }
-        .char-tl-dot { width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2px solid #22c55e; box-sizing: border-box; flex-shrink: 0; }
+        .char-tl-dot { width: 11px; height: 11px; border-radius: 50%; background: #0a120e; border: 2px solid #22c55e; box-sizing: border-box; flex-shrink: 0; }
+        .char-tl-dot.solid { background: #22c55e; border-color: #22c55e; }
         .char-tl-time-col { flex: 0 0 150px; min-width: 0; }
         .char-tl-time { color: #22c55e; font-family: 'Consolas', monospace; font-size: 14px; letter-spacing: 1px; white-space: nowrap; line-height: 1.5; }
         .char-tl-event { flex: 1; min-width: 0; color: #c8e6d0; font-size: 13px; line-height: 1.6; text-align: left; }
