@@ -2606,6 +2606,12 @@
                 if (c._logName) charLogNameMap.set(normalizeCharName(c._logName), c);
             });
             applyVariableChanges(getCurrentVnPosition());
+            // 按敏捷（DEX）从高到低排序，角色列表与左上角状态面板一致
+            charListData.sort((a, b) => {
+                const da = Number((a.attributes && a.attributes.dex && a.attributes.dex.value)) || 0;
+                const db = Number((b.attributes && b.attributes.dex && b.attributes.dex.value)) || 0;
+                return db - da;
+            });
         }
 
         async function openCharPanel() {
@@ -2660,11 +2666,15 @@
         async function openStatusPanel() {
             const panel = document.getElementById('charStatusPanel');
             if (!panel) return;
-            if (await ensureCharDataLoaded()) {
-                refreshCharDisplay();
-                renderStatusPanel();
+            panel.style.display = 'block';   // 先显示，避免等待加载而显得“没反应”
+            try {
+                if (await ensureCharDataLoaded()) {
+                    refreshCharDisplay();
+                    renderStatusPanel();
+                }
+            } catch (e) {
+                console.error('[角色状态] 加载失败:', e);
             }
-            panel.style.display = 'block';
         }
 
         function closeStatusPanel() {
