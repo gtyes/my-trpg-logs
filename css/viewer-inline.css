@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -38,12 +38,10 @@
         }
         #pageBackground {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;  /* top/left/right/bottom 同时设 0，精确覆盖 */
 
             width: 100dvw;
-            height: 100vh;
-            height: 100lvh;       /* ★ 用最大视口高度 */
+            height: 100dvh;       /* 动态视口高度：跟随地址栏折叠实时变化 */
 
             background-color: #111;
             background-size: cover;
