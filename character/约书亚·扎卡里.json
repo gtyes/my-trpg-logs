@@ -317,28 +317,38 @@
   "timeline": [
     {
       "type": "event",
-      "time": "1976.09.01",
+      "time": "1980.06.01",
       "event": "出生"
     },
     {
       "type": "event",
-      "time": "1994",
-      "event": "就读于宾夕法尼亚大学"
+      "time": "2003.05.09",
+      "event": "耶鲁大学硕士毕业"
+    },
+    {
+      "type": "start",
+      "time": "2003.08.23",
+      "event": "化装行动开始"
     },
     {
       "type": "event",
-      "time": "1998",
-      "event": "遇见诺琳"
+      "time": "2003.09.02",
+      "event": "弗里达·菲尔德死亡"
     },
     {
       "type": "event",
-      "time": "2000",
-      "event": "认识艾丽西亚"
+      "time": "2003.09.04",
+      "event": "成为绿色三角洲友方"
+    },
+    {
+      "type": "end",
+      "time": "2003.09.07",
+      "event": "化装行动结束"
     },
     {
       "type": "event",
-      "time": "2002",
-      "event": "毕业，恋爱，进入FBI"
+      "time": "2003.10.22",
+      "event": "加入绿色三角洲"
     },
     {
       "type": "start",
@@ -349,16 +359,6 @@
       "type": "end",
       "time": "2004.06.28",
       "event": "静物行动结束"
-    },
-    {
-      "type": "event",
-      "time": "2004.09.02",
-      "event": "加入绿色三角洲"
-    },
-    {
-      "type": "event",
-      "time": "2005.02.14",
-      "event": "分手"
     },
     {
       "type": "start",
@@ -381,29 +381,19 @@
       "event": "爱丽丝行动结束"
     },
     {
-      "type": "start",
+      "type": "event",
       "time": "2007.01.30",
-      "event": "灰土行动开始"
-    },
-    {
-      "type": "end",
-      "time": "2007.02.03",
-      "event": "灰土行动结束"
-    },
-    {
-      "type": "start",
-      "time": "2007.05.06",
-      "event": "安眠行动开始"
-    },
-    {
-      "type": "end",
-      "time": "2007.05.10",
-      "event": "安眠行动结束"
+      "event": "在灰土行动中入狱"
     },
     {
       "type": "event",
-      "time": "2007.05.16",
-      "event": "李安宜死亡"
+      "time": "2007.05.20",
+      "event": "父母失踪"
+    },
+    {
+      "type": "event",
+      "time": "2007.05.23",
+      "event": "出狱"
     },
     {
       "type": "start",
@@ -419,16 +409,6 @@
       "type": "start",
       "time": "2015.02.22",
       "event": "旧日来信行动开始"
-    },
-    {
-      "type": "event",
-      "time": "2015.02.22",
-      "event": "诺琳死亡"
-    },
-    {
-      "type": "event",
-      "time": "2015.03.02",
-      "event": "诺琳的葬礼"
     },
     {
       "type": "end",
