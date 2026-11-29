@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -576,6 +576,9 @@
             font-family: 'Consolas, Monaco, monospace';
             font-size: 1em;
         }
+        /* ========== 全屏时锁定对话框高度为像素值，不跟随 vh 变化 ========== */
+        .vn-overlay.vn-fullscreen { --vn-dialog-height: var(--vn-dialog-height-px, 25vh); }
+
         /* ========== 对话阅读模式 ========== */
         .vn-overlay {
             display: none;
@@ -980,7 +983,7 @@
         .char-attr-row { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; align-items: baseline; font-size: 15px; font-family: 'Consolas', monospace; padding: 2px 0; }
         .char-attr-row .k { color: #6f9c83; }
         .char-attr-row .v { color: #d5f0e2; font-weight: 700; }
-        .char-attr-row .note { color: #8fbfa4; font-size: 11px; text-align: left; word-break: break-word; overflow-wrap: anywhere; }
+        .char-attr-row .note { color: #8fbfa4; font-size: 12px; text-align: left; word-break: break-word; overflow-wrap: anywhere; }
 
         .char-radar { width: clamp(140px, 24vw, 200px); height: clamp(140px, 24vw, 200px); flex-shrink: 0; }
 
@@ -1022,6 +1025,7 @@
         .char-bp-wrap { position: absolute; bottom: 0; transform: translateX(-50%); text-align: center; }
         .char-bp-tri { color: #22c55e; font-size: 11px; line-height: 1; }
         .char-bp-label { color: #8fbfa4; font-size: 12px; white-space: nowrap; margin-top: 2px; }
+        .char-bp-label .bp-num { color: #ef4444; font-weight: 700; }
         .bar-bp-line { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #22c55e; }
 
         .char-kv { display: flex; gap: 10px; font-size: 13px; color: #c8e6d0; padding: 3px 0; }
