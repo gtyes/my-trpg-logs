@@ -1039,15 +1039,19 @@
         .char-li::before { content: '•'; position: absolute; left: 2px; color: #22c55e; }
         .char-li:only-child { padding-left: 0; }
         .char-li:only-child::before { content: none; }
+        .char-li-cond { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; color: #f1c40f; }
+        .char-li-cond::before { color: #f1c40f; }
         .char-text { color: #c8e6d0; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
 
         .char-timeline { position: relative; }
         .char-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: rgba(34, 197, 94, 0.18); }
-        .char-tl-item { display: flex; align-items: flex-start; gap: 14px; padding: 0 0 16px 0; }
+        .char-tl-item { display: flex; align-items: stretch; gap: 14px; padding: 0 0 16px 0; }
         .char-tl-item:last-child { padding-bottom: 0; }
         .char-tl-rail { display: flex; flex-direction: column; align-items: center; width: 14px; flex-shrink: 0; }
         .char-tl-rail.point { justify-content: center; }
+        .char-tl-rail.range { min-height: 44px; }
         .char-tl-dot { width: 11px; height: 11px; border-radius: 50%; background: #0a120e; border: 2px solid #22c55e; box-sizing: border-box; flex-shrink: 0; }
+        .char-tl-rail.range .char-tl-dot { background: #22c55e; }
         .char-tl-seg { flex: 1; width: 3px; background: rgba(34, 197, 94, 0.45); margin: 3px 0; }
         .char-tl-time-col { flex: 0 0 130px; min-width: 0; }
         .char-tl-time { color: #22c55e; font-family: 'Consolas', monospace; font-size: 12px; letter-spacing: 1px; white-space: nowrap; line-height: 1.6; }
@@ -5344,21 +5348,20 @@
                 '<div class="char-kv"><span class="k">' + escapeHtml(t.name) + '</span><span>' + escapeHtml(t.effect) + '</span></div>'
             ).join('')) : '';
 
-            function tableOf(items, cols, minWidth) {
+            function tableOf(items, cols) {
                 if (!items || !items.length) return '';
                 const head = '<tr>' + cols.map(col => '<th>' + escapeHtml(col.label) + '</th>').join('') + '</tr>';
                 const body = items.map(it =>
                     '<tr>' + cols.map(col => '<td>' + escapeHtml(it[col.key] == null ? '' : it[col.key]) + '</td>').join('') + '</tr>'
                 ).join('');
-                const mw = minWidth ? ' style="min-width:' + minWidth + 'px;"' : '';
-                return '<div class="char-table-wrap"><table class="char-table"' + mw + '>' + head + body + '</table></div>';
+                return '<div class="char-table-wrap"><table class="char-table">' + head + body + '</table></div>';
             }
 
             const carriedHtml = charSection('携带物品', tableOf(c.carriedItems, [{label:'物品', key:'name'}, {label:'说明', key:'detail'}]));
             const armorHtml = charSection('护甲物品', tableOf(c.armorItems, [{label:'护甲', key:'name'}, {label:'防护', key:'detail'}]));
             const weaponHtml = charSection('武器', tableOf(c.weapons, [
                 {label:'武器名', key:'name'}, {label:'对应技能', key:'skill'}, {label:'伤害/致死', key:'damage'}, {label:'穿甲', key:'armorPiercing'}, {label:'基础射程', key:'range'}
-            ], 520));
+            ]));
             const chaValue = (attrs.cha || {}).value;
             const relationRows = (c.relationships || []).map(r => {
                 const val = r.value == null ? '' : r.value;
@@ -5375,7 +5378,7 @@
                 '</tr>';
             }).join('');
             const relationHtml = charSection('重要关系', relationRows
-                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;min-width:460px;"><colgroup><col style="width:20%"><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><thead><tr><th style="text-align:center;">名称</th><th>描述</th><th style="text-align:center;">关系值</th><th style="text-align:center;">DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
+                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:20%"><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><thead><tr><th style="text-align:center;">名称</th><th>描述</th><th style="text-align:center;">关系值</th><th style="text-align:center;">DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
                 : '');
             const condInner = (c.permanentConditions || []).map((p) =>
                 '<span class="char-li">' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span>'
