@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -584,7 +584,7 @@
             z-index: 2000;
             overflow: hidden;
             background: #111;
-            --vn-dialog-height: 28vh;   /* 对话框高度基准，装饰图按其比例定位 */
+            --vn-dialog-height: 25vh;   /* 对话框高度基准，装饰图按其比例定位 */
         }
 
         .vn-overlay.show {
@@ -980,7 +980,7 @@
         .char-attr-row { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; align-items: baseline; font-size: 15px; font-family: 'Consolas', monospace; padding: 2px 0; }
         .char-attr-row .k { color: #6f9c83; }
         .char-attr-row .v { color: #d5f0e2; font-weight: 700; }
-        .char-attr-row .note { color: #8fbfa4; font-size: 11px; text-align: center; }
+        .char-attr-row .note { color: #8fbfa4; font-size: 11px; text-align: left; word-break: break-word; overflow-wrap: anywhere; }
 
         .char-radar { width: clamp(140px, 24vw, 200px); height: clamp(140px, 24vw, 200px); flex-shrink: 0; }
 
@@ -2182,7 +2182,7 @@
             }
 
             .vn-overlay {
-                --vn-dialog-height: 34vh;   /* ★ 对话框高度调低 */
+                --vn-dialog-height: 30vh;   /* ★ 对话框高度调低 */
             }
 
             .vn-dialog {
