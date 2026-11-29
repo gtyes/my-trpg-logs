@@ -2674,13 +2674,6 @@
                     '<div class="stat-bars">' + hpBar + wpBar + sanBar + bpRow + '</div>' +
                 '</div>';
             }).join('');
-700">' + bpVal + '</span>' +
-                '</span>';
-                return '<div class="char-status-item">' +
-                    '<span class="avatar">' + avatarImg + '</span>' +
-                    '<span class="stat-bars">' + hpBar + wpBar + sanBar + bpRow + '</span>' +
-                '</div>';
-            }).join('');
         }
 
         async function openStatusPanel() {
