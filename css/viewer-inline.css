@@ -988,11 +988,9 @@
             padding: 0 2%;
             border-left: 1px solid rgba(34, 197, 94, 0.15);
         }
-        /* 三列表格：属性名 | 值 | 解释 */
+        /* 改成像近战加成+1 那样的 flex 布局 */
         .char-attr-row { 
-            display: grid; 
-            grid-template-columns: max-content max-content 1fr; 
-            gap: 0 8px; 
+            display: flex; 
             align-items: baseline; 
             font-size: 15px; 
             font-family: 'Consolas', monospace; 
@@ -1001,11 +999,15 @@
         .char-attr-row .k { 
             color: #6f9c83; 
             white-space: nowrap; 
+            flex-shrink: 0;
+            margin-right: 0;
         }
         .char-attr-row .v { 
             color: #d5f0e2; 
             font-weight: 700; 
             white-space: nowrap; 
+            flex-shrink: 0;
+            margin-right: 10px;
         }
         .char-attr-row .note { 
             color: #8fbfa4; 
@@ -1015,8 +1017,9 @@
             overflow-wrap: anywhere; 
             min-width: 0; 
             white-space: normal;
+            flex: 1;
         }
-        
+
         .char-radar { width: clamp(140px, 24vw, 200px); height: clamp(140px, 24vw, 200px); flex-shrink: 0; }
 
         .char-sec { margin-bottom: 20px; }
