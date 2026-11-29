@@ -460258,6 +460258,20 @@
       "position": 3477,
       "messageIndex": 3477,
       "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d7083be804554309b1ec288bccbda5199ed7f5010a726475cb0a49fd88fad477?t=1781090607318"
+    },
+    {
+      "id": "bg-event-1795991386537",
+      "messageId": "msg-3575",
+      "position": 3570,
+      "messageIndex": 3570,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/19888d6a17d2ae3b46c3e547cef61afcd8cd0b61b9fbfeb6be3504543dfa1779?t=1781869309817"
+    },
+    {
+      "id": "bg-event-1795991431622",
+      "messageId": "msg-3648",
+      "position": 3643,
+      "messageIndex": 3643,
+      "url": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/d7083be804554309b1ec288bccbda5199ed7f5010a726475cb0a49fd88fad477?t=1781090607318"
     }
   ],
   "foregroundEvents": [],
@@ -461167,7 +461181,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-11-29T22:28:20.561Z",
+    "exportedAt": "2026-11-29T22:30:33.948Z",
     "totalMessages": 14789,
     "version": "8.0",
     "features": [
