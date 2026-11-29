@@ -67,7 +67,7 @@
   },
   "background": {
     "appearance": "中等身材，短发。",
-    "motivation": "查清真相。",
+    "motivations": ["查清真相。"],
     "mentalIllnesses": ["轻微失眠"],
     "story": "示例角色背景故事。"
   },

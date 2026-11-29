@@ -2893,17 +2893,14 @@
                                 <div class="format-setting-group">
                                     <div class="format-setting-title">角色信息列表</div>
                                     <div style="font-size: 12px; color: #666; margin-bottom: 8px;">
-                                        勾选并填写角色 JSON 文件名（位于 character 文件夹），查看器会展示这些角色；全部留空则不显示角色按钮。
+                                        勾选当前日志中出现的角色，并填写对应的角色 JSON 文件名（位于 character 文件夹）；全部不勾选则不显示角色按钮。
                                     </div>
-                                    <div style="margin-bottom: 6px;">
-                                        <button type="button" class="secondary" @click="addCharacterEntry">+ 添加角色</button>
-                                    </div>
-                                    <div v-if="!characters.length" style="color:#999; font-size:12px;">暂无角色。</div>
-                                    <div v-for="(c, i) in characters" :key="'ch'+i"
+                                    <div v-if="!characters.length" style="color:#999; font-size:12px;">当前日志暂无角色。</div>
+                                    <div v-for="(c, i) in characters" :key="'ch'+c.name"
                                         style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                                         <input type="checkbox" v-model="c.enabled" title="是否展示">
+                                        <span style="min-width:120px; font-size:13px;">{{ c.name }}</span>
                                         <input type="text" v-model="c.file" placeholder="角色 JSON 文件名（如 李玫.json）" style="flex:1;">
-                                        <button type="button" class="secondary" @click="characters.splice(i, 1)">删</button>
                                     </div>
                                 </div>
 
@@ -7960,8 +7957,24 @@
                     console.error('保存网站设置失败:', e);
                 }
             },
-            addCharacterEntry() {
-                this.characters.push({ file: '', enabled: true });
+            syncCharacterList() {
+                const names = new Set();
+                (this.logs || []).forEach(m => {
+                    if (m && !m.isChapter && m.name && m.name.toLowerCase() !== 'system') {
+                        names.add(m.name);
+                    }
+                });
+                const old = this.characters || [];
+                const map = {};
+                old.forEach(c => { if (c && c.name) map[c.name] = c; });
+                this.characters = Array.from(names).sort((a, b) => a.localeCompare(b, 'zh')).map(name => {
+                    const prev = map[name];
+                    return {
+                        name,
+                        file: prev ? (prev.file || '') : (name.replace(/[\\/:*?"<>|]/g, '_') + '.json'),
+                        enabled: prev ? prev.enabled === true : false
+                    };
+                });
             },
             // 加载全局频道设置
             loadGlobalChannelSettings() {
@@ -9005,9 +9018,10 @@ autoImportCharacterColors() {
                     // 角色信息列表（文件名数组 或 {file, enabled} 数组）
                     this.characters = Array.isArray(parsedData.characters)
                         ? parsedData.characters.map(c => (typeof c === 'string'
-                            ? { file: c, enabled: true }
-                            : { file: (c && c.file) || '', enabled: !c || c.enabled !== false }))
+                            ? { name: '', file: c, enabled: true }
+                            : { name: (c && c.name) || '', file: (c && c.file) || '', enabled: !c || c.enabled !== false }))
                         : [];
+                    this.syncCharacterList();
 
                     // ========== 加载网站设置（高度兼容） ==========
                     if (parsedData.websiteSettings) {
@@ -10471,8 +10485,11 @@ autoImportCharacterColors() {
                         return cleanMsg;
                     }),
                     characters: this.characters
-                        .filter(c => c.enabled !== false && c.file && c.file.trim())
-                        .map(c => c.file.trim()),
+                        .map(c => ({
+                            name: c.name || '',
+                            file: (c.file || '').trim(),
+                            enabled: c.enabled !== false
+                        })),
                     ttsConfig: this.getExportTtsConfig(),
                     // 替换原来的 openingVideo 判断
                     openingVideo: (parsedOpeningVideo.videoId || parsedOpeningVideo.mp4)

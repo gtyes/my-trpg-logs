@@ -5022,7 +5022,7 @@
                 if (charCurrentIndex < 0 || charCurrentIndex >= charListData.length) selectChar(0);
                 return;
             }
-            const files = (logData && Array.isArray(logData.characters)) ? logData.characters : [];
+            const files = getLogCharacterFiles();
             if (!files.length) {
                 document.getElementById('charList').innerHTML =
                     '<div class="char-list-empty">本日志未配置角色信息。</div>';
@@ -5052,10 +5052,19 @@
             if (overlay) overlay.classList.remove('show');
         }
 
+        function getLogCharacterFiles() {
+            const chars = (logData && Array.isArray(logData.characters)) ? logData.characters : [];
+            return chars
+                .filter(c => c && c.enabled !== false)
+                .map(c => (typeof c === 'string' ? c : (c.file || '')))
+                .map(f => String(f).trim())
+                .filter(Boolean);
+        }
+
         function updateCharButton() {
             const btn = document.getElementById('charPanelBtn');
             if (!btn) return;
-            const has = logData && Array.isArray(logData.characters) && logData.characters.length > 0;
+            const has = getLogCharacterFiles().length > 0;
             btn.style.display = has ? '' : 'none';
         }
 
@@ -5156,7 +5165,12 @@
             if (bg && typeof bg === 'object') {
                 let inner = '';
                 if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><span>' + escapeHtml(bg.appearance) + '</span></div>';
-                if (bg.motivation) inner += '<div class="char-kv"><span class="k">人生动力</span><span>' + escapeHtml(bg.motivation) + '</span></div>';
+                if (Array.isArray(bg.motivations) && bg.motivations.length) {
+                    inner += '<div class="char-kv"><span class="k">人生动力</span><span>' +
+                        bg.motivations.map((m, i) => (i + 1) + '. ' + escapeHtml(m)).join('<br>') + '</span></div>';
+                } else if (bg.motivation) {
+                    inner += '<div class="char-kv"><span class="k">人生动力</span><span>' + escapeHtml(bg.motivation) + '</span></div>';
+                }
                 if (Array.isArray(bg.mentalIllnesses) && bg.mentalIllnesses.length) {
                     inner += '<div class="char-kv"><span class="k">精神疾病</span><span>' +
                         bg.mentalIllnesses.map((m, i) => (i + 1) + '. ' + escapeHtml(m)).join('<br>') + '</span></div>';

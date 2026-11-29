@@ -129,9 +129,9 @@
         <table>
             <thead><tr><th>项目</th><th>当前</th><th>上限</th></tr></thead>
             <tbody>
-                <tr><td>体力 Hit Points（HP）</td><td><input type="number" v-model.number="character.variable.hp.value"></td><td><input type="number" v-model.number="character.variable.hp.max"></td></tr>
-                <tr><td>毅力 Willpower Points（WP）</td><td><input type="number" v-model.number="character.variable.wp.value"></td><td><input type="number" v-model.number="character.variable.wp.max"></td></tr>
-                <tr><td>理智 Sanity（SAN）</td><td><input type="number" v-model.number="character.variable.san.value"></td><td><input type="number" v-model.number="character.variable.san.max"></td></tr>
+                <tr><td>体力 Hit Points（HP）</td><td><input type="number" v-model.number="character.variable.hp.value"></td><td><input type="number" v-model.number="character.variable.hp.max" readonly title="自动 = 体质 CON"></td></tr>
+                <tr><td>毅力 Willpower Points（WP）</td><td><input type="number" v-model.number="character.variable.wp.value"></td><td><input type="number" v-model.number="character.variable.wp.max" readonly title="自动 = 意志 POW"></td></tr>
+                <tr><td>理智 Sanity（SAN）</td><td><input type="number" v-model.number="character.variable.san.value"></td><td><input type="number" v-model.number="character.variable.san.max" readonly title="自动 = 99 − 非自然知识"></td></tr>
                 <tr><td>崩溃点 Breaking Point（BP）</td><td><input type="number" v-model.number="character.variable.breakingPoint"></td><td>—</td></tr>
             </tbody>
         </table>
@@ -163,7 +163,13 @@
     <section>
         <h2>背景</h2>
         <div class="field"><label>外貌描述</label><textarea v-model="character.background.appearance" placeholder="外貌描述"></textarea></div>
-        <div class="field"><label>人生动力</label><textarea v-model="character.background.motivation" placeholder="人生动力"></textarea></div>
+        <div class="list-head"><span class="lbl">人生动力（可多条）</span><button class="mini" @click="addMotivation">+ 添加</button></div>
+        <div v-if="!character.background.motivations.length" class="empty">暂无。</div>
+        <div v-for="(m,i) in character.background.motivations" :key="'mo'+i" class="list-item cols2">
+            <span style="color:#7b8794;">{{ i+1 }}.</span>
+            <input v-model="character.background.motivations[i]" placeholder="人生动力">
+            <button class="mini" @click="removeMotivation(i)">删</button>
+        </div>
         <div class="list-head"><span class="lbl">精神疾病（可多条）</span><button class="mini" @click="addMentalIllness">+ 添加</button></div>
         <div v-if="!character.background.mentalIllnesses.length" class="empty">暂无。</div>
         <div v-for="(m,i) in character.background.mentalIllnesses" :key="'mi'+i" class="list-item cols2">
@@ -350,7 +356,7 @@ function emptyCharacter() {
             adaptedHelplessness: false
         },
         skills,
-        background: { appearance: '', motivation: '', mentalIllnesses: [], story: '' },
+        background: { appearance: '', motivations: [], mentalIllnesses: [], story: '' },
         meleeBonus: '',
         training: [],
         carriedItems: [],
@@ -390,12 +396,14 @@ function normalizeCharacter(d) {
     if (d.background && typeof d.background === 'object') {
         base.background = {
             appearance: d.background.appearance || '',
-            motivation: d.background.motivation || '',
+            motivations: Array.isArray(d.background.motivations)
+                ? d.background.motivations
+                : (d.background.motivation ? [d.background.motivation] : []),
             mentalIllnesses: Array.isArray(d.background.mentalIllnesses) ? d.background.mentalIllnesses : [],
             story: d.background.story || ''
         };
     } else if (typeof d.background === 'string') {
-        base.background = { appearance: '', motivation: '', mentalIllnesses: [], story: d.background };
+        base.background = { appearance: '', motivations: [], mentalIllnesses: [], story: d.background };
     }
     ['training', 'carriedItems', 'armorItems', 'permanentConditions', 'timeline'].forEach(f => {
         base[f] = Array.isArray(d[f]) ? d[f] : [];
@@ -412,12 +420,14 @@ function normalizeCharacter(d) {
 const { createApp } = Vue;
 createApp({
     data() {
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem('character-editor-backup') || 'null'); } catch (e) {}
         return {
             ATTRIBUTES,
             SKILLS,
             status: '',
             quickCommand: '',
-            character: emptyCharacter(),
+            character: saved ? normalizeCharacter(saved) : emptyCharacter(),
             currentFileHandle: null,
             currentFileName: ''
         };
@@ -438,6 +448,29 @@ createApp({
         remove(field, i) { this.character[field].splice(i, 1); },
         addMentalIllness() { this.character.background.mentalIllnesses.push(''); },
         removeMentalIllness(i) { this.character.background.mentalIllnesses.splice(i, 1); },
+        addMotivation() { this.character.background.motivations.push(''); },
+        removeMotivation(i) { this.character.background.motivations.splice(i, 1); },
+        autoFillVariable() {
+            const con = Number(this.character.attributes.con.value);
+            const pow = Number(this.character.attributes.pow.value);
+            const un = Number(this.character.skills.unnatural.value) || 0;
+            if (Number.isFinite(con)) {
+                this.character.variable.hp.max = con;
+                if (this.character.variable.hp.value === '' || this.character.variable.hp.value == null) {
+                    this.character.variable.hp.value = con;
+                }
+            }
+            if (Number.isFinite(pow)) {
+                this.character.variable.wp.max = pow;
+                if (this.character.variable.wp.value === '' || this.character.variable.wp.value == null) {
+                    this.character.variable.wp.value = pow;
+                }
+                if (this.character.variable.san.value === '' || this.character.variable.san.value == null) {
+                    this.character.variable.san.value = pow;
+                }
+                this.character.variable.san.max = 99 - un;
+            }
+        },
         applyQuickCommand() {
             const cmd = this.quickCommand.trim();
             if (!cmd) { this.status = '请输入 .st 指令。'; return; }
@@ -451,6 +484,7 @@ createApp({
             pairs.forEach(([name, num]) => {
                 if (this.fillValue(name, Number(num))) filled++;
             });
+            this.autoFillVariable();
             this.status = '已填充 ' + filled + ' / ' + pairs.length + ' 项数值。';
         },
         fillValue(name, num) {
@@ -473,6 +507,7 @@ createApp({
             this.currentFileHandle = null;
             this.currentFileName = '';
             this.status = '已清空，可录入新角色。';
+            try { localStorage.removeItem('character-editor-backup'); } catch (e) {}
         },
 
         async openFilePicker() {
@@ -504,6 +539,7 @@ createApp({
                 // 兼容：单角色对象，或集合里的第一个
                 const single = data && data.characters && Array.isArray(data.characters) ? data.characters[0] : data;
                 this.character = normalizeCharacter(single || {});
+                this.autoFillVariable();
                 this.currentFileHandle = handle;
                 this.currentFileName = file.name;
                 this.status = '已打开：' + file.name;
@@ -554,6 +590,19 @@ createApp({
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             this.status = '已下载：' + this.fileName();
+        }
+    },
+    watch: {
+        'character.attributes.con.value': 'autoFillVariable',
+        'character.attributes.pow.value': 'autoFillVariable',
+        'character.skills.unnatural.value': 'autoFillVariable',
+        character: {
+            deep: true,
+            handler(v) {
+                try {
+                    localStorage.setItem('character-editor-backup', JSON.stringify(JSON.parse(JSON.stringify(v))));
+                } catch (e) {}
+            }
         }
     }
 }).mount('#app');
