@@ -3044,7 +3044,7 @@
                 '</tr>';
             }).join('');
             const relationHtml = charSection('重要关系', relationRows
-                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:20%"><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
+                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:30%"><col style="width:40%"><col style="width:18%"><col style="width:12%"></colgroup><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
                 : '');
             const condInner = (c.permanentConditions || []).map((p) =>
                 '<span class="char-li char-li-cond">' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span>'
