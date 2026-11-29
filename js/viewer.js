@@ -2833,14 +2833,14 @@
                 const dg = r.isDG ? '√' : (r.isDG === false ? '×' : '');
                 const st = struck ? ' style="text-decoration:line-through;opacity:.6;"' : '';
                 return '<tr' + st + '>' +
-                    '<td style="white-space:nowrap;text-align:center;">' + escapeHtml(r.name || '') + '</td>' +
+                    '<td style="white-space:nowrap">' + escapeHtml(r.name || '') + '</td>' +
                     '<td>' + nl2p(r.description || '') + '</td>' +
-                    '<td style="white-space:nowrap;text-align:center;">' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
-                    '<td style="white-space:nowrap;text-align:center;">' + dg + '</td>' +
+                    '<td style="white-space:nowrap">' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
+                    '<td style="white-space:nowrap">' + dg + '</td>' +
                 '</tr>';
             }).join('');
             const relationHtml = charSection('重要关系', relationRows
-                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:20%"><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><thead><tr><th style="text-align:center;">名称</th><th>描述</th><th style="text-align:center;">关系值</th><th style="text-align:center;">DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
+                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:20%"><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
                 : '');
             const condInner = (c.permanentConditions || []).map((p) =>
                 '<span class="char-li char-li-cond">' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span>'
@@ -4888,3 +4888,4 @@ function getChannelMaskStyle(channel) {
         }
         // 初始化加载
         window.addEventListener('DOMContentLoaded', loadLogData);
+
