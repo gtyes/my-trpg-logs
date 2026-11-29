@@ -1041,13 +1041,13 @@
         .char-li:only-child::before { content: none; }
         .char-text { color: #c8e6d0; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
 
-        .char-timeline { position: relative; padding-left: 16px; }
-        .char-timeline::before { content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 1px; background: rgba(34, 197, 94, 0.25); }
-        .char-tl-item { position: relative; padding: 0 0 14px 8px; }
+        .char-timeline { position: relative; padding-left: 24px; }
+        .char-timeline::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 3px; background: rgba(34, 197, 94, 0.28); }
+        .char-tl-item { position: relative; display: flex; align-items: center; padding: 0 0 16px 0; }
         .char-tl-item:last-child { padding-bottom: 0; }
-        .char-tl-dot { position: absolute; left: -16px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #0a120e; border: 2px solid #22c55e; box-sizing: border-box; }
-        .char-tl-time { color: #22c55e; font-family: 'Consolas', monospace; font-size: 12px; letter-spacing: 1px; }
-        .char-tl-event { color: #c8e6d0; font-size: 13px; line-height: 1.6; margin-top: 2px; }
+        .char-tl-dot { position: absolute; left: -24px; top: 50%; transform: translateY(-50%); width: 11px; height: 11px; border-radius: 50%; background: #0a120e; border: 2px solid #22c55e; box-sizing: border-box; }
+        .char-tl-time { color: #22c55e; font-family: 'Consolas', monospace; font-size: 12px; letter-spacing: 1px; white-space: nowrap; flex-shrink: 0; margin-right: 14px; }
+        .char-tl-event { color: #c8e6d0; font-size: 13px; line-height: 1.6; text-align: left; }
 
         .char-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .char-table th, .char-table td { border: 1px solid #1a3a2a; padding: 7px 9px; text-align: left; color: #c8e6d0; }
@@ -5216,14 +5216,10 @@
             if (!items || !items.length) return '';
             const inner = items.map(it => {
                 const time = (it && it.time) ? String(it.time).trim() : '';
-                const endTime = (it && it.endTime) ? String(it.endTime).trim() : '';
                 const event = (it && it.event) ? it.event : '';
-                const timeText = time
-                    ? (endTime ? time + ' ~ ' + endTime : time)
-                    : endTime;
                 return '<div class="char-tl-item">' +
                     '<span class="char-tl-dot"></span>' +
-                    (timeText ? '<div class="char-tl-time">' + escapeHtml(timeText) + '</div>' : '') +
+                    (time ? '<div class="char-tl-time">' + escapeHtml(time) + '</div>' : '') +
                     (event ? '<div class="char-tl-event">' + nl2br(event) + '</div>' : '') +
                 '</div>';
             }).join('');
@@ -5327,7 +5323,7 @@
                     inner += '<div class="char-kv"><span class="k">精神疾病</span><span class="w">' +
                         bg.mentalIllnesses.map((m) => '<span class="char-li">' + escapeHtml(m) + '</span>').join('') + '</span></div>';
                 }
-                bgInfoHtml = charSection('背景', inner);
+                bgInfoHtml = inner ? '<div class="char-sec">' + inner + '</div>' : '';
                 if (bg.story) bgStoryHtml = charSection('背景故事', '<div class="char-text">' + nl2br(bg.story) + '</div>');
             } else if (typeof c.background === 'string' && c.background) {
                 bgInfoHtml = charSection('背景', '<div class="char-text">' + nl2br(c.background) + '</div>');
