@@ -1,4 +1,4 @@
-// 全局变量
+﻿// 全局变量
         let vnBgmEvents = [];
         let vnBackgroundEvents = [];
         let vnForegroundEvents = [];
@@ -3034,10 +3034,10 @@
                 const dg = r.isDG ? '√' : (r.isDG === false ? '×' : '');
                 const st = struck ? ' style="text-decoration:line-through;opacity:.6;"' : '';
                 return '<tr' + st + '>' +
-                    '<td style="white-space:nowrap">' + escapeHtml(r.name || '') + '</td>' +
+                    '<td>' + escapeHtml(r.name || '') + '</td>' +
                     '<td>' + nl2p(r.description || '') + '</td>' +
-                    '<td style="white-space:nowrap">' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
-                    '<td style="white-space:nowrap">' + dg + '</td>' +
+                    '<td>' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
+                    '<td>' + dg + '</td>' +
                 '</tr>';
             }).join('');
             const relationHtml = charSection('重要关系', relationRows
