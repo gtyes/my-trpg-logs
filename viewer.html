@@ -160,6 +160,8 @@
                         onclick="event.stopPropagation(); toggleVnAuto()">自动：关</button>
                 <button class="vn-btn" id="vnMuteBtn"
                         onclick="event.stopPropagation(); toggleVnMute()">静音：关</button>
+                <button class="vn-btn" id="charStatusBtn"
+                        onclick="event.stopPropagation(); toggleStatusPanel()">状态</button>
                 <button class="vn-btn" id="charPanelBtn"
                         onclick="event.stopPropagation(); openCharPanel()">角色</button>
                 <button class="vn-btn" onclick="event.stopPropagation(); closeVnMode()">退出</button>
@@ -226,6 +228,14 @@
                 <div class="char-card" id="charCard"></div>
             </div>
         </div>
+    </div>
+    <!-- 角色状态速览面板（左上角） -->
+    <div id="charStatusPanel" class="char-status-panel" style="display:none;">
+        <div class="char-status-header">
+            <span>角色状态</span>
+            <button class="char-status-close" onclick="closeStatusPanel()">×</button>
+        </div>
+        <div class="char-status-list" id="charStatusList"></div>
     </div>
     <!-- 横屏提示层 -->
     <div class="vn-rotate-hint" id="vnRotateHint">

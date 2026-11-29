@@ -2567,54 +2567,50 @@
             return escapeHtml(s).replace(/\r\n/g, '\n').split('\n').map(line => '<div class="char-p">' + (line || '&nbsp;') + '</div>').join('');
         }
 
-        async function openCharPanel() {
-            const overlay = document.getElementById('charPanelOverlay');
-            if (!overlay) return;
-            overlay.classList.add('show');
-
-            // 首次打开时加载基础角色数据（只加载一次）
-            if (!charLoaded) {
-                const entries = getLogCharacterEntries();
-                if (!entries.length) {
-                    document.getElementById('charList').innerHTML =
-                        '<div class="char-list-empty">本日志未配置角色信息。</div>';
-                    document.getElementById('charCard').innerHTML = '';
-                    return;
+        async function ensureCharDataLoaded() {
+            if (charLoaded) return charBaseData.length > 0;
+            const entries = getLogCharacterEntries();
+            if (!entries.length) return false;
+            charBaseData = [];
+            try {
+                for (const entry of entries) {
+                    const file = entry.file;
+                    if (!file) continue;
+                    try {
+                        const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (data && typeof data === 'object' && !Array.isArray(data)) {
+                            data._logName = entry.name || '';
+                            charBaseData.push(data);
+                        }
+                    } catch (e) { /* 跳过单个文件读取失败 */ }
                 }
-                charBaseData = [];
-                try {
-                    for (const entry of entries) {
-                        const file = entry.file;
-                        if (!file) continue;
-                        try {
-                            const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
-                            if (!res.ok) continue;
-                            const data = await res.json();
-                            if (data && typeof data === 'object' && !Array.isArray(data)) {
-                                data._logName = entry.name || '';
-                                charBaseData.push(data);
-                            }
-                        } catch (e) { /* 跳过单个文件读取失败 */ }
-                    }
-                } catch (e) { /* ignore */ }
-                charLoaded = true;
-            }
+            } catch (e) { /* ignore */ }
+            charLoaded = true;
+            return charBaseData.length > 0;
+        }
 
-            if (!charBaseData.length) {
-                document.getElementById('charList').innerHTML =
-                    '<div class="char-list-empty">未加载到角色数据。</div>';
-                document.getElementById('charCard').innerHTML = '';
-                return;
-            }
-
-            // 每次打开：用基础数据深拷贝一份，再按当前进度应用 HP/WP/SAN 变化
+        function refreshCharDisplay() {
             charListData = JSON.parse(JSON.stringify(charBaseData));
             charLogNameMap = new Map();
             charListData.forEach(c => {
                 if (c._logName) charLogNameMap.set(normalizeCharName(c._logName), c);
             });
             applyVariableChanges(getCurrentVnPosition());
+        }
 
+        async function openCharPanel() {
+            const overlay = document.getElementById('charPanelOverlay');
+            if (!overlay) return;
+            overlay.classList.add('show');
+            if (!(await ensureCharDataLoaded())) {
+                document.getElementById('charList').innerHTML =
+                    '<div class="char-list-empty">本日志未配置角色信息。</div>';
+                document.getElementById('charCard').innerHTML = '';
+                return;
+            }
+            refreshCharDisplay();
             renderCharList();
             if (charCurrentIndex < 0 || charCurrentIndex >= charListData.length) charCurrentIndex = 0;
             selectChar(charCurrentIndex);
@@ -2623,6 +2619,59 @@
         function closeCharPanel() {
             const overlay = document.getElementById('charPanelOverlay');
             if (overlay) overlay.classList.remove('show');
+        }
+
+        function renderStatusPanel() {
+            const list = charListData.slice().sort((a, b) => {
+                const da = Number((a.attributes && a.attributes.dex && a.attributes.dex.value)) || 0;
+                const db = Number((b.attributes && b.attributes.dex && b.attributes.dex.value)) || 0;
+                return db - da;   // 敏捷从高到低
+            });
+            const el = document.getElementById('charStatusList');
+            if (!el) return;
+            if (!list.length) {
+                el.innerHTML = '<div class="char-status-empty">暂无角色</div>';
+                return;
+            }
+            el.innerHTML = list.map(c => {
+                const v = c.variable || {};
+                const pick = (obj, k) => (obj && obj[k] && obj[k].value != null && obj[k].value !== '') ? obj[k].value : '—';
+                const bp = (v.breakingPoint != null && v.breakingPoint !== '') ? v.breakingPoint : '—';
+                return '<div class="char-status-item">' +
+                    '<span class="name">' + escapeHtml(c.name || c.code || '角色') + '</span>' +
+                    '<span class="vals">' +
+                        '<span><i class="lbl">HP</i>' + escapeHtml(pick(v, 'hp')) + '</span>' +
+                        '<span><i class="lbl">WP</i>' + escapeHtml(pick(v, 'wp')) + '</span>' +
+                        '<span><i class="lbl">SAN</i>' + escapeHtml(pick(v, 'san')) + '</span>' +
+                        '<span><i class="lbl">崩</i>' + escapeHtml(bp) + '</span>' +
+                    '</span>' +
+                '</div>';
+            }).join('');
+        }
+
+        async function openStatusPanel() {
+            const panel = document.getElementById('charStatusPanel');
+            if (!panel) return;
+            if (await ensureCharDataLoaded()) {
+                refreshCharDisplay();
+                renderStatusPanel();
+            }
+            panel.style.display = 'block';
+        }
+
+        function closeStatusPanel() {
+            const panel = document.getElementById('charStatusPanel');
+            if (panel) panel.style.display = 'none';
+        }
+
+        function toggleStatusPanel() {
+            const panel = document.getElementById('charStatusPanel');
+            if (!panel) return;
+            if (panel.style.display && panel.style.display !== 'none') {
+                closeStatusPanel();
+            } else {
+                openStatusPanel();
+            }
         }
 
         function getLogCharacterFiles() {
