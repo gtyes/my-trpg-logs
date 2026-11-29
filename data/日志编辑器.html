@@ -1686,31 +1686,10 @@
 
             .website-settings-panel.show { display: block; }
 
-            /* 对话模式对话框风格选择器（带预览图） */
-            .vn-dialog-theme-picker {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-                gap: 12px;
-                margin-top: 6px;
-            }
-
-            .vn-dialog-theme-card {
-                border: 2px solid #e0e0e0;
-                border-radius: 8px;
-                padding: 6px;
-                cursor: pointer;
-                background: #fafafa;
-                transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
-            }
-
-            .vn-dialog-theme-card:hover {
-                border-color: #b0b0b0;
-                transform: translateY(-1px);
-            }
-
-            .vn-dialog-theme-card.active {
-                border-color: #8b0000;
-                background: rgba(139, 0, 0, 0.05);
+            /* 对话模式对话框风格预览（下拉选择 + 单图预览） */
+            .vn-dialog-preview-wrap {
+                position: relative;
+                margin-top: 44px;   /* 给右上角装饰图上探留出空间 */
             }
 
             .vn-dialog-theme-preview {
@@ -1718,11 +1697,20 @@
                 height: 76px;
                 padding: 8px 10px;
                 border-radius: 6px;
-                overflow: hidden;
+                overflow: visible;
                 box-sizing: border-box;
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-start;
+            }
+
+            .vn-preview-ornament {
+                position: absolute;
+                right: 8px;
+                z-index: 2;
+                width: auto;
+                object-fit: contain;
+                pointer-events: none;
             }
 
             .vn-preview-name {
@@ -1741,14 +1729,6 @@
                 flex: 1;
                 overflow: hidden;
                 word-break: break-all;
-            }
-
-            .vn-dialog-theme-label {
-                font-size: 12px;
-                margin-top: 5px;
-                text-align: center;
-                color: #333;
-                font-weight: 600;
             }
 
             .vn-preview-default {
@@ -1779,7 +1759,7 @@
                 background: rgba(18, 15, 22, 0.9);
                 border: 1px solid rgba(201, 162, 39, 0.55);
             }
-            .vn-preview-theater .vn-preview-name { color: #c9a227; font-family: 'Noto Serif SC', 'SimSun', serif; letter-spacing: 0.08em; }
+            .vn-preview-theater .vn-preview-name { color: #e8c95a; font-family: 'Noto Serif SC', 'SimSun', serif; letter-spacing: 0.08em; }
             .vn-preview-theater .vn-preview-text { color: #e8e0d0; font-family: 'Noto Serif SC', 'SimSun', serif; }
 
             .vn-preview-glitch {
@@ -2845,16 +2825,26 @@
                                     <div style="font-size: 12px; color: #666; margin-bottom: 10px;">
                                         选择后随 JSON 导出，查看器据此渲染对话模式的对话框。
                                     </div>
-                                    <div class="vn-dialog-theme-picker">
-                                        <div v-for="option in vnDialogThemeOptions" :key="option.value"
-                                            class="vn-dialog-theme-card"
-                                            :class="{ active: websiteSettings.vnDialogTheme === option.value }"
-                                            @click="websiteSettings.vnDialogTheme = option.value">
-                                            <div class="vn-dialog-theme-preview" :class="'vn-preview-' + option.value">
-                                                <div class="vn-preview-name">角色名</div>
-                                                <div class="vn-preview-text">这是一段示例对话文本，用于预览对话框风格…</div>
-                                            </div>
-                                            <div class="vn-dialog-theme-label">{{ option.label }}</div>
+                                    <div class="default-setting-group">
+                                        <span class="default-setting-label">风格</span>
+                                        <select v-model="websiteSettings.vnDialogTheme" style="min-width: 160px;">
+                                            <option value="default">默认</option>
+                                            <option value="archive">A · 档案终端</option>
+                                            <option value="manuscript">B · 古卷手稿</option>
+                                            <option value="theater">C · 黄衣剧院</option>
+                                            <option value="glitch">D · 异化故障</option>
+                                            <option value="newspaper">E · 剪报电报</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="vn-dialog-preview-wrap">
+                                        <div class="vn-dialog-theme-preview" :class="'vn-preview-' + websiteSettings.vnDialogTheme"
+                                            :style="vnPreviewBackgroundStyle">
+                                            <img v-if="websiteSettings.vnDialogCornerImage" class="vn-preview-ornament"
+                                                :src="websiteSettings.vnDialogCornerImage"
+                                                :style="vnPreviewOrnamentStyle" alt="">
+                                            <div class="vn-preview-name">角色名</div>
+                                            <div class="vn-preview-text">这是一段示例对话文本，用于预览对话框风格…</div>
                                         </div>
                                     </div>
 
@@ -2878,6 +2868,23 @@
                                             <input type="number" v-model.number="websiteSettings.vnDialogOrnamentBottom"
                                                 min="-100" max="100" step="1" style="width: 70px;">
                                             <span style="font-size: 12px;">% 相对对话框上缘，正=上方、负=下方</span>
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: 14px;">
+                                        <div class="format-setting-title" style="margin-bottom: 6px;">对话框背景（可选）</div>
+                                        <div class="default-setting-group">
+                                            <label style="display: flex; align-items: center; gap: 6px; font-size: 12px;">
+                                                <input type="checkbox" v-model="websiteSettings.vnDialogBgCustom">
+                                                自定义背景（覆盖当前主题的默认背景）
+                                            </label>
+                                        </div>
+                                        <div v-if="websiteSettings.vnDialogBgCustom" class="default-setting-group" style="margin-top: 8px;">
+                                            <span class="default-setting-label">颜色</span>
+                                            <input type="color" v-model="websiteSettings.vnDialogBgColor">
+                                            <span class="default-setting-label" style="margin-left: 12px;">不透明度</span>
+                                            <input type="range" v-model.number="websiteSettings.vnDialogBgOpacity" min="0" max="100" step="1" style="width: 120px;">
+                                            <span style="font-size: 12px;">{{ websiteSettings.vnDialogBgOpacity }}%</span>
                                         </div>
                                     </div>
                                 </div>
@@ -4367,7 +4374,10 @@
                     vnDialogTheme: 'default',
                     vnDialogCornerImage: '',
                     vnDialogOrnamentTop: 15,
-                    vnDialogOrnamentBottom: -15
+                    vnDialogOrnamentBottom: -15,
+                    vnDialogBgCustom: false,
+                    vnDialogBgColor: '#000000',
+                    vnDialogBgOpacity: 80
                 },
 
                 // 对话模式对话框风格选项（带预览）
@@ -4517,6 +4527,33 @@
             // 总日志数
             totalLogs() {
                 return this.logs.length;
+            },
+
+            // 对话模式装饰图预览样式（相对 76px 预览框高度）
+            vnPreviewOrnamentStyle() {
+                const topRaw = Number(this.websiteSettings.vnDialogOrnamentTop);
+                const bottomRaw = Number(this.websiteSettings.vnDialogOrnamentBottom);
+                const topOffset = Number.isFinite(topRaw) ? topRaw : 15;
+                const bottomOffset = Number.isFinite(bottomRaw) ? bottomRaw : -15;
+                const boxHeight = 76;
+                return {
+                    top: `${(-topOffset * boxHeight / 100)}px`,
+                    height: `${((topOffset - bottomOffset) * boxHeight / 100)}px`
+                };
+            },
+
+            // 对话模式对话框背景预览样式（自定义背景时覆盖主题默认）
+            vnPreviewBackgroundStyle() {
+                if (!this.websiteSettings.vnDialogBgCustom) return {};
+                const hex = String(this.websiteSettings.vnDialogBgColor || '#000000').replace('#', '');
+                const r = parseInt(hex.substring(0, 2), 16);
+                const g = parseInt(hex.substring(2, 4), 16);
+                const b = parseInt(hex.substring(4, 6), 16);
+                const opacityRaw = Number(this.websiteSettings.vnDialogBgOpacity);
+                const opacityValue = Number.isFinite(opacityRaw) ? Math.min(100, Math.max(0, opacityRaw)) : 80;
+                return {
+                    backgroundColor: `rgba(${r}, ${g}, ${b}, ${opacityValue / 100})`
+                };
             },
 
             // 中日韩字符逐字计数，其他文字按连续词语计数
@@ -8961,7 +8998,10 @@ autoImportCharacterColors() {
                             vnDialogTheme: 'default',
                             vnDialogCornerImage: '',
                             vnDialogOrnamentTop: 15,
-                            vnDialogOrnamentBottom: -15
+                            vnDialogOrnamentBottom: -15,
+                            vnDialogBgCustom: false,
+                            vnDialogBgColor: '#000000',
+                            vnDialogBgOpacity: 80
                         };
 
                         // 合并设置，确保所有字段都存在
@@ -8982,7 +9022,10 @@ autoImportCharacterColors() {
                             vnDialogTheme: parsedData.websiteSettings.vnDialogTheme || defaultWebsiteSettings.vnDialogTheme,
                             vnDialogCornerImage: parsedData.websiteSettings.vnDialogCornerImage || defaultWebsiteSettings.vnDialogCornerImage,
                             vnDialogOrnamentTop: parsedData.websiteSettings.vnDialogOrnamentTop ?? defaultWebsiteSettings.vnDialogOrnamentTop,
-                            vnDialogOrnamentBottom: parsedData.websiteSettings.vnDialogOrnamentBottom ?? defaultWebsiteSettings.vnDialogOrnamentBottom
+                            vnDialogOrnamentBottom: parsedData.websiteSettings.vnDialogOrnamentBottom ?? defaultWebsiteSettings.vnDialogOrnamentBottom,
+                            vnDialogBgCustom: parsedData.websiteSettings.vnDialogBgCustom === true,
+                            vnDialogBgColor: parsedData.websiteSettings.vnDialogBgColor || defaultWebsiteSettings.vnDialogBgColor,
+                            vnDialogBgOpacity: parsedData.websiteSettings.vnDialogBgOpacity ?? defaultWebsiteSettings.vnDialogBgOpacity
                         };
 
                         // 确保 titleColors 与标题长度匹配
@@ -10461,7 +10504,10 @@ autoImportCharacterColors() {
                         vnDialogTheme: this.websiteSettings.vnDialogTheme || 'default',
                         vnDialogCornerImage: this.websiteSettings.vnDialogCornerImage || '',
                         vnDialogOrnamentTop: this.websiteSettings.vnDialogOrnamentTop ?? 15,
-                        vnDialogOrnamentBottom: this.websiteSettings.vnDialogOrnamentBottom ?? -15
+                        vnDialogOrnamentBottom: this.websiteSettings.vnDialogOrnamentBottom ?? -15,
+                        vnDialogBgCustom: this.websiteSettings.vnDialogBgCustom === true,
+                        vnDialogBgColor: this.websiteSettings.vnDialogBgColor || '#000000',
+                        vnDialogBgOpacity: this.websiteSettings.vnDialogBgOpacity ?? 80
                     },
 
                     // 导出章节数据（包含图片URL）

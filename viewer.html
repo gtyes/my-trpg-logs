@@ -761,7 +761,7 @@
             pointer-events: none;
             z-index: -1;
 
-            background-color: rgba(0, 0, 0, 0.8);   /* 固定 90% 黑 */
+            background-color: var(--vn-dialog-bg, rgba(0, 0, 0, 0.8));   /* 可被自定义背景覆盖 */
         }
 
         /* system 旁白 */
@@ -844,7 +844,7 @@
         }
 
         .vn-overlay.vn-theme-theater .vn-dialog::before {
-            background-color: rgba(18, 15, 22, 0.90);
+            background-color: var(--vn-dialog-bg, rgba(18, 15, 22, 0.90));
         }
 
         .vn-overlay.vn-theme-theater .vn-dialog::after {
@@ -900,7 +900,7 @@
         }
 
         .vn-overlay.vn-theme-archive .vn-dialog::before {
-            background-color: rgba(10, 14, 13, 0.88);
+            background-color: var(--vn-dialog-bg, rgba(10, 14, 13, 0.88));
         }
 
         .vn-overlay.vn-theme-archive .vn-name {
@@ -945,7 +945,7 @@
         }
 
         .vn-overlay.vn-theme-manuscript .vn-dialog::before {
-            background-color: rgba(230, 211, 163, 0.92);
+            background-color: var(--vn-dialog-bg, rgba(230, 211, 163, 0.92));
             background-image: radial-gradient(rgba(120, 90, 50, 0.10) 1px, transparent 1px);
             background-size: 5px 5px;
         }
@@ -985,7 +985,7 @@
         }
 
         .vn-overlay.vn-theme-glitch .vn-dialog::before {
-            background-color: rgba(12, 15, 13, 0.88);
+            background-color: var(--vn-dialog-bg, rgba(12, 15, 13, 0.88));
         }
 
         .vn-overlay.vn-theme-glitch .vn-dialog::after {
@@ -1037,7 +1037,7 @@
         }
 
         .vn-overlay.vn-theme-newspaper .vn-dialog::before {
-            background-color: rgba(236, 231, 220, 0.95);
+            background-color: var(--vn-dialog-bg, rgba(236, 231, 220, 0.95));
         }
 
         .vn-overlay.vn-theme-newspaper .vn-name {
@@ -1938,6 +1938,11 @@
             .vn-name {
                 font-size: 15px;
                 margin-bottom: 3px;
+            }
+
+            /* 手机端角色名保持原样，不跟随主题放大 */
+            .vn-overlay.vn-theme-theater .vn-name {
+                font-size: 15px;
             }
 
             .vn-text {
@@ -4724,6 +4729,20 @@
             img.style.height = `calc(var(--vn-dialog-height) * ${(topOffset - bottomOffset) / 100})`;
         }
 
+        function applyVnDialogBackground() {
+            const dialog = document.getElementById('vnDialog');
+            if (!dialog) return;
+            const settings = (logData && logData.websiteSettings) || {};
+            if (settings.vnDialogBgCustom) {
+                const color = settings.vnDialogBgColor || '#000000';
+                const opacityRaw = Number(settings.vnDialogBgOpacity);
+                const opacityValue = Number.isFinite(opacityRaw) ? Math.min(100, Math.max(0, opacityRaw)) : 80;
+                dialog.style.setProperty('--vn-dialog-bg', hexToRgba(color, opacityValue / 100));
+            } else {
+                dialog.style.removeProperty('--vn-dialog-bg');
+            }
+        }
+
         // 加载日志数据
         async function loadLogData() {
             try {
@@ -4739,6 +4758,7 @@
                 console.log('日志数据加载成功，消息数:', (logData.logs || []).length);
                 initVnTheme();
                 applyVnOrnament();
+                applyVnDialogBackground();
 
                 // 设置标题
                 document.title = logData.title || logData.websiteSettings?.title || '';
