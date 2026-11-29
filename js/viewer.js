@@ -2651,8 +2651,11 @@
                 const v = c.variable || {};
                 const pick = (obj, k) => (obj && obj[k] && obj[k].value != null && obj[k].value !== '') ? obj[k].value : '—';
                 const bp = (v.breakingPoint != null && v.breakingPoint !== '') ? v.breakingPoint : '—';
+                const avatarImg = c.avatar
+                    ? '<img src="' + escapeHtml(c.avatar) + '" alt="">'
+                    : escapeHtml((c.name || c.code || '角').charAt(0));
                 return '<div class="char-status-item">' +
-                    '<span class="name">' + escapeHtml(c.name || c.code || '角色') + '</span>' +
+                    '<span class="avatar">' + avatarImg + '</span>' +
                     '<span class="vals">' +
                         '<span><i class="lbl">HP</i>' + escapeHtml(pick(v, 'hp')) + '</span>' +
                         '<span><i class="lbl">WP</i>' + escapeHtml(pick(v, 'wp')) + '</span>' +

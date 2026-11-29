@@ -853,71 +853,57 @@
             top: 12px;
             left: 12px;
             z-index: 2600;
-            min-width: 240px;
-            max-width: 360px;
-            background: rgba(7, 13, 10, 0.82);
-            border: 1px solid #1f4d3a;
-            border-radius: 6px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
+            min-width: 180px;
+            max-width: 320px;
+            /* 无框无背景 —— 半透明深色字贴画面上 */
+            background: rgba(0, 0, 0, 0.35);
+            padding: 4px 10px;
+            border-radius: 4px;
         }
         .char-status-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 12px;
-            border-bottom: 1px solid #1f4d3a;
-            color: #22c55e;
-            font-family: 'Consolas', monospace;
-            font-size: 13px;
-            letter-spacing: 1px;
+            display: none;    /* 干掉标题栏 + × 按钮 */
         }
-        .char-status-close {
-            background: transparent;
-            border: 1px solid #22c55e;
-            color: #22c55e;
-            width: 22px;
-            height: 22px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            line-height: 1;
+        .char-status-list { 
+            max-height: 60vh; 
+            overflow-y: auto; 
         }
-        .char-status-close:hover { background: #22c55e; color: #04130c; }
-        .char-status-list { max-height: 60vh; overflow-y: auto; }
-        .char-status-empty { color: #4c6b5a; font-size: 12px; padding: 12px; }
+        .char-status-empty { color: rgba(200, 230, 208, 0.5); font-size: 12px; padding: 4px 0; }
         .char-status-item {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 6px 12px;
-            border-bottom: 1px solid rgba(34, 197, 94, 0.08);
+            gap: 8px;
+            padding: 3px 0;
             font-size: 13px;
+            line-height: 1.5;
         }
-        .char-status-item:last-child { border-bottom: none; }
-        .char-status-item .name {
-            color: #c8e6d0;
-            flex: 1;
-            min-width: 0;
+        .char-status-item .avatar {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 3px;
+            background: rgba(34, 197, 94, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: rgba(200, 230, 208, 0.85);
             overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+        }
+        .char-status-item .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .char-status-item .vals {
             display: flex;
             gap: 10px;
             font-family: 'Consolas', monospace;
             font-size: 12px;
-            color: #d5f0e2;
-            flex-shrink: 0;
+            color: rgba(213, 240, 226, 0.85);
             white-space: nowrap;
         }
         .char-status-item .vals span { display: inline-flex; gap: 3px; }
-        .char-status-item .vals .lbl { color: #6f9c83; font-style: normal; }
-
+        .char-status-item .vals .lbl { color: rgba(111, 156, 131, 0.85); font-style: normal; }
         .char-panel {
             position: absolute;
             inset: 4% 5%;
