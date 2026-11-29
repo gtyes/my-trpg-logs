@@ -2497,6 +2497,7 @@
         let charCurrentIndex = -1;
         let charLogNameMap = new Map();  // 日志角色名（勾选列表里的 name）→ 角色对象
         let charLoaded = false;          // 基础数据是否已加载
+        let charLoadPromise = null;      // 防止并发加载导致同一角色被重复 push（“两条”bug）
 
         const CHAR_ATTRIBUTES = [
             { key: 'str', name: '力量', abbr: 'STR' },
