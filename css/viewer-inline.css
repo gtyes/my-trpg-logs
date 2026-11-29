@@ -900,11 +900,25 @@
         .char-status-item .vals span { display: inline-flex; gap: 2px; }
         .char-status-item .vals .lbl { color: rgba(255,255,255,0.45); font-style: normal; font-size: 10px; }
         /* 简洁风数值条 */
+        /* 简洁风数值条（竖排堆叠） */
         .char-status-item .stat-bars {
             display: flex;
-            gap: 6px;
+            flex-direction: column;
+            gap: 2px;
             flex: 1;
             min-width: 0;
+        }
+        .char-status-item .stat-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 10px;
+        }
+        .char-status-item .stat-bar-lbl {
+            color: rgba(255,255,255,0.5);
+            flex-shrink: 0;
+            width: 22px;
         }
         .char-status-item .stat-bar {
             position: relative;
@@ -924,21 +938,15 @@
             transition: width 0.3s ease;
         }
         .char-status-item .stat-bar-num {
-            position: absolute;
-            top: -11px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Consolas', monospace;
-            font-size: 10px;
             color: rgba(255,255,255,0.85);
-            white-space: nowrap;
+            flex-shrink: 0;
         }
         .char-status-item .stat-bp {
             font-family: 'Consolas', monospace;
             font-size: 11px;
             color: #ef4444;
             flex-shrink: 0;
-            margin-left: 4px;
+            margin-top: 2px;
         }
         .char-panel {
             position: absolute;
