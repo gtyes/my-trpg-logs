@@ -2422,6 +2422,13 @@
             .vn-hint {
                 font-size: 10px;
             }
+            /* 手机/平板端：强制两列技能 + 表格换行 + 时间线纵排 + attr名字换行 */
+            .char-skill-grid { grid-template-columns: 1fr 1fr !important; }
+            .char-attr-row .k { flex-shrink: 1; min-width: 0; white-space: normal !important; word-break: break-all; }
+            .char-attr-row .v { flex-shrink: 1; min-width: 0; }
+            .char-tl-item { flex-direction: column !important; align-items: flex-start; gap: 2px; }
+            .char-tl-time-col { flex: none !important; width: 100% !important; }
+            .char-table td, .char-table th { white-space: normal !important; word-break: break-all; }
         }
         input,
         textarea,
