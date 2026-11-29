@@ -1082,9 +1082,6 @@
             .char-skill-grid { grid-template-columns: 1fr 1fr; }
             .char-attr-panel { padding: 0; border-left: none; }
         }
-        @media (max-width: 480px) {
-            .char-skill-grid { grid-template-columns: 1fr; }
-        }
 
         /* ========== 对话主题皮肤 ========== */
         /* 主题 C · 黄衣剧院（黄衣之王） */
@@ -5216,11 +5213,21 @@
             if (!items || !items.length) return '';
             const inner = items.map(it => {
                 const time = (it && it.time) ? String(it.time).trim() : '';
+                const endTime = (it && it.endTime) ? String(it.endTime).trim() : '';
                 const event = (it && it.event) ? it.event : '';
+                const hasRange = !!(time && endTime && endTime !== time);
+                const rail = hasRange
+                    ? '<div class="char-tl-rail range"><span class="char-tl-dot"></span><span class="char-tl-seg"></span><span class="char-tl-dot"></span></div>'
+                    : '<div class="char-tl-rail point"><span class="char-tl-dot"></span></div>';
+                const timeHtml = hasRange
+                    ? '<div class="char-tl-time">' + escapeHtml(time) + '</div><div class="char-tl-time">' + escapeHtml(endTime) + '</div>'
+                    : (time ? '<div class="char-tl-time">' + escapeHtml(time) + '</div>' : '');
                 return '<div class="char-tl-item">' +
-                    '<span class="char-tl-dot"></span>' +
-                    (time ? '<div class="char-tl-time">' + escapeHtml(time) + '</div>' : '') +
-                    (event ? '<div class="char-tl-event">' + nl2br(event) + '</div>' : '') +
+                    rail +
+                    '<div class="char-tl-body">' +
+                        timeHtml +
+                        (event ? '<div class="char-tl-event">' + nl2br(event) + '</div>' : '') +
+                    '</div>' +
                 '</div>';
             }).join('');
             return charSection('经历时间线', '<div class="char-timeline">' + inner + '</div>');
