@@ -3022,9 +3022,12 @@
 
             const carriedHtml = charSection('携带物品', tableOf(c.carriedItems, [{label:'物品', key:'name'}, {label:'说明', key:'detail'}]));
             const armorHtml = charSection('护甲物品', tableOf(c.armorItems, [{label:'护甲', key:'name'}, {label:'防护', key:'detail'}]));
-            const weaponHtml = charSection('武器', tableOf(c.weapons, [
-                {label:'武器名', key:'name'}, {label:'对应技能', key:'skill'}, {label:'伤害/致死', key:'damage'}, {label:'穿甲', key:'armorPiercing'}, {label:'基础射程', key:'range'}
-            ]));
+            const weaponRows = (c.weapons || []).map(w =>
+                '<tr><td>' + escapeHtml(w.name || '') + '</td><td>' + escapeHtml(w.skill || '') + '</td><td>' + escapeHtml(w.damage || '') + '</td><td>' + escapeHtml(w.armorPiercing || '') + '</td><td>' + escapeHtml(w.range || '') + '</td></tr>'
+            ).join('');
+            const weaponHtml = charSection('武器', weaponRows
+                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:18%"><col style="width:22%"><col style="width:25%"><col style="width:15%"><col style="width:20%"></colgroup><thead><tr><th>武器名</th><th>对应技能</th><th>伤害/致死</th><th>穿甲</th><th>基础射程</th></tr></thead><tbody>' + weaponRows + '</tbody></table></div>'
+                : '');
             const chaValue = (attrs.cha || {}).value;
             const relationRows = (c.relationships || []).map(r => {
                 const val = r.value == null ? '' : r.value;
@@ -3041,7 +3044,7 @@
                 '</tr>';
             }).join('');
             const relationHtml = charSection('重要关系', relationRows
-                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:20%"><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
+                ? '<div class="char-table-wrap"><table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:20%"><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><col style="width:60%"><col style="width:12%"><col style="width:8%"></colgroup><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table></div>'
                 : '');
             const condInner = (c.permanentConditions || []).map((p) =>
                 '<span class="char-li char-li-cond">' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span>'

@@ -2423,8 +2423,6 @@
             }
             /* 手机/平板端：强制两列技能 + 表格换行 + 时间线纵排 + attr名字换行 */
             .char-status-list { max-height: none !important; overflow-y: visible !important; }
-            .char-status-panel { max-width: 150px; top: 8px; left: 8px; }
-            .char-status-item { gap: 5px; padding: 3px 0; }
             .char-status-item .avatar { width: 40px; height: 40px; font-size: 14px; border-radius: 4px; }
             .char-status-item .stat-bars { gap: 2px; min-width: 90px; }
             .char-status-item .stat-bar { margin-bottom: 3px; }
