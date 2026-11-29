@@ -892,9 +892,9 @@
         .char-status-item .stat-bars {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 2px;
             flex: 1;
-            min-width: 0;
+            min-width: 150px;
         }
         .char-status-item .stat-bar { margin-bottom: 6px; font-family: 'Consolas', monospace; }
         .char-status-item .stat-bar .bar-label {
