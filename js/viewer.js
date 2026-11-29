@@ -2662,19 +2662,28 @@
                         '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
                     '</div>';
                 };
+                const sanMax = Number((v.san && v.san.max)) || 0;
+                const bpNum = Number(v.breakingPoint);
+                const bpPct = (Number.isFinite(bpNum) && sanMax > 0) ? Math.min(100, Math.max(0, bpNum / sanMax * 100)) : NaN;
+                const bpLine = Number.isFinite(bpPct)
+                    ? '<div class="bar-bp-line" style="left:' + bpPct + '%"></div>'
+                    : '';
+                const bpMarker = Number.isFinite(bpPct)
+                    ? '<div class="stat-bp-marker" style="left:' + bpPct + '%"><div class="stat-bp-tri">▲</div><div class="stat-bp-label">BP <span class="bp-num">' + escapeHtml(v.breakingPoint) + '</span></div></div>'
+                    : '';
                 const hpBar = makeBar(v.hp, 'HP');
                 const wpBar = makeBar(v.wp, 'WP');
-                const sanBar = makeBar(v.san, 'SAN');
-                const sanMax = Number((v.san && v.san.max)) || 0;
-                const bpPct = sanMax > 0 ? Math.min(100, Math.max(0, Number(v.breakingPoint) / sanMax * 100)) : 0;
-                const bpVal = (v.breakingPoint != null && v.breakingPoint !== '') ? escapeHtml(v.breakingPoint) : '—';
-                const bpRow = '<div class="stat-bar stat-bar-bp">' +
+                const sanBar = '<div class="stat-bar stat-bar-san">' +
+                    '<div class="bar-label"><span>SAN</span><span>' + (v.san ? v.san.value : '') + ' / ' + (v.san ? v.san.max : '') + '</span></div>' +
+                    '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, Math.max(0, Number(v.san && v.san.value) / sanMax * 100)) + '%"></div>' + bpLine + '</div>' +
+                    bpMarker +
+                '</div>';
                     '<div class="bar-label"><span>BP</span><span style="color:#ef4444;font-weight:700">' + bpVal + '</span></div>' +
                     '<div class="bar-track"><div class="bar-fill" style="width:' + bpPct + '%"></div></div>' +
                 '</div>';
                 return '<div class="char-status-item">' +
                     '<span class="avatar">' + avatarImg + '</span>' +
-                    '<div class="stat-bars">' + hpBar + wpBar + sanBar + bpRow + '</div>' +
+                    '<div class="stat-bars">' + hpBar + wpBar + sanBar + '</div>' +
                 '</div>';
             }).join('');
         }
