@@ -11,7 +11,7 @@
             padding: 0;
             box-sizing: border-box;
             scrollbar-width: thin;
-            scrollbar-color: rgba(150, 150, 150, 0.55) transparent;
+            scrollbar-color: rgba(150, 150, 150, 0.3) transparent;
         }
 
         *::-webkit-scrollbar {
@@ -24,12 +24,12 @@
         }
 
         *::-webkit-scrollbar-thumb {
-            background: rgba(150, 150, 150, 0.5);
+            background: rgba(150, 150, 150, 0.28);
             border-radius: 4px;
         }
 
         *::-webkit-scrollbar-thumb:hover {
-            background: rgba(175, 175, 175, 0.7);
+            background: rgba(175, 175, 175, 0.5);
         }
         
         /* ========== 网站背景 ========== */
@@ -833,6 +833,191 @@
             filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
         }
 
+        /* ========== 角色档案展示面板 ========== */
+        .char-panel-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(3, 8, 5, 0.88);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .char-panel-overlay.show { display: block; }
+
+        .char-panel {
+            position: absolute;
+            inset: 4% 5%;
+            display: flex;
+            flex-direction: column;
+            background: #070d0a;
+            border: 1px solid #1f4d3a;
+            box-shadow: 0 0 0 1px #0c1a12, 0 0 40px rgba(34, 197, 94, 0.15);
+            overflow: hidden;
+        }
+        .char-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            background: repeating-linear-gradient(0deg, rgba(34, 197, 94, 0.02) 0 1px, transparent 1px 3px);
+        }
+
+        .char-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #1f4d3a;
+            background: #0a1510;
+            font-family: 'Consolas', 'Menlo', monospace;
+            position: relative;
+            z-index: 1;
+        }
+        .char-panel-title { color: #22c55e; font-weight: 700; letter-spacing: 3px; font-size: 16px; }
+        .char-panel-sub { color: #5c8a74; font-size: 12px; letter-spacing: 1px; }
+        .char-close {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid #22c55e;
+            color: #22c55e;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+        }
+        .char-close:hover { background: #22c55e; color: #04130c; }
+
+        .char-panel-body { display: flex; flex: 1; min-height: 0; position: relative; z-index: 1; }
+
+        .char-list {
+            width: 240px;
+            flex-shrink: 0;
+            overflow-y: auto;
+            border-right: 1px solid #1f4d3a;
+            background: #08100c;
+            padding: 10px;
+        }
+        .char-list-item {
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            border: 1px solid #1a3a2a;
+            border-left: 3px solid #2c5842;
+            color: #a8cbb8;
+            font-size: 14px;
+            font-family: 'Consolas', 'Menlo', monospace;
+        }
+        .char-list-item:hover { background: #0e1c14; color: #22c55e; }
+        .char-list-item.active { border-left-color: #22c55e; background: #0e2017; color: #22c55e; }
+        .char-list-empty { color: #4c6b5a; font-size: 12px; padding: 12px; }
+
+        .char-card {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px;
+            background-image:
+                linear-gradient(rgba(34, 197, 94, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 197, 94, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .char-card-hero { display: flex; gap: 20px; margin-bottom: 22px; }
+        .char-card-avatar {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            border: 1px solid #2c5842;
+            background: #0a120e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .char-card-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .char-card-avatar.empty::before {
+            content: 'NO IMG';
+            color: #3a5c4a;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-family: 'Consolas', monospace;
+        }
+        .char-card-hero-info { flex: 1; }
+        .char-card-code {
+            color: #22c55e;
+            font-family: 'Consolas', 'Menlo', monospace;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            word-break: break-all;
+        }
+        .char-card-meta { color: #6f9c83; font-size: 13px; margin-top: 8px; font-family: 'Consolas', monospace; }
+        .char-card-meta span { margin-right: 18px; }
+
+        .char-sec { margin-bottom: 20px; }
+        .char-sec-title {
+            color: #22c55e;
+            font-family: 'Consolas', 'Menlo', monospace;
+            font-size: 13px;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #1f4d3a;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+        .char-sec-title::before { content: '▸ '; color: #00ff88; }
+
+        .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+        .char-stat {
+            border: 1px solid #1a3a2a;
+            background: #0a120e;
+            padding: 8px 10px;
+            font-family: 'Consolas', 'Menlo', monospace;
+            font-size: 13px;
+        }
+        .char-stat .k { color: #6f9c83; font-size: 11px; display: block; }
+        .char-stat .v { color: #d5f0e2; font-size: 18px; font-weight: 700; }
+        .char-note { color: #8fbfa4; font-size: 11px; margin-top: 3px; line-height: 1.4; }
+
+        .char-bar { margin-bottom: 8px; }
+        .char-bar .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            color: #a8cbb8;
+        }
+        .char-bar .bar-track { height: 8px; background: #0a120e; border: 1px solid #1f4d3a; margin-top: 3px; }
+        .char-bar .bar-fill { height: 100%; background: linear-gradient(90deg, #00ff88, #22c55e); }
+
+        .char-kv { display: flex; gap: 10px; font-size: 13px; color: #c8e6d0; padding: 3px 0; }
+        .char-kv .k { color: #6f9c83; min-width: 100px; flex-shrink: 0; }
+        .char-text { color: #c8e6d0; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+
+        .char-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .char-table th, .char-table td { border: 1px solid #1a3a2a; padding: 7px 9px; text-align: left; color: #c8e6d0; }
+        .char-table th { color: #22c55e; font-family: 'Consolas', monospace; font-weight: 600; background: #0a1510; }
+
+        .char-card-cols { display: grid; grid-template-columns: 1fr 1.5fr 1.1fr; gap: 0 22px; align-items: start; }
+        .char-col { min-width: 0; }
+        .char-skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 16px; }
+        .char-skill-item { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: 13px; border-bottom: 1px dashed rgba(34, 197, 94, 0.12); }
+        .char-skill-item .name { color: #6f9c83; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .char-skill-item .val { color: #d5f0e2; font-family: 'Consolas', monospace; flex-shrink: 0; }
+
+        @media (max-width: 768px) {
+            .char-panel-body { flex-direction: column; }
+            .char-list { width: 100%; flex-shrink: 0; border-right: none; border-bottom: 1px solid #1f4d3a; max-height: 40%; }
+            .char-card-hero { flex-direction: column; }
+            .char-card-cols { grid-template-columns: 1fr; }
+            .char-skill-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .char-skill-grid { grid-template-columns: 1fr; }
+        }
+
         /* ========== 对话主题皮肤 ========== */
         /* 主题 C · 黄衣剧院（黄衣之王） */
         .vn-overlay.vn-theme-theater .vn-dialog {
@@ -896,7 +1081,7 @@
             border-radius: 2px;
             box-shadow:
                 0 10px 34px rgba(0, 0, 0, 0.5),
-                inset 3px 0 0 rgba(63, 224, 197, 0.55);
+                inset 3px 0 0 rgba(34, 197, 94, 0.55);
         }
 
         .vn-overlay.vn-theme-archive .vn-dialog::before {
@@ -913,7 +1098,7 @@
 
         .vn-overlay.vn-theme-archive .vn-name::before {
             content: '> ';
-            color: rgba(63, 224, 197, 0.65);
+            color: rgba(34, 197, 94, 0.65);
         }
 
         .vn-overlay.vn-theme-archive .vn-text {
@@ -1007,13 +1192,13 @@
             color: #b8c4b0 !important;
             font-family: 'Consolas', 'Menlo', 'Monaco', monospace;
             letter-spacing: 0.05em;
-            text-shadow: 1px 0 0 rgba(255, 45, 117, 0.7), -1px 0 0 rgba(63, 224, 197, 0.7);
+            text-shadow: 1px 0 0 rgba(255, 45, 117, 0.7), -1px 0 0 rgba(34, 197, 94, 0.7);
         }
 
         .vn-overlay.vn-theme-glitch .vn-text {
             color: #b8c4b0;
             font-family: 'Consolas', 'Menlo', 'Monaco', monospace;
-            text-shadow: 1px 0 0 rgba(255, 45, 117, 0.25), -1px 0 0 rgba(63, 224, 197, 0.2);
+            text-shadow: 1px 0 0 rgba(255, 45, 117, 0.25), -1px 0 0 rgba(34, 197, 94, 0.2);
         }
 
         .vn-overlay.vn-theme-glitch .vn-extend {
@@ -2196,6 +2381,8 @@
                         onclick="event.stopPropagation(); toggleVnAuto()">自动：关</button>
                 <button class="vn-btn" id="vnMuteBtn"
                         onclick="event.stopPropagation(); toggleVnMute()">静音：关</button>
+                <button class="vn-btn" id="charPanelBtn"
+                        onclick="event.stopPropagation(); openCharPanel()">角色</button>
                 <button class="vn-btn" onclick="event.stopPropagation(); closeVnMode()">退出</button>
 
                 <div class="vn-chapter-menu" id="vnChapterMenu"></div>
@@ -2245,6 +2432,20 @@
                 </div>
             </div>
             <div class="vn-log-menu" id="vnLogMenu"></div>
+        </div>
+    </div>
+    <!-- 角色档案展示面板 -->
+    <div id="charPanelOverlay" class="char-panel-overlay" onclick="if(event.target===this)closeCharPanel()">
+        <div class="char-panel">
+            <div class="char-panel-header">
+                <span class="char-panel-title">CHARACTER DATABASE</span>
+                <span class="char-panel-sub">// 角色档案数据库</span>
+                <button class="char-close" onclick="closeCharPanel()">×</button>
+            </div>
+            <div class="char-panel-body">
+                <div class="char-list" id="charList"></div>
+                <div class="char-card" id="charCard"></div>
+            </div>
         </div>
     </div>
     <!-- 横屏提示层 -->
@@ -4741,6 +4942,262 @@
             } else {
                 dialog.style.removeProperty('--vn-dialog-bg');
             }
+        }
+
+        // ===== 角色档案展示面板 =====
+        let charListData = [];
+        let charCurrentIndex = -1;
+
+        const CHAR_ATTRIBUTES = [
+            { key: 'str', name: '力量', abbr: 'STR' },
+            { key: 'con', name: '体质', abbr: 'CON' },
+            { key: 'dex', name: '敏捷', abbr: 'DEX' },
+            { key: 'int', name: '智力', abbr: 'INT' },
+            { key: 'pow', name: '意志', abbr: 'POW' },
+            { key: 'cha', name: '魅力', abbr: 'CHA' }
+        ];
+        const CHAR_VARIABLE = [
+            { key: 'hp', name: '体力', abbr: 'HP' },
+            { key: 'wp', name: '毅力', abbr: 'WP' },
+            { key: 'san', name: '理智', abbr: 'SAN' }
+        ];
+        const CHAR_SKILLS = [
+            { key: 'accounting', name: '会计学' },
+            { key: 'alertness', name: '警觉' },
+            { key: 'anthropology', name: '人类学' },
+            { key: 'archaeology', name: '考古学' },
+            { key: 'art', name: '艺术' },
+            { key: 'artillery', name: '炮术' },
+            { key: 'athletics', name: '运动' },
+            { key: 'bureaucracy', name: '行政' },
+            { key: 'computerScience', name: '计算机科学' },
+            { key: 'craft', name: '工艺' },
+            { key: 'criminology', name: '犯罪学' },
+            { key: 'demolitions', name: '爆破' },
+            { key: 'disguise', name: '乔装' },
+            { key: 'dodge', name: '闪避' },
+            { key: 'drive', name: '机动车驾驶' },
+            { key: 'firearms', name: '射击' },
+            { key: 'firstAid', name: '急救' },
+            { key: 'foreignLanguage', name: '外语' },
+            { key: 'forensics', name: '法证学' },
+            { key: 'heavyMachinery', name: '重型机械' },
+            { key: 'heavyWeapons', name: '重型武器' },
+            { key: 'history', name: '历史' },
+            { key: 'humint', name: '人源情报' },
+            { key: 'law', name: '法律' },
+            { key: 'medicine', name: '医学' },
+            { key: 'meleeWeapons', name: '近战武器' },
+            { key: 'militaryScience', name: '军事科学' },
+            { key: 'navigate', name: '导航' },
+            { key: 'occult', name: '神秘学' },
+            { key: 'persuade', name: '说服' },
+            { key: 'pharmacy', name: '药学' },
+            { key: 'pilot', name: '特种载具' },
+            { key: 'psychotherapy', name: '精神治疗' },
+            { key: 'ride', name: '骑术' },
+            { key: 'science', name: '科学' },
+            { key: 'search', name: '搜寻' },
+            { key: 'sigint', name: '信号情报' },
+            { key: 'stealth', name: '潜藏' },
+            { key: 'surgery', name: '手术' },
+            { key: 'survival', name: '生存' },
+            { key: 'swim', name: '游泳' },
+            { key: 'unarmedCombat', name: '徒手搏斗' },
+            { key: 'unnatural', name: '非自然知识' }
+        ];
+
+        function escapeHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        async function openCharPanel() {
+            const overlay = document.getElementById('charPanelOverlay');
+            if (!overlay) return;
+            overlay.classList.add('show');
+            if (charListData.length) {
+                renderCharList();
+                if (charCurrentIndex < 0 || charCurrentIndex >= charListData.length) selectChar(0);
+                return;
+            }
+            try {
+                const res = await fetch('character/characters.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : (data.characters || []);
+                charListData = list;
+                renderCharList();
+                if (charListData.length) selectChar(0);
+            } catch (e) {
+                document.getElementById('charList').innerHTML =
+                    '<div class="char-list-empty">读取 character/characters.json 失败：' + escapeHtml(e.message) + '</div>';
+                document.getElementById('charCard').innerHTML = '';
+            }
+        }
+
+        function closeCharPanel() {
+            const overlay = document.getElementById('charPanelOverlay');
+            if (overlay) overlay.classList.remove('show');
+        }
+
+        function renderCharList() {
+            const el = document.getElementById('charList');
+            if (!el) return;
+            if (!charListData.length) {
+                el.innerHTML = '<div class="char-list-empty">暂无角色数据</div>';
+                return;
+            }
+            el.innerHTML = charListData.map((c, i) =>
+                '<div class="char-list-item' + (i === charCurrentIndex ? ' active' : '') + '" onclick="selectChar(' + i + ')">' +
+                escapeHtml(c.code || c.name || ('角色 ' + (i + 1))) +
+                '</div>'
+            ).join('');
+        }
+
+        function selectChar(index) {
+            charCurrentIndex = index;
+            renderCharList();
+            renderCharCard(charListData[index]);
+        }
+
+        function charSection(title, inner) {
+            return inner ? '<div class="char-sec"><div class="char-sec-title">' + escapeHtml(title) + '</div>' + inner + '</div>' : '';
+        }
+
+        function renderCharCard(c) {
+            const el = document.getElementById('charCard');
+            if (!el) return;
+            if (!c) { el.innerHTML = ''; return; }
+
+            const avatar = c.avatar
+                ? '<img src="' + escapeHtml(c.avatar) + '" alt="">'
+                : '';
+            const hero =
+                '<div class="char-card-hero">' +
+                    '<div class="char-card-avatar' + (c.avatar ? '' : ' empty') + '">' + avatar + '</div>' +
+                    '<div class="char-card-hero-info">' +
+                        '<div class="char-card-code">' + escapeHtml(c.code || c.name || 'UNKNOWN') + '</div>' +
+                        '<div class="char-card-meta">' +
+                            (c.name ? '<span>姓名 ' + escapeHtml(c.name) + '</span>' : '') +
+                            (c.gender ? '<span>性别 ' + escapeHtml(c.gender) + '</span>' : '') +
+                            (c.department ? '<span>部门 ' + escapeHtml(c.department) + '</span>' : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+
+            // 属性（固定六项）
+            const attrs = c.attributes || {};
+            let attrHtml = '';
+            if (CHAR_ATTRIBUTES.some(a => (attrs[a.key] || {}).value != null && (attrs[a.key] || {}).value !== '')) {
+                attrHtml = charSection('属性', '<div class="char-grid">' + CHAR_ATTRIBUTES.map(a => {
+                    const d = attrs[a.key] || {};
+                    const note = d.note ? '<div class="char-note">' + escapeHtml(d.note) + '</div>' : '';
+                    return '<div class="char-stat"><span class="k">' + escapeHtml(a.name) + ' ' + a.abbr + '</span>' +
+                        '<span class="v">' + escapeHtml(d.value == null ? '' : d.value) + '</span>' + note + '</div>';
+                }).join('') + '</div>');
+            }
+
+            // 变化值
+            const v = c.variable || {};
+            let varInner = CHAR_VARIABLE.map(item => {
+                const d = v[item.key] || {};
+                const cur = Number(d.value) || 0;
+                const max = Number(d.max) || 0;
+                const pct = max > 0 ? Math.min(100, Math.max(0, cur / max * 100)) : 0;
+                return '<div class="char-bar">' +
+                    '<div class="bar-label"><span>' + escapeHtml(item.name) + ' ' + item.abbr + '</span><span>' + escapeHtml(d.value == null ? '' : d.value) + ' / ' + escapeHtml(d.max == null ? '' : d.max) + '</span></div>' +
+                    '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+                '</div>';
+            }).join('');
+            if (v.breakingPoint != null && v.breakingPoint !== '') {
+                varInner += '<div class="char-kv"><span class="k">崩溃点 BP</span><span>' + escapeHtml(v.breakingPoint) + '</span></div>';
+            }
+            if (v.adaptedViolence || v.adaptedHelplessness) {
+                varInner += '<div class="char-kv"><span class="k">适应</span><span>' +
+                    (v.adaptedViolence ? '暴力 ✓　' : '') + (v.adaptedHelplessness ? '无力 ✓' : '') + '</span></div>';
+            }
+            const varHtml = charSection('变化值', varInner);
+
+            // 技能（只显示填了值的）
+            const skills = c.skills || {};
+            const skillInner = CHAR_SKILLS.filter(s => {
+                const d = skills[s.key] || {};
+                return (d.value != null && d.value !== '') || (d.detail != null && d.detail !== '');
+            }).map(s => {
+                const d = skills[s.key] || {};
+                const detail = (d.detail && d.detail !== '') ? '（' + escapeHtml(d.detail) + '）' : '';
+                return '<div class="char-skill-item"><span class="name">' + escapeHtml(s.name) + '</span>' +
+                    '<span class="val">' + escapeHtml(d.value == null ? '' : d.value) + detail + '</span></div>';
+            }).join('');
+            const skillHtml = charSection('技能', '<div class="char-skill-grid">' + skillInner + '</div>');
+
+            // 背景（对象：外貌 / 人生动力 / 精神疾病 / 背景故事；兼容旧字符串）
+            const bg = c.background;
+            let bgHtml = '';
+            if (bg && typeof bg === 'object') {
+                let inner = '';
+                if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><span>' + escapeHtml(bg.appearance) + '</span></div>';
+                if (bg.motivation) inner += '<div class="char-kv"><span class="k">人生动力</span><span>' + escapeHtml(bg.motivation) + '</span></div>';
+                if (Array.isArray(bg.mentalIllnesses) && bg.mentalIllnesses.length) {
+                    inner += '<div class="char-kv"><span class="k">精神疾病</span><span>' +
+                        bg.mentalIllnesses.map((m, i) => (i + 1) + '. ' + escapeHtml(m)).join('<br>') + '</span></div>';
+                }
+                if (bg.story) inner += '<div class="char-kv"><span class="k">背景故事</span><span>' + escapeHtml(bg.story) + '</span></div>';
+                bgHtml = charSection('背景', inner);
+            } else if (typeof c.background === 'string' && c.background) {
+                bgHtml = charSection('背景', '<div class="char-text">' + escapeHtml(c.background) + '</div>');
+            }
+
+            // 特训
+            const trainHtml = (c.training && c.training.length) ? charSection('特训', c.training.map(t =>
+                '<div class="char-kv"><span class="k">' + escapeHtml(t.name) + '</span><span>' + escapeHtml(t.effect) + '</span></div>'
+            ).join('')) : '';
+
+            function tableOf(items, cols) {
+                if (!items || !items.length) return '';
+                const head = '<tr>' + cols.map(col => '<th>' + escapeHtml(col.label) + '</th>').join('') + '</tr>';
+                const body = items.map(it =>
+                    '<tr>' + cols.map(col => '<td>' + escapeHtml(it[col.key] == null ? '' : it[col.key]) + '</td>').join('') + '</tr>'
+                ).join('');
+                return '<table class="char-table">' + head + body + '</table>';
+            }
+
+            const carriedHtml = charSection('携带物品', tableOf(c.carriedItems, [{label:'物品', key:'name'}, {label:'说明', key:'detail'}]));
+            const armorHtml = charSection('护甲物品', tableOf(c.armorItems, [{label:'护甲', key:'name'}, {label:'防护', key:'detail'}]));
+            const weaponHtml = charSection('武器', tableOf(c.weapons, [
+                {label:'武器名', key:'name'}, {label:'对应技能', key:'skill'}, {label:'伤害/致死', key:'damage'}, {label:'穿甲', key:'armorPiercing'}, {label:'基础射程', key:'range'}
+            ]));
+            const chaValue = (attrs.cha || {}).value;
+            const relationInner = (c.relationships || []).map(r => {
+                const val = r.value == null ? '' : r.value;
+                const maxShow = (chaValue != null && chaValue !== '') ? '/' + escapeHtml(chaValue) : '';
+                const dg = r.isDG ? '√' : (r.isDG === false ? '×' : '');
+                return '<div class="char-kv"><span class="k">' + escapeHtml(r.name) + '</span><span>' +
+                    escapeHtml(r.description || '') +
+                    (val !== '' ? '　关系值 ' + escapeHtml(val) + maxShow : '') +
+                    (dg ? '　DG ' + dg : '') +
+                    '</span></div>';
+            }).join('');
+            const relationHtml = charSection('重要关系', relationInner);
+            const condHtml = charSection('永久伤残 / 顽疾 / 成瘾', tableOf(c.permanentConditions, [{label:'条目', key:'name'}, {label:'说明', key:'detail'}]));
+            const timelineHtml = charSection('经历时间线', tableOf(c.timeline, [{label:'时间', key:'time'}, {label:'事件', key:'event'}]));
+
+            const meleeHtml = (c.meleeBonus != null && c.meleeBonus !== '')
+                ? charSection('近战加成', '<div class="char-text">+' + escapeHtml(c.meleeBonus) + '</div>')
+                : '';
+
+            const col1 = attrHtml + varHtml;
+            const col2 = skillHtml + bgHtml;
+            const col3 = meleeHtml + weaponHtml + relationHtml + carriedHtml + armorHtml + trainHtml + condHtml + timelineHtml;
+
+            el.innerHTML = hero +
+                '<div class="char-card-cols">' +
+                    '<div class="char-col">' + col1 + '</div>' +
+                    '<div class="char-col">' + col2 + '</div>' +
+                    '<div class="char-col">' + col3 + '</div>' +
+                '</div>';
         }
 
         // 加载日志数据

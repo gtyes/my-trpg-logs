@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角色录入编辑器</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.2) transparent; }
+    *::-webkit-scrollbar { width: 8px; height: 8px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+    body {
+        background: #f5f7f6;
+        color: #1f2933;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        padding: 20px 14px 80px;
+        line-height: 1.5;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .topbar h1 { font-size: 20px; color: #15803d; }
+    .topbar .file { font-size: 12px; color: #7b8794; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+        border: 1px solid #15803d; background: #fff; color: #15803d;
+        padding: 7px 14px; border-radius: 4px; cursor: pointer; font-size: 13px;
+    }
+    button:hover { background: #15803d; color: #fff; }
+    button.primary { background: #15803d; color: #fff; }
+    button.primary:hover { background: #166534; }
+
+    section { background: #fff; border: 1px solid #e3e8e7; border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; }
+    section h2 { font-size: 14px; color: #15803d; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #eef2f1; }
+    section .hint { font-size: 12px; color: #7b8794; margin-bottom: 10px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: #52606d; margin-bottom: 4px; }
+    .field input[type=text], .field input[type=number], .field textarea {
+        width: 100%; border: 1px solid #cbd5d4; border-radius: 4px; padding: 7px 10px; font-size: 14px;
+    }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: #15803d; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #e3e8e7; padding: 6px 8px; text-align: left; }
+    th { background: #f0f7f2; color: #15803d; font-weight: 600; font-size: 12px; }
+    td input { width: 100%; border: 1px solid #cbd5d4; border-radius: 3px; padding: 5px 7px; font-size: 13px; }
+    td input:focus { outline: none; border-color: #15803d; }
+
+    .list-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .list-head .lbl { font-size: 12px; color: #52606d; }
+    .list-item { display: grid; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e3e8e7; }
+    .list-item.cols2 { grid-template-columns: auto 1fr auto; }
+    .list-item.cols3 { grid-template-columns: 1fr 1fr auto; }
+    .list-item input { border: 1px solid #cbd5d4; border-radius: 3px; padding: 5px 7px; font-size: 13px; }
+    .list-item input:focus { outline: none; border-color: #15803d; }
+    .mini { padding: 3px 9px; font-size: 12px; }
+    .empty { color: #9aa5b1; font-size: 12px; font-style: italic; padding: 4px 0; }
+    .status { font-size: 13px; color: #15803d; margin-top: 8px; min-height: 18px; }
+    .checks { display: flex; gap: 20px; font-size: 14px; }
+    .checks label { display: flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+    <div class="topbar">
+        <div>
+            <h1>角色录入编辑器</h1>
+            <div class="file">{{ currentFileName || '未打开文件' }}</div>
+        </div>
+        <div class="actions">
+            <button @click="openFilePicker">打开 JSON</button>
+            <button @click="resetCharacter">清空</button>
+            <button class="primary" @click="saveChanges">保存</button>
+            <button @click="downloadJson">下载</button>
+            <input type="file" ref="fileInput" accept=".json,application/json" style="display:none" @change="onFileSelect">
+        </div>
+    </div>
+
+    <!-- 基础信息 -->
+    <section>
+        <h2>基础信息</h2>
+        <div class="grid2">
+            <div class="field"><label>姓名</label><input type="text" v-model="character.name" placeholder="姓名"></div>
+            <div class="field"><label>代号</label><input type="text" v-model="character.code" placeholder="代号"></div>
+        </div>
+        <div class="grid2">
+            <div class="field"><label>头像图片 URL</label><input type="text" v-model="character.avatar" placeholder="https://...png"></div>
+            <div class="field"><label>性别</label><input type="text" v-model="character.gender" placeholder="男 / 女"></div>
+        </div>
+        <div class="field"><label>部门</label><input type="text" v-model="character.department" placeholder="部门"></div>
+    </section>
+
+    <!-- 属性 -->
+    <section>
+        <h2>属性（固定六项）</h2>
+        <div class="hint">数值后可为较高的属性填写「突出值解释」。</div>
+        <table>
+            <thead><tr><th>属性</th><th>缩写</th><th>数值</th><th>突出值解释（可选）</th></tr></thead>
+            <tbody>
+                <tr v-for="a in ATTRIBUTES" :key="a.key">
+                    <td>{{ a.name }}</td>
+                    <td>{{ a.abbr }}</td>
+                    <td><input type="number" v-model.number="character.attributes[a.key].value"></td>
+                    <td><input type="text" v-model="character.attributes[a.key].note" placeholder="如：受过特训"></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 变化值 -->
+    <section>
+        <h2>变化值</h2>
+        <div class="hint">体力=体质 CON；毅力=意志 POW；理智初始=意志 POW、上限=99−非自然知识；崩溃点另填。</div>
+        <table>
+            <thead><tr><th>项目</th><th>当前</th><th>上限</th></tr></thead>
+            <tbody>
+                <tr><td>体力 Hit Points（HP）</td><td><input type="number" v-model.number="character.variable.hp.value"></td><td><input type="number" v-model.number="character.variable.hp.max"></td></tr>
+                <tr><td>毅力 Willpower Points（WP）</td><td><input type="number" v-model.number="character.variable.wp.value"></td><td><input type="number" v-model.number="character.variable.wp.max"></td></tr>
+                <tr><td>理智 Sanity（SAN）</td><td><input type="number" v-model.number="character.variable.san.value"></td><td><input type="number" v-model.number="character.variable.san.max"></td></tr>
+                <tr><td>崩溃点 Breaking Point（BP）</td><td><input type="number" v-model.number="character.variable.breakingPoint"></td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="checks" style="margin-top:10px;">
+            <label><input type="checkbox" v-model="character.variable.adaptedViolence"> 适应暴力</label>
+            <label><input type="checkbox" v-model="character.variable.adaptedHelplessness"> 适应无力</label>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section>
+        <h2>技能</h2>
+        <table>
+            <thead><tr><th style="width:38%;">技能</th><th>数值</th><th>具体（可选）</th></tr></thead>
+            <tbody>
+                <tr v-for="s in SKILLS" :key="s.key">
+                    <td>{{ s.name }}</td>
+                    <td><input type="number" v-model.number="character.skills[s.key].value"></td>
+                    <td>
+                        <input v-if="s.specific" type="text" v-model="character.skills[s.key].detail" placeholder="如：小提琴">
+                        <span v-else style="color:#cbd5d4;">—</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 背景 -->
+    <section>
+        <h2>背景</h2>
+        <div class="field"><label>外貌描述</label><textarea v-model="character.background.appearance" placeholder="外貌描述"></textarea></div>
+        <div class="field"><label>人生动力</label><textarea v-model="character.background.motivation" placeholder="人生动力"></textarea></div>
+        <div class="list-head"><span class="lbl">精神疾病（可多条）</span><button class="mini" @click="addMentalIllness">+ 添加</button></div>
+        <div v-if="!character.background.mentalIllnesses.length" class="empty">暂无。</div>
+        <div v-for="(m,i) in character.background.mentalIllnesses" :key="'mi'+i" class="list-item cols2">
+            <span style="color:#7b8794;">{{ i+1 }}.</span>
+            <input v-model="character.background.mentalIllnesses[i]" placeholder="精神疾病">
+            <button class="mini" @click="removeMentalIllness(i)">删</button>
+        </div>
+        <div class="field" style="margin-top:10px;"><label>背景故事</label><textarea v-model="character.background.story" placeholder="背景故事"></textarea></div>
+    </section>
+
+    <!-- 特训 -->
+    <section>
+        <h2>特训</h2>
+        <div class="list-head"><span class="lbl">特训及对应技能/属性</span><button class="mini" @click="add('training')">+ 添加</button></div>
+        <div v-if="!character.training.length" class="empty">暂无。</div>
+        <div v-for="(t,i) in character.training" :key="'t'+i" class="list-item cols3">
+            <input v-model="t.name" placeholder="特训名">
+            <input v-model="t.effect" placeholder="对应技能/属性（如 近战 +10）">
+            <button class="mini" @click="remove('training', i)">删</button>
+        </div>
+    </section>
+
+    <!-- 近战加成 -->
+    <section>
+        <h2>近战加成</h2>
+        <div class="field"><input type="number" v-model.number="character.meleeBonus" placeholder="近战加成数值"></div>
+    </section>
+
+    <!-- 携带物品 -->
+    <section>
+        <h2>携带物品</h2>
+        <div class="list-head"><button class="mini" @click="add('carriedItems')">+ 添加</button></div>
+        <div v-if="!character.carriedItems.length" class="empty">暂无。</div>
+        <div v-for="(t,i) in character.carriedItems" :key="'ci'+i" class="list-item cols3">
+            <input v-model="t.name" placeholder="物品名"><input v-model="t.detail" placeholder="说明/数量">
+            <button class="mini" @click="remove('carriedItems', i)">删</button>
+        </div>
+    </section>
+
+    <!-- 护甲 -->
+    <section>
+        <h2>护甲物品</h2>
+        <div class="list-head"><button class="mini" @click="add('armorItems')">+ 添加</button></div>
+        <div v-if="!character.armorItems.length" class="empty">暂无。</div>
+        <div v-for="(t,i) in character.armorItems" :key="'ai'+i" class="list-item cols3">
+            <input v-model="t.name" placeholder="护甲名"><input v-model="t.detail" placeholder="防护值/说明">
+            <button class="mini" @click="remove('armorItems', i)">删</button>
+        </div>
+    </section>
+
+    <!-- 武器 -->
+    <section>
+        <h2>武器</h2>
+        <div class="list-head"><button class="mini" @click="add('weapons')">+ 添加</button></div>
+        <table v-if="character.weapons.length">
+            <thead><tr><th>武器名</th><th>对应技能</th><th>伤害/致死</th><th>穿甲</th><th>基础射程</th><th></th></tr></thead>
+            <tbody>
+                <tr v-for="(t,i) in character.weapons" :key="'w'+i">
+                    <td><input v-model="t.name"></td>
+                    <td><input v-model="t.skill"></td>
+                    <td><input v-model="t.damage"></td>
+                    <td><input v-model="t.armorPiercing"></td>
+                    <td><input v-model="t.range"></td>
+                    <td><button class="mini" @click="remove('weapons', i)">删</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div v-else class="empty">暂无。</div>
+    </section>
+
+    <!-- 重要关系 -->
+    <section>
+        <h2>重要关系</h2>
+        <div class="hint">关系值上限为魅力值 CHA。</div>
+        <div class="list-head"><button class="mini" @click="add('relationships')">+ 添加</button></div>
+        <table v-if="character.relationships.length">
+            <thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG关系</th><th></th></tr></thead>
+            <tbody>
+                <tr v-for="(t,i) in character.relationships" :key="'r'+i">
+                    <td><input v-model="t.name"></td>
+                    <td><input v-model="t.description"></td>
+                    <td><input type="number" v-model.number="t.value"></td>
+                    <td style="text-align:center;"><input type="checkbox" v-model="t.isDG"></td>
+                    <td><button class="mini" @click="remove('relationships', i)">删</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div v-else class="empty">暂无。</div>
+    </section>
+
+    <!-- 永久 / 时间线 -->
+    <section>
+        <h2>永久伤残 / 顽疾 / 成瘾</h2>
+        <div class="list-head"><button class="mini" @click="add('permanentConditions')">+ 添加</button></div>
+        <div v-if="!character.permanentConditions.length" class="empty">暂无。</div>
+        <div v-for="(t,i) in character.permanentConditions" :key="'pc'+i" class="list-item cols3">
+            <input v-model="t.name" placeholder="条目名"><input v-model="t.detail" placeholder="说明">
+            <button class="mini" @click="remove('permanentConditions', i)">删</button>
+        </div>
+    </section>
+    <section>
+        <h2>经历的时间线</h2>
+        <div class="list-head"><button class="mini" @click="add('timeline')">+ 添加</button></div>
+        <div v-if="!character.timeline.length" class="empty">暂无。</div>
+        <div v-for="(t,i) in character.timeline" :key="'tl'+i" class="list-item cols3">
+            <input v-model="t.time" placeholder="时间"><input v-model="t.event" placeholder="事件">
+            <button class="mini" @click="remove('timeline', i)">删</button>
+        </div>
+    </section>
+
+    <div class="status">{{ status }}</div>
+</div>
+
+<script>
+const ATTRIBUTES = [
+    { key: 'str', name: '力量', abbr: 'STR' },
+    { key: 'con', name: '体质', abbr: 'CON' },
+    { key: 'dex', name: '敏捷', abbr: 'DEX' },
+    { key: 'int', name: '智力', abbr: 'INT' },
+    { key: 'pow', name: '意志', abbr: 'POW' },
+    { key: 'cha', name: '魅力', abbr: 'CHA' }
+];
+
+const SKILLS = [
+    { key: 'accounting', name: '会计学' },
+    { key: 'alertness', name: '警觉' },
+    { key: 'anthropology', name: '人类学' },
+    { key: 'archaeology', name: '考古学' },
+    { key: 'art', name: '艺术', specific: true },
+    { key: 'artillery', name: '炮术' },
+    { key: 'athletics', name: '运动' },
+    { key: 'bureaucracy', name: '行政' },
+    { key: 'computerScience', name: '计算机科学' },
+    { key: 'craft', name: '工艺', specific: true },
+    { key: 'criminology', name: '犯罪学' },
+    { key: 'demolitions', name: '爆破' },
+    { key: 'disguise', name: '乔装' },
+    { key: 'dodge', name: '闪避' },
+    { key: 'drive', name: '机动车驾驶' },
+    { key: 'firearms', name: '射击' },
+    { key: 'firstAid', name: '急救' },
+    { key: 'foreignLanguage', name: '外语', specific: true },
+    { key: 'forensics', name: '法证学' },
+    { key: 'heavyMachinery', name: '重型机械' },
+    { key: 'heavyWeapons', name: '重型武器' },
+    { key: 'history', name: '历史' },
+    { key: 'humint', name: '人源情报' },
+    { key: 'law', name: '法律' },
+    { key: 'medicine', name: '医学' },
+    { key: 'meleeWeapons', name: '近战武器' },
+    { key: 'militaryScience', name: '军事科学', specific: true },
+    { key: 'navigate', name: '导航' },
+    { key: 'occult', name: '神秘学' },
+    { key: 'persuade', name: '说服' },
+    { key: 'pharmacy', name: '药学' },
+    { key: 'pilot', name: '特种载具', specific: true },
+    { key: 'psychotherapy', name: '精神治疗' },
+    { key: 'ride', name: '骑术' },
+    { key: 'science', name: '科学', specific: true },
+    { key: 'search', name: '搜寻' },
+    { key: 'sigint', name: '信号情报' },
+    { key: 'stealth', name: '潜藏' },
+    { key: 'surgery', name: '手术' },
+    { key: 'survival', name: '生存' },
+    { key: 'swim', name: '游泳' },
+    { key: 'unarmedCombat', name: '徒手搏斗' },
+    { key: 'unnatural', name: '非自然知识' }
+];
+
+function emptyCharacter() {
+    const attributes = {};
+    ATTRIBUTES.forEach(a => { attributes[a.key] = { value: '', note: '' }; });
+    const skills = {};
+    SKILLS.forEach(s => { skills[s.key] = { value: '', detail: s.specific ? '' : '' }; });
+    return {
+        name: '', code: '', avatar: '', gender: '', department: '',
+        attributes,
+        variable: {
+            hp: { value: '', max: '' },
+            wp: { value: '', max: '' },
+            san: { value: '', max: '' },
+            breakingPoint: '',
+            adaptedViolence: false,
+            adaptedHelplessness: false
+        },
+        skills,
+        background: { appearance: '', motivation: '', mentalIllnesses: [], story: '' },
+        meleeBonus: '',
+        training: [],
+        carriedItems: [],
+        armorItems: [],
+        weapons: [],
+        relationships: [],
+        permanentConditions: [],
+        timeline: []
+    };
+}
+
+function normalizeCharacter(d) {
+    const base = emptyCharacter();
+    const pick = (v) => (v === undefined || v === null) ? '' : v;
+    base.name = d.name || '';
+    base.code = d.code || '';
+    base.avatar = d.avatar || '';
+    base.gender = d.gender || '';
+    base.department = d.department || '';
+    base.meleeBonus = pick(d.meleeBonus);
+    ATTRIBUTES.forEach(a => {
+        const src = (d.attributes && d.attributes[a.key]) || {};
+        base.attributes[a.key] = { value: pick(src.value), note: src.note || '' };
+    });
+    const v = d.variable || {};
+    base.variable.hp = { value: pick(v.hp && v.hp.value), max: pick(v.hp && v.hp.max) };
+    base.variable.wp = { value: pick(v.wp && v.wp.value), max: pick(v.wp && v.wp.max) };
+    base.variable.san = { value: pick(v.san && v.san.value), max: pick(v.san && v.san.max) };
+    base.variable.breakingPoint = pick(v.breakingPoint);
+    base.variable.adaptedViolence = v.adaptedViolence === true;
+    base.variable.adaptedHelplessness = v.adaptedHelplessness === true;
+    const skillsSrc = d.skills || {};
+    SKILLS.forEach(s => {
+        const src = Array.isArray(skillsSrc) ? (skillsSrc.find(x => x.key === s.key) || {}) : (skillsSrc[s.key] || {});
+        base.skills[s.key] = { value: pick(src.value), detail: src.detail || '' };
+    });
+    if (d.background && typeof d.background === 'object') {
+        base.background = {
+            appearance: d.background.appearance || '',
+            motivation: d.background.motivation || '',
+            mentalIllnesses: Array.isArray(d.background.mentalIllnesses) ? d.background.mentalIllnesses : [],
+            story: d.background.story || ''
+        };
+    } else if (typeof d.background === 'string') {
+        base.background = { appearance: '', motivation: '', mentalIllnesses: [], story: d.background };
+    }
+    ['training', 'carriedItems', 'armorItems', 'permanentConditions', 'timeline'].forEach(f => {
+        base[f] = Array.isArray(d[f]) ? d[f] : [];
+    });
+    base.weapons = (Array.isArray(d.weapons) ? d.weapons : []).map(w => ({
+        name: w.name || '', skill: w.skill || '', damage: w.damage || '', armorPiercing: w.armorPiercing || '', range: w.range || ''
+    }));
+    base.relationships = (Array.isArray(d.relationships) ? d.relationships : []).map(r => ({
+        name: r.name || '', description: r.description || r.detail || '', value: (r.value == null) ? '' : r.value, isDG: r.isDG === true
+    }));
+    return base;
+}
+
+const { createApp } = Vue;
+createApp({
+    data() {
+        return {
+            ATTRIBUTES,
+            SKILLS,
+            status: '',
+            character: emptyCharacter(),
+            currentFileHandle: null,
+            currentFileName: ''
+        };
+    },
+    methods: {
+        add(field) {
+            const shapes = {
+                training: { name: '', effect: '' },
+                carriedItems: { name: '', detail: '' },
+                armorItems: { name: '', detail: '' },
+                weapons: { name: '', skill: '', damage: '', armorPiercing: '', range: '' },
+                relationships: { name: '', description: '', value: '', isDG: false },
+                permanentConditions: { name: '', detail: '' },
+                timeline: { time: '', event: '' }
+            };
+            this.character[field].push(Object.assign({}, shapes[field] || {}));
+        },
+        remove(field, i) { this.character[field].splice(i, 1); },
+        addMentalIllness() { this.character.background.mentalIllnesses.push(''); },
+        removeMentalIllness(i) { this.character.background.mentalIllnesses.splice(i, 1); },
+        resetCharacter() {
+            this.character = emptyCharacter();
+            this.currentFileHandle = null;
+            this.currentFileName = '';
+            this.status = '已清空，可录入新角色。';
+        },
+
+        async openFilePicker() {
+            if (typeof window.showOpenFilePicker !== 'function') {
+                this.$refs.fileInput.click();
+                return;
+            }
+            try {
+                const [handle] = await window.showOpenFilePicker({
+                    multiple: false,
+                    types: [{ description: '角色 JSON', accept: { 'application/json': ['.json'] } }]
+                });
+                const file = await handle.getFile();
+                await this.loadFile(file, handle);
+            } catch (e) {
+                if (e.name === 'AbortError') return;
+                this.status = '打开失败：' + e.message;
+            }
+        },
+        onFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            this.loadFile(file, null);
+            event.target.value = '';
+        },
+        async loadFile(file, handle) {
+            try {
+                const data = JSON.parse(await file.text());
+                // 兼容：单角色对象，或集合里的第一个
+                const single = data && data.characters && Array.isArray(data.characters) ? data.characters[0] : data;
+                this.character = normalizeCharacter(single || {});
+                this.currentFileHandle = handle;
+                this.currentFileName = file.name;
+                this.status = '已打开：' + file.name;
+            } catch (e) {
+                this.status = '读取失败：' + e.message;
+            }
+        },
+
+        async saveChanges() {
+            try {
+                let handle = this.currentFileHandle;
+                if (!handle) {
+                    if (typeof window.showSaveFilePicker !== 'function') {
+                        this.downloadJson();
+                        return;
+                    }
+                    handle = await window.showSaveFilePicker({
+                        suggestedName: this.fileName(),
+                        types: [{ description: '角色 JSON', accept: { 'application/json': ['.json'] } }]
+                    });
+                }
+                let permission = await handle.queryPermission({ mode: 'readwrite' });
+                if (permission !== 'granted') permission = await handle.requestPermission({ mode: 'readwrite' });
+                if (permission !== 'granted') { this.status = '未获得写入权限。'; return; }
+
+                const writable = await handle.createWritable();
+                await writable.write(JSON.stringify(JSON.parse(JSON.stringify(this.character)), null, 2));
+                await writable.close();
+                this.currentFileHandle = handle;
+                this.currentFileName = handle.name;
+                this.status = '已保存到：' + handle.name;
+            } catch (e) {
+                if (e.name === 'AbortError') { this.status = '已取消保存。'; return; }
+                this.status = '保存失败：' + e.message;
+            }
+        },
+
+        fileName() {
+            const name = (this.character.name || this.character.code || 'character').replace(/[\\/:*?"<>|]/g, '_');
+            return name + '.json';
+        },
+        downloadJson() {
+            const blob = new Blob([JSON.stringify(JSON.parse(JSON.stringify(this.character)), null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = this.fileName();
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            this.status = '已下载：' + this.fileName();
+        }
+    }
+}).mount('#app');
+</script>
+</body>
+</html>

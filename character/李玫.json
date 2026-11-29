@@ -1,0 +1,238 @@
+{
+  "name": "李玫",
+  "code": "简",
+  "avatar": "https://storage.ccfolia-cdn.net/users/MbwENwaVV6hogAhTbk3aWOnFUwy2/files/b5148469264763a079cf32607655ac070f524859fdd2173e98dc090ff424daff?t=1787499701895",
+  "gender": "女",
+  "department": "FBI调查与行动支援科",
+  "attributes": {
+    "str": {
+      "value": "",
+      "note": ""
+    },
+    "con": {
+      "value": "",
+      "note": ""
+    },
+    "dex": {
+      "value": "",
+      "note": ""
+    },
+    "int": {
+      "value": "",
+      "note": ""
+    },
+    "pow": {
+      "value": "",
+      "note": ""
+    },
+    "cha": {
+      "value": "",
+      "note": ""
+    }
+  },
+  "variable": {
+    "hp": {
+      "value": "",
+      "max": ""
+    },
+    "wp": {
+      "value": "",
+      "max": ""
+    },
+    "san": {
+      "value": "",
+      "max": ""
+    },
+    "breakingPoint": "",
+    "adaptedViolence": false,
+    "adaptedHelplessness": false
+  },
+  "skills": {
+    "accounting": {
+      "value": "",
+      "detail": ""
+    },
+    "alertness": {
+      "value": "",
+      "detail": ""
+    },
+    "anthropology": {
+      "value": "",
+      "detail": ""
+    },
+    "archaeology": {
+      "value": "",
+      "detail": ""
+    },
+    "art": {
+      "value": "",
+      "detail": ""
+    },
+    "artillery": {
+      "value": "",
+      "detail": ""
+    },
+    "athletics": {
+      "value": "",
+      "detail": ""
+    },
+    "bureaucracy": {
+      "value": "",
+      "detail": ""
+    },
+    "computerScience": {
+      "value": "",
+      "detail": ""
+    },
+    "craft": {
+      "value": "",
+      "detail": ""
+    },
+    "criminology": {
+      "value": "",
+      "detail": ""
+    },
+    "demolitions": {
+      "value": "",
+      "detail": ""
+    },
+    "disguise": {
+      "value": "",
+      "detail": ""
+    },
+    "dodge": {
+      "value": "",
+      "detail": ""
+    },
+    "drive": {
+      "value": "",
+      "detail": ""
+    },
+    "firearms": {
+      "value": "",
+      "detail": ""
+    },
+    "firstAid": {
+      "value": "",
+      "detail": ""
+    },
+    "foreignLanguage": {
+      "value": "",
+      "detail": ""
+    },
+    "forensics": {
+      "value": "",
+      "detail": ""
+    },
+    "heavyMachinery": {
+      "value": "",
+      "detail": ""
+    },
+    "heavyWeapons": {
+      "value": "",
+      "detail": ""
+    },
+    "history": {
+      "value": "",
+      "detail": ""
+    },
+    "humint": {
+      "value": "",
+      "detail": ""
+    },
+    "law": {
+      "value": "",
+      "detail": ""
+    },
+    "medicine": {
+      "value": "",
+      "detail": ""
+    },
+    "meleeWeapons": {
+      "value": "",
+      "detail": ""
+    },
+    "militaryScience": {
+      "value": "",
+      "detail": ""
+    },
+    "navigate": {
+      "value": "",
+      "detail": ""
+    },
+    "occult": {
+      "value": "",
+      "detail": ""
+    },
+    "persuade": {
+      "value": "",
+      "detail": ""
+    },
+    "pharmacy": {
+      "value": "",
+      "detail": ""
+    },
+    "pilot": {
+      "value": "",
+      "detail": ""
+    },
+    "psychotherapy": {
+      "value": "",
+      "detail": ""
+    },
+    "ride": {
+      "value": "",
+      "detail": ""
+    },
+    "science": {
+      "value": "",
+      "detail": ""
+    },
+    "search": {
+      "value": "",
+      "detail": ""
+    },
+    "sigint": {
+      "value": "",
+      "detail": ""
+    },
+    "stealth": {
+      "value": "",
+      "detail": ""
+    },
+    "surgery": {
+      "value": "",
+      "detail": ""
+    },
+    "survival": {
+      "value": "",
+      "detail": ""
+    },
+    "swim": {
+      "value": "",
+      "detail": ""
+    },
+    "unarmedCombat": {
+      "value": "",
+      "detail": ""
+    },
+    "unnatural": {
+      "value": "",
+      "detail": ""
+    }
+  },
+  "background": {
+    "appearance": "",
+    "motivation": "",
+    "mentalIllnesses": [],
+    "story": ""
+  },
+  "meleeBonus": "",
+  "training": [],
+  "carriedItems": [],
+  "armorItems": [],
+  "weapons": [],
+  "relationships": [],
+  "permanentConditions": [],
+  "timeline": []
+}

@@ -1,0 +1,96 @@
+{
+  "name": "示例角色",
+  "code": "G-07",
+  "avatar": "",
+  "gender": "男",
+  "department": "外勤组",
+  "attributes": {
+    "str": { "value": "50", "note": "" },
+    "con": { "value": "55", "note": "" },
+    "dex": { "value": "60", "note": "" },
+    "int": { "value": "70", "note": "高智商" },
+    "pow": { "value": "65", "note": "" },
+    "cha": { "value": "50", "note": "" }
+  },
+  "variable": {
+    "hp": { "value": "11", "max": "11" },
+    "wp": { "value": "13", "max": "13" },
+    "san": { "value": "65", "max": "99" },
+    "breakingPoint": "52",
+    "adaptedViolence": false,
+    "adaptedHelplessness": false
+  },
+  "skills": {
+    "accounting": { "value": "10", "detail": "" },
+    "alertness": { "value": "50", "detail": "" },
+    "anthropology": { "value": "", "detail": "" },
+    "archaeology": { "value": "", "detail": "" },
+    "art": { "value": "", "detail": "" },
+    "artillery": { "value": "", "detail": "" },
+    "athletics": { "value": "30", "detail": "" },
+    "bureaucracy": { "value": "30", "detail": "" },
+    "computerScience": { "value": "", "detail": "" },
+    "craft": { "value": "", "detail": "" },
+    "criminology": { "value": "", "detail": "" },
+    "demolitions": { "value": "", "detail": "" },
+    "disguise": { "value": "", "detail": "" },
+    "dodge": { "value": "40", "detail": "" },
+    "drive": { "value": "20", "detail": "" },
+    "firearms": { "value": "40", "detail": "" },
+    "firstAid": { "value": "30", "detail": "" },
+    "foreignLanguage": { "value": "", "detail": "" },
+    "forensics": { "value": "", "detail": "" },
+    "heavyMachinery": { "value": "", "detail": "" },
+    "heavyWeapons": { "value": "", "detail": "" },
+    "history": { "value": "", "detail": "" },
+    "humint": { "value": "", "detail": "" },
+    "law": { "value": "", "detail": "" },
+    "medicine": { "value": "", "detail": "" },
+    "meleeWeapons": { "value": "40", "detail": "" },
+    "militaryScience": { "value": "", "detail": "" },
+    "navigate": { "value": "", "detail": "" },
+    "occult": { "value": "", "detail": "" },
+    "persuade": { "value": "30", "detail": "" },
+    "pharmacy": { "value": "", "detail": "" },
+    "pilot": { "value": "", "detail": "" },
+    "psychotherapy": { "value": "", "detail": "" },
+    "ride": { "value": "", "detail": "" },
+    "science": { "value": "", "detail": "" },
+    "search": { "value": "20", "detail": "" },
+    "sigint": { "value": "", "detail": "" },
+    "stealth": { "value": "20", "detail": "" },
+    "surgery": { "value": "", "detail": "" },
+    "survival": { "value": "10", "detail": "" },
+    "swim": { "value": "20", "detail": "" },
+    "unarmedCombat": { "value": "40", "detail": "" },
+    "unnatural": { "value": "0", "detail": "" }
+  },
+  "background": {
+    "appearance": "中等身材，短发。",
+    "motivation": "查清真相。",
+    "mentalIllnesses": ["轻微失眠"],
+    "story": "示例角色背景故事。"
+  },
+  "meleeBonus": "2",
+  "training": [
+    { "name": "近战特训", "effect": "近战武器 +10" }
+  ],
+  "carriedItems": [
+    { "name": "手电筒", "detail": "1 个" }
+  ],
+  "armorItems": [
+    { "name": "战术背心", "detail": "防护 2" }
+  ],
+  "weapons": [
+    { "name": "战术匕首", "skill": "近战武器", "damage": "1D4+2", "armorPiercing": "0", "range": "近身" }
+  ],
+  "relationships": [
+    { "name": "上级", "description": "直属长官", "value": "25", "isDG": true }
+  ],
+  "permanentConditions": [
+    { "name": "旧伤", "detail": "左腿旧伤" }
+  ],
+  "timeline": [
+    { "time": "2015.08", "event": "加入组织" }
+  ]
+}

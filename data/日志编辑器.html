@@ -2889,6 +2889,24 @@
                                     </div>
                                 </div>
 
+                                <!-- 角色信息列表 -->
+                                <div class="format-setting-group">
+                                    <div class="format-setting-title">角色信息列表</div>
+                                    <div style="font-size: 12px; color: #666; margin-bottom: 8px;">
+                                        勾选并填写角色 JSON 文件名（位于 character 文件夹），查看器会展示这些角色；全部留空则不显示角色按钮。
+                                    </div>
+                                    <div style="margin-bottom: 6px;">
+                                        <button type="button" class="secondary" @click="addCharacterEntry">+ 添加角色</button>
+                                    </div>
+                                    <div v-if="!characters.length" style="color:#999; font-size:12px;">暂无角色。</div>
+                                    <div v-for="(c, i) in characters" :key="'ch'+i"
+                                        style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                                        <input type="checkbox" v-model="c.enabled" title="是否展示">
+                                        <input type="text" v-model="c.file" placeholder="角色 JSON 文件名（如 李玫.json）" style="flex:1;">
+                                        <button type="button" class="secondary" @click="characters.splice(i, 1)">删</button>
+                                    </div>
+                                </div>
+
                                 <button @click="saveWebsiteSettings" class="success">保存网站设置</button>
                             </div>
                             <!-- 全局右侧悬浮图片 -->
@@ -4174,6 +4192,7 @@
                 channelRuleListCollapsed: true,
                 characterRuleListCollapsed: true,
                 logs: [],
+                characters: [],   // 角色信息列表：[{ file, enabled }]
                 currentFileHandle: null,
                 currentFileName: '',
                 currentPage: 1,
@@ -7941,6 +7960,9 @@
                     console.error('保存网站设置失败:', e);
                 }
             },
+            addCharacterEntry() {
+                this.characters.push({ file: '', enabled: true });
+            },
             // 加载全局频道设置
             loadGlobalChannelSettings() {
                 try {
@@ -10440,6 +10462,9 @@ autoImportCharacterColors() {
                         const { editing, dragging, dragOver, editExtend, checked, _editBackup , ...cleanMsg } = msg;
                         return cleanMsg;
                     }),
+                    characters: this.characters
+                        .filter(c => c.enabled !== false && c.file && c.file.trim())
+                        .map(c => c.file.trim()),
                     ttsConfig: this.getExportTtsConfig(),
                     // 替换原来的 openingVideo 判断
                     openingVideo: (parsedOpeningVideo.videoId || parsedOpeningVideo.mp4)
