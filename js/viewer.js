@@ -2678,9 +2678,6 @@
                     '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, Math.max(0, Number(v.san && v.san.value) / sanMax * 100)) + '%"></div>' + bpLine + '</div>' +
                     bpMarker +
                 '</div>';
-                    '<div class="bar-label"><span>BP</span><span style="color:#ef4444;font-weight:700">' + bpVal + '</span></div>' +
-                    '<div class="bar-track"><div class="bar-fill" style="width:' + bpPct + '%"></div></div>' +
-                '</div>';
                 return '<div class="char-status-item">' +
                     '<span class="avatar">' + avatarImg + '</span>' +
                     '<div class="stat-bars">' + hpBar + wpBar + sanBar + '</div>' +
