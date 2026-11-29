@@ -1155,6 +1155,11 @@
             return window.innerWidth > window.innerHeight;
         }
         function requestVnFullscreen() {
+            // ↓ 新增：进入全屏前记录对话框当前像素高度
+            const overlay = document.getElementById('vnOverlay');
+            const dialog = document.querySelector('.vn-dialog');
+            if (overlay && dialog) overlay.style.setProperty('--vn-dialog-height-px', dialog.offsetHeight + 'px');
+
             const el = document.documentElement;
 
             console.log('[Fullscreen] enabled =', document.fullscreenEnabled);
@@ -1194,6 +1199,8 @@
             const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
 
             if (fsEl) {
+                document.getElementById('vnOverlay').style.removeProperty('--vn-dialog-height-px');
+
                 if (document.exitFullscreen) {
                     document.exitFullscreen().catch(() => {});
                 } else if (document.webkitExitFullscreen) {
@@ -2750,7 +2757,7 @@
                 const isSan = item.key === 'san';
                 const bpPct = (isSan && Number.isFinite(bp) && max > 0) ? Math.min(100, Math.max(0, bp / max * 100)) : NaN;
                 const bpMarker = Number.isFinite(bpPct)
-                    ? '<div class="char-bp-wrap" style="left:' + bpPct + '%"><div class="char-bp-tri">▲</div><div class="char-bp-label">崩溃点 ' + escapeHtml(v.breakingPoint) + '</div></div>'
+? '<div class="char-bp-wrap" style="left:' + bpPct + '%"><div class="char-bp-tri">▲</div><div class="char-bp-label">崩溃点 <span class=\"bp-num\">' + escapeHtml(v.breakingPoint) + '</span></div></div>'
                     : '';
                 const bpLine = Number.isFinite(bpPct)
                     ? '<div class="bar-bp-line" style="left:' + bpPct + '%"></div>'
