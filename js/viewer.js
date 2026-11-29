@@ -2570,28 +2570,33 @@
 
         async function ensureCharDataLoaded() {
             if (charLoaded) return charBaseData.length > 0;
-            const entries = getLogCharacterEntries();
-            if (!entries.length) return false;
-            charBaseData = [];
-            const seenFiles = new Set();
-            try {
-                for (const entry of entries) {
-                    const file = entry.file;
-                    if (!file || seenFiles.has(file)) continue;
-                    try {
-                        const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
-                        if (!res.ok) continue;
-                        const data = await res.json();
-                        if (data && typeof data === 'object' && !Array.isArray(data)) {
-                            data._logName = entry.name || '';
-                            charBaseData.push(data);
-                            seenFiles.add(file);
-                        }
-                    } catch (e) { /* 跳过单个文件读取失败 */ }
-                }
-            } catch (e) { /* ignore */ }
-            charLoaded = true;
-            return charBaseData.length > 0;
+            if (charLoadPromise) return charLoadPromise;
+            charLoadPromise = (async () => {
+                const entries = getLogCharacterEntries();
+                if (!entries.length) { charLoaded = true; return false; }
+                const loaded = [];
+                const seenFiles = new Set();
+                try {
+                    for (const entry of entries) {
+                        const file = entry.file;
+                        if (!file || seenFiles.has(file)) continue;
+                        try {
+                            const res = await fetch('character/' + encodeURIComponent(file), { cache: 'no-store' });
+                            if (!res.ok) continue;
+                            const data = await res.json();
+                            if (data && typeof data === 'object' && !Array.isArray(data)) {
+                                data._logName = entry.name || '';
+                                loaded.push(data);
+                                seenFiles.add(file);
+                            }
+                        } catch (e) { /* 跳过单个文件读取失败 */ }
+                    }
+                } catch (e) { /* ignore */ }
+                charBaseData = loaded;   // 一次性赋值，避免并发时交错 push 出重复项
+                charLoaded = true;
+                return charBaseData.length > 0;
+            })();
+            return charLoadPromise;
         }
 
         function refreshCharDisplay() {
@@ -3036,6 +3041,7 @@
                 charCurrentIndex = -1;
                 charLogNameMap = new Map();
                 charLoaded = false;
+                charLoadPromise = null;
                 initVnTheme();
                 applyVnOrnament();
                 applyVnDialogBackground();
