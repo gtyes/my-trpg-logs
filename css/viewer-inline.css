@@ -27,9 +27,8 @@
         /* ========== 网站背景 ========== */
         html {
             background: #111;
-            overflow-x: hidden;
+            overflow-x: clip;
             max-width: 100%;
-            scrollbar-width: none;         /* Firefox */
         }
         body {
             margin: 0;
@@ -37,7 +36,7 @@
             font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
             min-right: 0;
             background: transparent;
-            overflow-x: hidden;
+            overflow-x: clip;
             max-width: 100%;
         }
         /* iOS Safari 必须给具体元素写，* 通配符有时不生效 */
