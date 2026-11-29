@@ -2674,8 +2674,8 @@
         function applyVariableChanges(maxPosition) {
             const logs = (logData && Array.isArray(logData.logs)) ? logData.logs : [];
             if (!logs.length || !charListData.length) return;
-            const statKey = { HP: 'hp', WP: 'wp', SAN: 'san' };
-            const re = /\[\s*([^\]\[]+?)\s*\]\s*(HP|WP|SAN)\s*[:：]\s*(\d+)\s*(?:→|->)\s*(\d+)/gi;
+            const statKey = { HP: 'hp', WP: 'wp', SAN: 'san', '崩溃点': 'breakingPoint' };
+            const re = /\[\s*([^\]\[]+?)\s*\]\s*(HP|WP|SAN|崩溃点)\s*[:：]\s*(\d+)\s*(?:→|->)\s*(\d+)/gi;
             const limit = (Number.isFinite(maxPosition) && maxPosition >= 0)
                 ? Math.min(maxPosition, logs.length)
                 : logs.length;
@@ -2688,11 +2688,16 @@
                 let m;
                 while ((m = re.exec(text)) !== null) {
                     const name = (m[1] || '').trim();
-                    const key = statKey[(m[2] || '').toUpperCase()];
+                    const rawStat = (m[2] || '');
+                    const key = statKey[rawStat] || statKey[rawStat.toUpperCase()];
                     const newVal = Number(m[4]);
                     if (!key || !Number.isFinite(newVal)) continue;
                     const char = findCharacterByName(name);
-                    if (char && char.variable && char.variable[key]) {
+                    if (!char || !char.variable) continue;
+                    if (key === 'breakingPoint') {
+                        char.variable.breakingPoint = newVal;
+                        matched++;
+                    } else if (char.variable[key]) {
                         char.variable[key].value = newVal;
                         matched++;
                     }
