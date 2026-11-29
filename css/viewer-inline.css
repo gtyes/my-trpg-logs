@@ -868,19 +868,19 @@
         .char-status-item {
             display: flex;
             align-items: center;
-            gap: 24px;
-            padding: 10px 0;
+            gap: 12px;
+            padding: 5px 0;
         }
         .char-status-item .avatar {
-            width: 144px;
-            height: 144px;
+            width: 72px;
+            height: 72px;
             flex-shrink: 0;
-            border-radius: 8px;
+            border-radius: 6px;
             background: rgba(0, 0, 0, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 48px;
+            font-size: 24px;
             color: rgba(255,255,255,0.85);
             overflow: hidden;
         }
@@ -892,28 +892,27 @@
         .char-status-item .stat-bars {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
             flex: 1;
             min-width: 0;
         }
-        /* 直接复用档案 .char-bar 的结构，只改颜色/尺寸 */
         .char-status-item .stat-bar {
             font-family: 'Consolas', monospace;
         }
         .char-status-item .stat-bar .bar-label {
             display: flex;
             justify-content: space-between;
-            font-size: 16px;
+            font-size: 13px;
             color: rgba(255,255,255,0.85);
             text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
         }
         .char-status-item .stat-bar .bar-track {
             position: relative;
-            height: 14px;
+            height: 8px;
             background: rgba(0,0,0,0.5);
             border: 1px solid rgba(255,255,255,0.25);
             border-radius: 4px;
-            margin-top: 4px;
+            margin-top: 3px;
             overflow: hidden;
         }
         .char-status-item .stat-bar .bar-fill {
@@ -922,6 +921,7 @@
             border-radius: 3px;
             transition: width 0.3s ease;
         }
+
         .char-panel {
             position: absolute;
             inset: 4% 5%;
