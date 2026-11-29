@@ -1042,6 +1042,8 @@
         .char-li-cond { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif; color: #f1c40f; }
         .char-li-cond::before { color: #f1c40f; }
         .char-text { color: #c8e6d0; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+        .char-p { line-height: 1.6; }
+        .char-p + .char-p { margin-top: 0.5em; }
 
         .char-timeline { position: relative; }
         .char-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: rgba(34, 197, 94, 0.18); }
@@ -5088,8 +5090,8 @@
                 .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
-        function nl2br(s) {
-            return escapeHtml(s).replace(/\r\n/g, '\n').replace(/\n/g, '<br>');
+        function nl2p(s) {
+            return escapeHtml(s).replace(/\r\n/g, '\n').split('\n').map(line => '<div class="char-p">' + (line || '&nbsp;') + '</div>').join('');
         }
 
         async function openCharPanel() {
@@ -5235,7 +5237,7 @@
                 return '<div class="char-tl-item">' +
                     rail +
                     '<div class="char-tl-time-col">' + timeHtml + '</div>' +
-                    (event ? '<div class="char-tl-event">' + nl2br(event) + '</div>' : '') +
+                    (event ? '<div class="char-tl-event">' + nl2p(event) + '</div>' : '') +
                 '</div>';
             }).join('');
             return charSection('经历时间线', '<div class="char-timeline">' + inner + '</div>');
@@ -5323,7 +5325,7 @@
             let bgStoryHtml = '';
             if (bg && typeof bg === 'object') {
                 let inner = '';
-                if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><span class="w">' + nl2br(bg.appearance) + '</span></div>';
+                if (bg.appearance) inner += '<div class="char-kv"><span class="k">外貌描述</span><div class="w">' + nl2p(bg.appearance) + '</div></div>';
                 if (Array.isArray(bg.motivations) && bg.motivations.length) {
                     inner += '<div class="char-kv"><span class="k">人生动力</span><span class="w">' +
                         bg.motivations.map((m) => {
@@ -5339,9 +5341,9 @@
                         bg.mentalIllnesses.map((m) => '<span class="char-li">' + escapeHtml(m) + '</span>').join('') + '</span></div>';
                 }
                 bgInfoHtml = inner ? '<div class="char-sec">' + inner + '</div>' : '';
-                if (bg.story) bgStoryHtml = charSection('背景故事', '<div class="char-text">' + nl2br(bg.story) + '</div>');
+                if (bg.story) bgStoryHtml = charSection('背景故事', '<div class="char-text">' + nl2p(bg.story) + '</div>');
             } else if (typeof c.background === 'string' && c.background) {
-                bgInfoHtml = charSection('背景', '<div class="char-text">' + nl2br(c.background) + '</div>');
+                bgInfoHtml = charSection('背景', '<div class="char-text">' + nl2p(c.background) + '</div>');
             }
 
             // 特训
@@ -5373,7 +5375,7 @@
                 const st = struck ? ' style="text-decoration:line-through;opacity:.6;"' : '';
                 return '<tr' + st + '>' +
                     '<td style="white-space:nowrap;text-align:center;">' + escapeHtml(r.name || '') + '</td>' +
-                    '<td>' + nl2br(r.description || '') + '</td>' +
+                    '<td>' + nl2p(r.description || '') + '</td>' +
                     '<td style="white-space:nowrap;text-align:center;">' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
                     '<td style="white-space:nowrap;text-align:center;">' + dg + '</td>' +
                 '</tr>';
