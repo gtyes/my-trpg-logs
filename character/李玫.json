@@ -337,12 +337,12 @@
     {
       "type": "start",
       "time": "2004.06.23",
-      "event": "静物行动"
+      "event": "静物行动开始"
     },
     {
       "type": "end",
       "time": "2004.06.28",
-      "event": "静物行动"
+      "event": "静物行动结束"
     },
     {
       "type": "event",
@@ -357,42 +357,42 @@
     {
       "type": "start",
       "time": "2005.04.19",
-      "event": "囚室号行动"
+      "event": "囚室号行动开始"
     },
     {
       "type": "end",
       "time": "2005.04.26",
-      "event": "囚室号行动"
+      "event": "囚室号行动结束"
     },
     {
       "type": "start",
       "time": "2007.08.10",
-      "event": "爱丽丝行动"
+      "event": "爱丽丝行动开始"
     },
     {
       "type": "end",
       "time": "2007.08.16",
-      "event": "爱丽丝行动"
+      "event": "爱丽丝行动结束"
     },
     {
       "type": "start",
       "time": "2007.01.30",
-      "event": "灰土行动"
+      "event": "灰土行动开始"
     },
     {
       "type": "end",
       "time": "2007.02.03",
-      "event": "灰土行动"
+      "event": "灰土行动结束"
     },
     {
       "type": "start",
       "time": "2007.05.06",
-      "event": "安眠行动"
+      "event": "安眠行动开始"
     },
     {
       "type": "end",
       "time": "2007.05.10",
-      "event": "安眠行动"
+      "event": "安眠行动结束"
     },
     {
       "type": "event",
@@ -400,14 +400,34 @@
       "event": "李安宜死亡"
     },
     {
-      "type": "event",
+      "type": "start",
       "time": "2009.12.17",
-      "event": "致电行动"
+      "event": "致电行动开始"
+    },
+    {
+      "type": "end",
+      "time": "2009.12.31",
+      "event": "致电行动结束"
+    },
+    {
+      "type": "start",
+      "time": "2015.02.22",
+      "event": "旧日来信行动开始"
     },
     {
       "type": "event",
       "time": "2015.02.22",
-      "event": "旧日来信行动"
+      "event": "诺琳死亡"
+    },
+    {
+      "type": "event",
+      "time": "2015.03.02",
+      "event": "诺琳的葬礼"
+    },
+    {
+      "type": "end",
+      "time": "2015.03.12",
+      "event": "旧日来信行动结束"
     },
     {
       "type": "event",
