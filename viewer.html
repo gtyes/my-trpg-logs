@@ -5341,14 +5341,14 @@
                 const dg = r.isDG ? '√' : (r.isDG === false ? '×' : '');
                 const st = struck ? ' style="text-decoration:line-through;opacity:.6;"' : '';
                 return '<tr' + st + '>' +
-                    '<td>' + escapeHtml(r.name || '') + '</td>' +
+                    '<td style="white-space:nowrap;">' + escapeHtml(r.name || '') + '</td>' +
                     '<td>' + nl2br(r.description || '') + '</td>' +
-                    '<td>' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
-                    '<td>' + dg + '</td>' +
+                    '<td style="white-space:nowrap;">' + (valStr !== '' ? escapeHtml(val) + maxShow : '') + '</td>' +
+                    '<td style="white-space:nowrap;">' + dg + '</td>' +
                 '</tr>';
             }).join('');
             const relationHtml = charSection('重要关系', relationRows
-                ? '<table class="char-table"><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table>'
+                ? '<table class="char-table" style="table-layout:fixed;"><colgroup><col style="width:22%"><col style="width:52%"><col style="width:16%"><col style="width:10%"></colgroup><thead><tr><th>名称</th><th>描述</th><th>关系值</th><th>DG</th></tr></thead><tbody>' + relationRows + '</tbody></table>'
                 : '');
             const condInner = (c.permanentConditions || []).map((p) =>
                 '<span class="char-li">' + escapeHtml((typeof p === 'string' ? p : p.name)) + '</span>'
@@ -5360,8 +5360,8 @@
                 ? '<div class="char-melee">近战加成 <span class="val">+' + escapeHtml(c.meleeBonus) + '</span></div>'
                 : '';
 
-            const col1 = varHtml + skillHtml + armorHtml + meleeHtml + weaponHtml;
-            const col2 = bgHtml + trainHtml + carriedHtml + relationHtml + condHtml + timelineHtml;
+            const col1 = varHtml + skillHtml + armorHtml + meleeHtml + weaponHtml + trainHtml + carriedHtml;
+            const col2 = condHtml + bgHtml + relationHtml + timelineHtml;
 
             el.innerHTML = hero +
                 '<div class="char-card-cols">' +
