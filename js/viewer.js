@@ -2686,13 +2686,14 @@
 
         function renderTimeline(items) {
             if (!items || !items.length) return '';
-            const inner = items.map(it => {
+            const inner = items.map((it, i, arr) => {
                 const type = (it && (it.type === 'start' || it.type === 'end')) ? it.type : 'event';
                 const time = (it && it.time) ? String(it.time).trim() : '';
                 const event = (it && it.event) ? it.event : '';
                 const suffix = type === 'start' ? ' 开始' : (type === 'end' ? ' 结束' : '');
                 const dotClass = type === 'event' ? 'char-tl-dot' : 'char-tl-dot solid';
-                return '<div class="char-tl-item">' +
+                const segClass = (type !== 'end' && i < arr.length - 1) ? ' seg-strong' : '';
+                return '<div class="char-tl-item' + segClass + '">' +
                     '<div class="char-tl-rail"><span class="' + dotClass + '"></span></div>' +
                     '<div class="char-tl-time-col">' + (time ? '<div class="char-tl-time">' + escapeHtml(time) + escapeHtml(suffix) + '</div>' : '') + '</div>' +
                     (event ? '<div class="char-tl-event">' + nl2p(event) + '</div>' : '') +
