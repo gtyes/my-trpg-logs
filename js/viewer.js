@@ -2645,23 +2645,26 @@
             const logs = (logData && Array.isArray(logData.logs)) ? logData.logs : [];
             if (!logs.length || !charListData.length) return;
             const statKey = { HP: 'hp', WP: 'wp', SAN: 'san' };
-            const re = /\[\s*([^\]\[]+?)\s*\]\s*(HP|WP|SAN)\s*[:：]\s*(\d+)\s*→\s*(\d+)/gi;
+            const re = /\[\s*([^\]\[]+?)\s*\]\s*(HP|WP|SAN)\s*[:：]\s*(\d+)\s*(?:→|->)\s*(\d+)/gi;
+            let matched = 0;
             for (const msg of logs) {
                 if (!msg || msg.isChapter) continue;
                 const text = String(msg.text || '');
                 re.lastIndex = 0;
                 let m;
                 while ((m = re.exec(text)) !== null) {
-                    const name = m[1].trim();
+                    const name = (m[1] || '').trim();
                     const key = statKey[(m[2] || '').toUpperCase()];
                     const newVal = Number(m[4]);
                     if (!key || !Number.isFinite(newVal)) continue;
                     const char = findCharacterByName(name);
                     if (char && char.variable && char.variable[key]) {
                         char.variable[key].value = newVal;
+                        matched++;
                     }
                 }
             }
+            console.log('[角色] 变量变化已应用', matched, '处；角色映射', charLogNameMap.size, '个；', Array.from(charLogNameMap.keys()));
         }
 
         function updateCharButton() {

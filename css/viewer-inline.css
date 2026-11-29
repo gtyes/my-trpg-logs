@@ -980,7 +980,6 @@
         .char-fact .lbl { color: #6f9c83; min-width: 36px; flex-shrink: 0; }
 
         .char-attr-panel {
-            /* 允许被压缩，长句子靠内部换行，面板本身不撑爆 */
             flex: 1;
             min-width: 0;
             display: flex;
@@ -989,15 +988,35 @@
             padding: 0 2%;
             border-left: 1px solid rgba(34, 197, 94, 0.15);
         }
-        /* 关键：auto auto 会把左两列撑到 max-content，note 的 1fr 没空间 */
-        /* 用 max-content 明确限制：只按实际内容宽度来 */
-        .char-attr-row { display: grid; grid-template-columns: max-content 1fr; gap: 2px 0; align-items: baseline; font-size: 15px; font-family: 'Consolas', monospace; padding: 2px 0; }
-        /* k 和 v 强制挤到 grid 第一列，紧挨显示 */
-        .char-attr-row .k { grid-column: 1; color: #6f9c83; display: inline; }
-        .char-attr-row .v { grid-column: 1; color: #d5f0e2; font-weight: 700; display: inline; margin-left: 0; }
-        /* note 强制放到 grid 第二列，自动换行 */
-        .char-attr-row .note { grid-column: 2; color: #8fbfa4; font-size: 12px; text-align: left; word-break: break-word; overflow-wrap: anywhere; min-width: 0; padding-left: 10px; }
-
+        /* 三列表格：属性名 | 值 | 解释 */
+        .char-attr-row { 
+            display: grid; 
+            grid-template-columns: max-content max-content 1fr; 
+            gap: 0 8px; 
+            align-items: baseline; 
+            font-size: 15px; 
+            font-family: 'Consolas', monospace; 
+            padding: 2px 0; 
+        }
+        .char-attr-row .k { 
+            color: #6f9c83; 
+            white-space: nowrap; 
+        }
+        .char-attr-row .v { 
+            color: #d5f0e2; 
+            font-weight: 700; 
+            white-space: nowrap; 
+        }
+        .char-attr-row .note { 
+            color: #8fbfa4; 
+            font-size: 12px; 
+            text-align: left; 
+            word-break: break-word; 
+            overflow-wrap: anywhere; 
+            min-width: 0; 
+            white-space: normal;
+        }
+        
         .char-radar { width: clamp(140px, 24vw, 200px); height: clamp(140px, 24vw, 200px); flex-shrink: 0; }
 
         .char-sec { margin-bottom: 20px; }
