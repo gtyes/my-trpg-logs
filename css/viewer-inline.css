@@ -1,4 +1,4 @@
-* {
+﻿﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -1133,7 +1133,7 @@
             flex: 1;
         }
 
-        .char-radar { width: clamp(140px, 24vw, 200px); height: clamp(140px, 24vw, 200px); flex-shrink: 0; }
+        .char-radar { width: clamp(160px, 28vw, 240px); height: clamp(160px, 28vw, 240px); flex-shrink: 0; }
 
         .char-sec { margin-bottom: 20px; }
         .char-sec-title {
