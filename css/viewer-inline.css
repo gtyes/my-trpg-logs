@@ -1205,7 +1205,15 @@
 
         .char-table-wrap { overflow-x: auto; }
         .char-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-            .char-table td, .char-table th { white-space: normal !important; word-break: break-all; }
+        .char-table td, .char-table th { white-space: normal !important; word-break: break-all; }
+            .char-table-relation th:nth-child(1),
+            .char-table-relation td:nth-child(1),
+            .char-table-relation th:nth-child(3),
+            .char-table-relation td:nth-child(3),
+            .char-table-relation th:nth-child(4),
+            .char-table-relation td:nth-child(4) { text-align: center; }
+            .char-table-relation th:nth-child(2),
+            .char-table-relation td:nth-child(2) { text-align: left; }
         .char-table th, .char-table td { border: 1px solid #1a3a2a; padding: 7px 9px; text-align: left; color: #c8e6d0; }
         .char-table th { color: #22c55e; font-family: 'Consolas', monospace; font-weight: 600; background: #0a1510; white-space: nowrap; }
 
