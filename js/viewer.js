@@ -2813,7 +2813,7 @@
                 let m;
                 while ((m = reRel.exec(text)) !== null) {
                     // 跳过 HP/WP/SAN/崩溃点 的格式（那些已经被上一个 regex 匹配过了）
-                    if (/^(HP|WP|SAN|崩溃点)$/i.test(m[2].trim())) continue;
+                    if (/^(HP|WP|SAN|崩溃点|适应暴力|适应无力)$/i.test(m[2].trim())) continue;
                     const roleNames = (m[1] || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean);
                     const relName = (m[2] || '').trim();
                     const newVal = Number(m[4]);
