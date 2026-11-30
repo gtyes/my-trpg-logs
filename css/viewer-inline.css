@@ -2126,7 +2126,7 @@
                 transform: translateX(-50%) !important;
                 width: min(94vw, 720px) !important;
                 right: auto !important;
-                bottom: 40px !important;
+                bottom: 20px !important;
             }
         }
 
