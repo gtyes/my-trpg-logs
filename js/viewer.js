@@ -1,4 +1,4 @@
-﻿// 全局变量
+// 全局变量
         let vnBgmEvents = [];
         let vnBackgroundEvents = [];
         let vnForegroundEvents = [];

@@ -1,4 +1,4 @@
-* {
+﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -2398,7 +2398,7 @@
         /* ===== 手机横屏对话模式 ===== */
         @media (max-width: 1024px) and (orientation: landscape) {
             .vn-dialog-area {
-                bottom: 40px;
+                bottom: 20px;
                 width: calc(100vw - 256px);
                 max-width: calc(100vw - 256px);
                 left: 50%;
