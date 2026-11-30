@@ -1,4 +1,4 @@
-// 全局变量
+﻿// 全局变量
         let vnBgmEvents = [];
         let vnBackgroundEvents = [];
         let vnForegroundEvents = [];
@@ -2962,7 +2962,7 @@
                     '<div class="char-card-identity">' +
                         '<div class="char-card-name">' + escapeHtml(c.name || c.code || 'UNKNOWN') + '</div>' +
                         '<div class="char-card-facts">' +
-                            fact('代号', c.code) + fact('性别', c.gender) + fact('部门', c.department) + fact('职业', c.occupation) +
+                            fact('代号', c.code) + fact('性别', c.gender) + fact('年龄', c.age) + fact('部门', c.department) + fact('职业', c.occupation) +
                         '</div>' +
                     '</div>' +
                     radarSvg +

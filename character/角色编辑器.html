@@ -101,6 +101,8 @@
         <div class="grid2">
             <div class="field"><label>头像图片 URL</label><input type="text" v-model="character.avatar" placeholder="https://...png"></div>
             <div class="field"><label>性别</label><input type="text" v-model="character.gender" placeholder="男 / 女"></div>
+            <div class="field"><label>性别</label><input type="text" v-model="character.gender" placeholder="男 / 女"></div>
+            <div class="field"><label>年龄</label><input type="text" v-model="character.age" placeholder="如 24"></div>
         </div>
         <div class="grid2">
             <div class="field"><label>部门</label><input type="text" v-model="character.department" placeholder="部门"></div>
@@ -370,7 +372,7 @@ function emptyCharacter() {
     const skills = {};
     SKILLS.forEach(s => { skills[s.key] = { value: '', detail: s.specific ? '' : '' }; });
     return {
-        name: '', code: '', avatar: '', gender: '', department: '', occupation: '',
+        name: '', code: '', avatar: '', gender: '', age: '', department: '', occupation: '',
         attributes,
         variable: {
             hp: { value: '', max: '' },
@@ -400,6 +402,7 @@ function normalizeCharacter(d) {
     base.code = d.code || '';
     base.avatar = d.avatar || '';
     base.gender = d.gender || '';
+    base.age = d.age || '';
     base.department = d.department || '';
     base.occupation = d.occupation || '';
     base.meleeBonus = pick(d.meleeBonus);

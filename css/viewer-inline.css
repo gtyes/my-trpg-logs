@@ -1,4 +1,4 @@
-* {
+﻿* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -1177,7 +1177,7 @@
         .bar-bp-line { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #22c55e; }
 
         .char-kv { display: flex; gap: 10px; font-size: 13px; color: #c8e6d0; padding: 3px 0; }
-        .char-kv .k { color: #6f9c83; min-width: 100px; flex-shrink: 0; }
+        .char-kv .k { color: #6f9c83; min-width: 120px; flex-shrink: 0; }
         .char-kv .w { line-height: 1.7; }
         .char-li { display: block; padding-left: 14px; position: relative; line-height: 1.7; color: #c8e6d0; }
         .char-li::before { content: '•'; position: absolute; left: 2px; color: #22c55e; }
