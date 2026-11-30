@@ -596,7 +596,7 @@
             z-index: 2000;
             overflow: hidden;
             background: #111;
-            --vn-dialog-height: 210px;
+            --vn-dialog-height: 230px;
         }
 
         .vn-overlay.show {
