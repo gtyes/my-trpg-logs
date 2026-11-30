@@ -188,7 +188,35 @@
                 background: #bdc3c7;
                 cursor: not-allowed;
             }
-
+            .find-replace-panel {
+                margin-top: 8px;
+                padding: 12px;
+                background: #f0f4f8;
+                border: 1px solid #d0dae2;
+                border-radius: 4px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                font-size: 13px;
+            }
+            .find-replace-panel .fr-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            .find-replace-panel input[type="text"] {
+                flex: 1;
+                min-width: 120px;
+                padding: 4px 8px;
+                border: 1px solid #ccc;
+                border-radius: 3px;
+                font-size: 13px;
+            }
+            .find-replace-panel .fr-status {
+                color: #666;
+                font-size: 12px;
+            }
             .merge-panel {
                 width: 100%;
                 margin-top: 15px;
@@ -1865,6 +1893,30 @@
                             <button v-if="isEditing" @click="toggleBatchMove" :class="isBatchMoveMode ? 'danger' : 'warning'">
                                 {{ isBatchMoveMode ? '退出批量移动' : '批量移动' }}
                             </button>
+                            <button v-if="isEditing" @click="toggleFindReplace" :class="findReplaceOpen ? 'danger' : 'warning'">
+                                {{ findReplaceOpen ? '关闭查找替换' : '查找替换' }}
+                            </button>
+                            <div v-if="isEditing && findReplaceOpen" class="find-replace-panel">
+                                <div class="fr-row">
+                                    <label>查找：</label>
+                                    <input type="text" v-model="findText" placeholder="要查找的文本" @keyup.enter="findNext">
+                                    <label>替换：</label>
+                                    <input type="text" v-model="replaceText" placeholder="替换成">
+                                </div>
+                                <div class="fr-row">
+                                    <label><input type="checkbox" v-model="findCaseSensitive"> 区分大小写</label>
+                                    <label><input type="checkbox" v-model="findUseRegex"> 正则</label>
+                                </div>
+                                <div class="fr-row">
+                                    <button @click="findPrev">上一个</button>
+                                    <button @click="findNext">下一个</button>
+                                    <button @click="replaceOne">替换当前</button>
+                                    <button @click="replaceAll" class="success">全部替换</button>
+                                </div>
+                                <div class="fr-status">
+                                    {{ findResultText }}
+                                </div>
+                            </div>
                             <span class="drag-hint" v-if="isEditing && !isBatchDeleteMode">提示：在编辑模式下，可以拖拽消息调整顺序</span>
                             <span class="drag-hint" v-if="isEditing && isBatchDeleteMode">提示：勾选消息后，点击下方批量删除按钮</span>
                             <span class="drag-hint" v-if="isEditing && isBatchDeleteMode && isBatchMoveMode">提示：勾选消息后，点击下方批量移动按钮</span>
@@ -4189,6 +4241,14 @@
                 channelRuleListCollapsed: true,
                 characterRuleListCollapsed: true,
                 logs: [],
+                findReplaceOpen: false,
+                findText: '',
+                replaceText: '',
+                findCaseSensitive: false,
+                findUseRegex: false,
+                findMatchIndex: -1,       // 当前高亮的匹配在所有匹配列表中的索引
+                findMatchList: [],        // [{ msgIdx, start, end }] 所有匹配位置
+                findResultText: '',
                 characterInfoListCollapsed: true,            
                 characters: [],   // 角色信息列表：[{ file, enabled }]
                 currentFileHandle: null,
@@ -9988,6 +10048,120 @@ autoImportCharacterColors() {
                 this.isBatchMoveMode = false;
                 document.body.classList.remove('batch-delete-mode');
                 this.clearSelection();
+            },
+
+            // ===== 查找替换 =====
+            toggleFindReplace() {
+                this.findReplaceOpen = !this.findReplaceOpen;
+                if (this.findReplaceOpen) this.doFind();
+            },
+
+            _buildFindRegex() {
+                if (!this.findText) return null;
+                let flags = 'g';
+                if (!this.findCaseSensitive) flags += 'i';
+                let pat = this.findText;
+                if (!this.findUseRegex) pat = pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                try {
+                    return new RegExp(pat, flags);
+                } catch (e) {
+                    this.findResultText = '正则错误：' + e.message;
+                    return null;
+                }
+            },
+
+            _collectMatches() {
+                const regex = this._buildFindRegex();
+                if (!regex) return [];
+                const matches = [];
+                this.logs.forEach((msg, msgIdx) => {
+                    const text = msg.text || '';
+                    let m;
+                    const re = new RegExp(regex.source, regex.flags); // 重置 lastIndex
+                    while ((m = re.exec(text)) !== null) {
+                        matches.push({ msgIdx, start: m.index, end: m.index + m[0].length });
+                        if (m.index === re.lastIndex) re.lastIndex++;
+                    }
+                });
+                return matches;
+            },
+
+            doFind() {
+                this.findMatchList = this._collectMatches();
+                if (this.findMatchList.length === 0) {
+                    this.findResultText = this.findText ? '没有匹配' : '请输入查找内容';
+                    this.findMatchIndex = -1;
+                } else {
+                    this.findResultText = `找到 ${this.findMatchList.length} 处匹配`;
+                    this.findMatchIndex = 0;
+                    this._highlightCurrent();
+                }
+            },
+
+            findNext() {
+                if (!this.findMatchList.length) this.doFind();
+                if (this.findMatchList.length === 0) return;
+                this.findMatchIndex = (this.findMatchIndex + 1) % this.findMatchList.length;
+                this._highlightCurrent();
+            },
+
+            findPrev() {
+                if (!this.findMatchList.length) this.doFind();
+                if (this.findMatchList.length === 0) return;
+                this.findMatchIndex = (this.findMatchIndex - 1 + this.findMatchList.length) % this.findMatchList.length;
+                this._highlightCurrent();
+            },
+
+            _highlightCurrent() {
+                const cur = this.findMatchList[this.findMatchIndex];
+                if (!cur) return;
+                // 切换到所在页
+                this.currentPage = Math.floor(cur.msgIdx / this.pageSize) + 1;
+                this.$nextTick(() => {
+                    const el = document.querySelector(`[data-msg-idx="${cur.msgIdx}"]`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+                this.findResultText = `第 ${this.findMatchIndex + 1} / ${this.findMatchList.length} 处`;
+            },
+
+            replaceOne() {
+                const cur = this.findMatchList[this.findMatchIndex];
+                if (!cur) { this.findResultText = '没有当前匹配'; return; }
+                const msg = this.logs[cur.msgIdx];
+                const text = msg.text || '';
+                msg.text = text.slice(0, cur.start) + this.replaceText + text.slice(cur.end);
+                // 重新收集（索引可能变化）
+                this.findMatchList = this._collectMatches();
+                if (this.findMatchList.length === 0) {
+                    this.findResultText = '替换完毕，无剩余匹配';
+                    this.findMatchIndex = -1;
+                } else {
+                    // 找下一个（保持索引尽量不变）
+                    if (this.findMatchIndex >= this.findMatchList.length) this.findMatchIndex = 0;
+                    this._highlightCurrent();
+                }
+            },
+
+            replaceAll() {
+                const matches = this._collectMatches();
+                if (!matches.length) { this.findResultText = '没有匹配'; return; }
+                const regex = this._buildFindRegex();
+                let total = 0;
+                this.logs.forEach(msg => {
+                    if (!msg.text) return;
+                    const before = msg.text;
+                    const re = new RegExp(regex.source, regex.flags);
+                    msg.text = before.replace(re, this.replaceText);
+                    if (msg.text !== before) {
+                        const re2 = new RegExp(regex.source, regex.flags);
+                        let n = 0, m;
+                        while ((m = re2.exec(before)) !== null) { n++; if (m.index === re2.lastIndex) re2.lastIndex++; }
+                        total += n;
+                    }
+                });
+                this.findMatchList = [];
+                this.findMatchIndex = -1;
+                this.findResultText = `已替换 ${total} 处`;
             },
 
             // 切换批量删除模式

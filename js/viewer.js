@@ -1,4 +1,4 @@
-// 全局变量
+﻿// 全局变量
         let vnBgmEvents = [];
         let vnBackgroundEvents = [];
         let vnForegroundEvents = [];
@@ -2800,6 +2800,38 @@
                         matched++;
                     }
                 }
+            }
+
+            // ===== 关系值变化 =====
+            const reRel = /\[\s*([^\]]+)\s*\]\s+([^:：]+?)\s*[:：]\s*(\d+)\s*(?:→|->)\s*(\d+)/gi;
+            let relMatched = 0;
+            for (let i = 0; i < limit; i++) {
+                const msg = logs[i];
+                if (!msg || msg.isChapter) continue;
+                const text = String(msg.text || '');
+                reRel.lastIndex = 0;
+                let m;
+                while ((m = reRel.exec(text)) !== null) {
+                    // 跳过 HP/WP/SAN/崩溃点 的格式（那些已经被上一个 regex 匹配过了）
+                    if (/^(HP|WP|SAN|崩溃点)$/i.test(m[2].trim())) continue;
+                    const roleNames = (m[1] || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean);
+                    const relName = (m[2] || '').trim();
+                    const newVal = Number(m[4]);
+                    if (!roleNames.length || !relName || !Number.isFinite(newVal)) continue;
+                    roleNames.forEach(rn => {
+                        const char = findCharacterByName(rn);
+                        if (!char || !Array.isArray(char.relationships)) return;
+                        // 在 relationships 里找 name 匹配的
+                        const rel = char.relationships.find(r => (r.name || '').trim() === relName);
+                        if (rel) {
+                            rel.value = newVal;
+                            relMatched++;
+                        }
+                    });
+                }
+            }
+            if (relMatched > 0) {
+                console.log('[角色] 关系值变化已应用', relMatched, '处');
             }
             console.log('[角色] 变量变化已应用', matched, '处（扫描到第', limit, '条）；角色映射', charLogNameMap.size, '个；', Array.from(charLogNameMap.keys()));
         }
