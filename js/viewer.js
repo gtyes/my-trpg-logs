@@ -2961,8 +2961,10 @@
                 '</div>';
             }).join('');
             if (v.adaptedViolence || v.adaptedHelplessness) {
-                varInner += '<div class="char-kv"><span class="k">适应</span><span>' +
-                    (v.adaptedViolence ? '暴力 ✓　' : '') + (v.adaptedHelplessness ? '无力 ✓' : '') + '</span></div>';
+                varInner += '<div class="char-adapt">' +
+                    (v.adaptedViolence ? '<span class="adapt-item">适应暴力</span>' : '') +
+                    (v.adaptedHelplessness ? '<span class="adapt-item">适应无力</span>' : '') +
+                '</div>';
             }
             const varHtml = '<div class="char-sec">' + varInner + '</div>';
 
