@@ -1673,7 +1673,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 87,
@@ -4017,7 +4024,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 221,
@@ -5090,7 +5104,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 283,
@@ -7837,7 +7858,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 438,
@@ -10341,7 +10369,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 582,
@@ -12143,7 +12178,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 701,
@@ -15025,7 +15067,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 838,
@@ -19257,7 +19306,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1061,
@@ -22112,7 +22168,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1201,
@@ -25912,7 +25975,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1418,
@@ -28497,7 +28567,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1524,
@@ -29950,7 +30027,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1584,
@@ -31860,7 +31944,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1675,
@@ -34391,7 +34482,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1790,
@@ -36652,7 +36750,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1878,
@@ -37995,7 +38100,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1932,
@@ -39006,128 +39118,128 @@
       "name": "他仍在这里",
       "position": 62,
       "id": "chapter-1796051485614",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/4e639623eeb568e1b6171550eb8ee3d366c16f82976e20e9e54a5938c412ea1e",
       "rightImage": ""
     },
     {
       "name": "悖论",
       "position": 149,
       "id": "chapter-1796051529458",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/151f144575eceaa7e25375bb55e11fb4d70dbe086e2c8a0d5dc40984c185e1ed",
       "rightImage": ""
     },
     {
       "name": "12:00 a.m.Alarm",
       "position": 189,
       "id": "chapter-1796051565040",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/dbe0504b00c1e6dfad8022381fe948c454f7bd79321e8934f47e88925fc5d98f",
       "rightImage": ""
     },
     {
       "name": "失灵",
       "position": 291,
       "id": "chapter-1796051595838",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/dbe0504b00c1e6dfad8022381fe948c454f7bd79321e8934f47e88925fc5d98f",
       "rightImage": ""
     },
     {
       "name": "清醒梦",
       "position": 384,
       "id": "chapter-1796051634944",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/3774d763da6c733426f6a03bc31e986dd8a45221745189cf19bea00a99afeef6?t=1781012016921",
       "rightImage": ""
     },
     {
       "name": "一件小怪事",
       "position": 451,
       "id": "chapter-1796051679320",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/e3988097102f0a3caf2e515be61ea9a6a65552d4cd9790f17560a41012061617",
       "rightImage": ""
     },
     {
       "name": "瓦普内克剧院",
       "position": 558,
       "id": "chapter-1796051708192",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/3c0727d666612b0f5cdfe1111e8755698cb8619025030e6429a1cdec5abbb882",
       "rightImage": ""
     },
     {
       "name": "二月十二日之夜",
       "position": 715,
       "id": "chapter-1796051730210",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/0ce730dd5ff70ec7e5f16c4e521e02dd5c5fd7af1f0e776a1f66427006126c92",
       "rightImage": ""
     },
     {
       "name": "一袋法式面包",
       "position": 821,
       "id": "chapter-1796051757200",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/dbe0504b00c1e6dfad8022381fe948c454f7bd79321e8934f47e88925fc5d98f",
       "rightImage": ""
     },
     {
       "name": "渐淡的伤疤",
       "position": 962,
       "id": "chapter-1796051782458",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/e09b018556f5849fe3ed3d853314ac6bf49f61677163a998be875be245e9c618?t=1758822966186",
       "rightImage": ""
     },
     {
       "name": "黄衣之王",
       "position": 1058,
       "id": "chapter-1796051832098",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/3f1bb7ac352dbbfc9c060deab9a50a3274798f4c80b892147e7d9a6aebc0e8bd",
       "rightImage": ""
     },
     {
       "name": "CLOSE TO THE EDGE",
       "position": 1112,
       "id": "chapter-1796051864380",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/234e33b84faa14136106406c3a4ee16a282c01f90397b3165115799f74b1acfe",
       "rightImage": ""
     },
     {
       "name": "再会",
       "position": 1183,
       "id": "chapter-1796051888148",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/d86e4b86bb50fec59bb08630d5fd39aa07fcd9a7d737833febddccbf8e8c78ed",
       "rightImage": ""
     },
     {
       "name": "无法回头的脚步",
       "position": 1277,
       "id": "chapter-1796051908847",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/3d7f8ece622f6de36ac760dbc824961d35dae9cd4db8c6040596ce675b434b68",
       "rightImage": ""
     },
     {
       "name": "最后一场演出",
       "position": 1361,
       "id": "chapter-1796051928535",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/d1b791fc994cbaece0dd23c1260a7087a81a84e344ee025ab3bc0ae856ef8573",
       "rightImage": ""
     },
     {
       "name": "噢，让雨冲刷奥克兰",
       "position": 1411,
       "id": "chapter-1796051955546",
-      "backgroundImage": "",
+      "backgroundImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/8ed50d02e553536a22b5f521b884eeb4934303eeba1d8d73e527758c35c15c78",
       "rightImage": ""
     }
   ],
   "fontSettings": {
-    "characterName": "",
-    "dialogText": "",
-    "extendText": "Consolas, Monaco, monospace",
-    "channelNameColor": "#bababa",
-    "dialogTextColor": "#e0e0e0",
-    "extendTextColor": "#e3e3e3",
-    "characterNameSize": 14,
-    "dialogTextSize": 15,
-    "channelNameSize": 14,
-    "extendTextSize": 15,
     "channelName": "",
-    "characterNameColor": "#000000"
+    "channelNameColor": "#bababa",
+    "channelNameSize": 14,
+    "characterName": "",
+    "characterNameColor": "#000000",
+    "characterNameSize": 14,
+    "dialogText": "",
+    "dialogTextColor": "#e0e0e0",
+    "dialogTextSize": 15,
+    "extendText": "Consolas, Monaco, monospace",
+    "extendTextColor": "#e3e3e3",
+    "extendTextSize": 15
   },
   "extendFormats": {
     "success": {
@@ -39175,17 +39287,17 @@
     "fontFamily": "Simson, 宋体",
     "color": "#ffffff",
     "fontSize": 25,
-    "useGradient": true,
-    "gradientStart": "#330000",
-    "gradientEnd": "#2e0000",
+    "useImage": true,
+    "image": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/bd33cd021307409addd52318f0ec45c731a125174818136bbae9769549504885",
+    "imageSize": "cover",
+    "imageOpacity": 1,
     "backgroundColor": "#3d0000",
     "backgroundOpacity": 0.9,
     "bold": true,
     "shadow": true,
-    "useImage": true,
-    "image": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/bd33cd021307409addd52318f0ec45c731a125174818136bbae9769549504885",
-    "imageSize": "cover",
-    "imageOpacity": 1
+    "useGradient": true,
+    "gradientStart": "#330000",
+    "gradientEnd": "#2e0000"
   },
   "channelRules": {
     "主频道": {
@@ -39282,7 +39394,7 @@
     }
   },
   "globalChannelSettings": {
-    "autoCollapseNonMain": false,
+    "autoCollapseOther": false,
     "showCollapseButtons": true,
     "collapsedChannels": {
       "闲聊": true,
@@ -39290,7 +39402,7 @@
       "other": false,
       "main": false
     },
-    "autoCollapseOther": false
+    "autoCollapseNonMain": false
   },
   "defaultChannelRule": {
     "useImage": true,
@@ -39320,7 +39432,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-11-30T15:19:23.536Z",
+    "exportedAt": "2026-12-01T20:16:14.839Z",
     "totalMessages": 1432,
     "version": "8.0",
     "features": [
