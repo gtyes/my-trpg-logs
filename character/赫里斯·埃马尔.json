@@ -147,7 +147,7 @@
       "detail": ""
     },
     "medicine": {
-      "value": 70,
+      "value": "",
       "detail": ""
     },
     "meleeWeapons": {
@@ -171,7 +171,7 @@
       "detail": ""
     },
     "pharmacy": {
-      "value": 50,
+      "value": "",
       "detail": ""
     },
     "pilot": {
@@ -195,7 +195,7 @@
       "detail": ""
     },
     "sigint": {
-      "value": 40,
+      "value": "",
       "detail": ""
     },
     "stealth": {
@@ -203,7 +203,7 @@
       "detail": ""
     },
     "surgery": {
-      "value": 70,
+      "value": "",
       "detail": ""
     },
     "survival": {

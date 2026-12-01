@@ -139,7 +139,7 @@
       "detail": ""
     },
     "humint": {
-      "value": 63,
+      "value": 66,
       "detail": ""
     },
     "law": {
@@ -147,7 +147,7 @@
       "detail": ""
     },
     "medicine": {
-      "value": 70,
+      "value": "",
       "detail": ""
     },
     "meleeWeapons": {
@@ -171,7 +171,7 @@
       "detail": ""
     },
     "pharmacy": {
-      "value": 50,
+      "value": "",
       "detail": ""
     },
     "pilot": {
@@ -203,7 +203,7 @@
       "detail": ""
     },
     "surgery": {
-      "value": 70,
+      "value": "",
       "detail": ""
     },
     "survival": {
