@@ -35248,7 +35248,7 @@
       "id": 1643,
       "time": 1759647697451,
       "name": "掌局者",
-      "text": "你判断出来，对面的应当也是具有一定计算机水平的，恐怕不比你低，他几次将你的网络攻击挡了回去。",
+      "text": "你判断出来，对面的人应当也是具有一定计算机水平的，恐怕不比你低，他几次将你的网络攻击挡了回去。",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -35270,10 +35270,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "3df19e73968a99378695b1b6ec7ec48bd7dab640e6f2c43d9b525a44b1bc180d",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/3d/3df19e73968a99378695b1b6ec7ec48bd7dab640e6f2c43d9b525a44b1bc180d.mp3",
+      "ttsHash": "c8c9fab92d27fa12a42283f7a3fd12bf7b82870e54672b16118e8bfe457a3428",
+      "ttsAudioUrl": "",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 46
+      "ttsCharCount": 47
     },
     {
       "id": 1644,
@@ -45247,7 +45247,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-12-02T09:05:20.899Z",
+    "exportedAt": "2026-12-02T10:43:06.067Z",
     "totalMessages": 1419,
     "version": "8.0",
     "features": [
