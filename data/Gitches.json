@@ -13964,7 +13964,7 @@
       "id": 721,
       "time": 1758787602552,
       "name": "？？？",
-      "text": "“好的，我们会尽快派人员处理。嗯，是的。”随着电话挂断的声音，男人怒焰爆发了出来，“该死的，他在哪里！”",
+      "text": "“好的，我们会尽快派人员处理。嗯，是的。”随着电话挂断的声音，男人的怒焰爆发了出来，“该死的，他在哪里！”",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -13988,10 +13988,10 @@
       "ttsDisabled": false,
       "ttsVoiceOverride": "cmn-CN-Chirp3-HD-Schedar",
       "ttsVoiceOverrideLanguageCode": "cmn-CN",
-      "ttsHash": "6121622bc3d813738f2d5baefa5f4c471115e9b1807e7de98843dcf86c397314",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/61/6121622bc3d813738f2d5baefa5f4c471115e9b1807e7de98843dcf86c397314.mp3",
+      "ttsHash": "bb65f905ecd7c9f2e04dd2a14ff828d774d9e5ce4d22693160796a5234d0851f",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/bb/bb65f905ecd7c9f2e04dd2a14ff828d774d9e5ce4d22693160796a5234d0851f.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Schedar",
-      "ttsCharCount": 52
+      "ttsCharCount": 53
     },
     {
       "id": 722,
@@ -36819,7 +36819,7 @@
       "id": 1702,
       "time": 1759651529240,
       "name": "斯维特兰娜·莫洛佐娃",
-      "text": "“我的确睡了好长好长的觉，也做了很渺远的梦，连宴会的事情都忘了。梦里，一切都变得很模糊，像隔着雨雾般模糊、分辨不清……”在昏暗的光线中，一眨不眨地凝视着亚当森的脸：“重要的事情是什么？你要不要进来坐坐？”",
+      "text": "“我的确睡了好长好长的觉，也做了很渺远的梦，连宴会的事情都忘了。梦里一切都变得很模糊，像隔着雨雾般模糊、分辨不清……”在昏暗的光线中，一眨不眨地凝视着亚当森的脸：“重要的事情是什么？你要不要进来坐坐？”",
       "color": "#3c2323",
       "channel": "main",
       "icon": "https://storage.ccfolia-cdn.net/users/xiyej2zhBCbngcla1cG0NDH8sXl1/files/853966de24e798a4ef19d39fafa861d961f1ccef1f859edd89f836f94cb4d9c3",
@@ -36841,15 +36841,15 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "62d18278deeb3cb4718ee3380ae45eee3ead51e396e09b50f692275edff502b1",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/62/62d18278deeb3cb4718ee3380ae45eee3ead51e396e09b50f692275edff502b1.mp3",
+      "ttsHash": "35c9442c00f20353a3d394da96b8adfbfbf8505b0f92bd09e87491c0c61888ad",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/35/35c9442c00f20353a3d394da96b8adfbfbf8505b0f92bd09e87491c0c61888ad.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Kore",
-      "ttsCharCount": 102
+      "ttsCharCount": 101
     },
     {
       "id": 1703,
       "time": 1759651654227,
-      "name": "掌局者",
+      "name": "亚当森·考克斯",
       "text": "“我是还可以坐，但你最好快点出门，你不会忘了吧？”他靠着门框，笑着说，“你可答应过娜塔莉亚，要带上她去参加宴会。现在出发的话还能赶上她最后一场演出。”",
       "color": "#888888",
       "channel": "main",
@@ -36872,16 +36872,16 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "0669e7c4b3442c44156d89ac522ec31146bd2b81a806ba9b6402f858f37846a4",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/06/0669e7c4b3442c44156d89ac522ec31146bd2b81a806ba9b6402f858f37846a4.mp3",
-      "ttsVoiceName": "cmn-CN-Standard-A",
+      "ttsHash": "2d10116fd1ce1a2f93330fdc255036f3a8ce394f12ea5fcacb9b0b0cd7286dee",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/2d/2d10116fd1ce1a2f93330fdc255036f3a8ce394f12ea5fcacb9b0b0cd7286dee.mp3",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Algieba",
       "ttsCharCount": 75
     },
     {
       "id": 1704,
       "time": 1759651727852,
       "name": "亚当森·考克斯",
-      "text": "“哦，不过我也不能多待了，我还得回去找温妮，她可高兴了，不过我还是先得给你带来这个好消息。”",
+      "text": "“哦，不过我也不能多待了，我还得回去找温妮，她可高兴了，但我还是先得给你带来这个好消息。”",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -36903,10 +36903,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "160a413eb7152b6317c16c7525b93687af4df9d5c0d2317fadbc3b9b79d38e32",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/16/160a413eb7152b6317c16c7525b93687af4df9d5c0d2317fadbc3b9b79d38e32.mp3",
+      "ttsHash": "dea08f732c43bdd3b7d266d082e951726d08d82c2144c91029b2b70c5da6011c",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/de/dea08f732c43bdd3b7d266d082e951726d08d82c2144c91029b2b70c5da6011c.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Algieba",
-      "ttsCharCount": 46
+      "ttsCharCount": 45
     },
     {
       "id": 1705,
@@ -39448,7 +39448,7 @@
       "id": 1805,
       "time": 1759662421575,
       "name": "娜塔莉亚",
-      "text": "她紧紧挨着你，你能感受她回抱的力度和的体温，那点感觉又模糊了。她笑着接过了那捧花和礼盒，然后开始故作好奇，“你喜欢就好。嗯……让我猜猜，你获得了一个好东西。”她的表情细致而生动，无论如何，你觉得她是真实的。",
+      "text": "她紧紧挨着你，你能感受她回抱的力度和体温，那点感觉又模糊了。她笑着接过了那捧花和礼盒，然后开始故作好奇，“你喜欢就好。嗯……让我猜猜，你获得了一个好东西。”她的表情细致而生动，无论如何，你觉得她是真实的。",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -39470,10 +39470,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "20e2a8e51cf55f851678d0ffba59a034f5b8fe7ffc949235fb583c97ba9dd936",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/20/20e2a8e51cf55f851678d0ffba59a034f5b8fe7ffc949235fb583c97ba9dd936.mp3",
+      "ttsHash": "853094363fab74b7c3ee6892631df7080a72520d17b897858e550fa5d665206c",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/85/853094363fab74b7c3ee6892631df7080a72520d17b897858e550fa5d665206c.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Leda",
-      "ttsCharCount": 103
+      "ttsCharCount": 102
     },
     {
       "id": 1806,
@@ -42162,7 +42162,7 @@
       "id": 1900,
       "time": 1759675234466,
       "name": "掌局者",
-      "text": "首先涌入的，不是枪响，而是娜塔莉亚的提琴声。你们并肩坐在剧院那节温暖的车厢里，窗外是流动的黑色液体。她微微侧头，下颌轻抵琴托，一首悠远而略带忧伤的旋律从弦上流淌而出，独为你演奏的摇篮曲。",
+      "text": "首先涌入脑海的不是枪响，而是娜塔莉亚的提琴声。你们并肩坐在剧院那节温暖的车厢里，窗外是流动的黑色液体。她微微侧头，下颌轻抵琴托，一首悠远而略带忧伤的旋律从弦上流淌而出，独为你演奏的摇篮曲。",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -42184,10 +42184,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "856af09b5b1a4793d81f9c39535e9d0beaa663384cbd698e9ef9aa75d3d63b62",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/85/856af09b5b1a4793d81f9c39535e9d0beaa663384cbd698e9ef9aa75d3d63b62.mp3",
+      "ttsHash": "23e1b0df7c44347bbf78a848f88e07d880837e09fec1335b2deed0de5d19ee12",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/23/23e1b0df7c44347bbf78a848f88e07d880837e09fec1335b2deed0de5d19ee12.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 93
+      "ttsCharCount": 94
     },
     {
       "id": 1901,
@@ -42650,7 +42650,7 @@
       "id": 1917,
       "time": 1759675868644,
       "name": "掌局者",
-      "text": "窸窣的水流声，你载着娜塔莉亚驶向车站，流动的风拂过她的金发，鱼群在你们之间穿梭。她仰头望着上方波光粼粼的水面，以及那双重月，“其实我也一直想和你去旅行，和你旅途或许比终点更重要，果然愿望总会实现的。”你已经记不清她说的话了。",
+      "text": "窸窣的水流声，你载着娜塔莉亚驶向车站，流动的风拂过她的金发，鱼群在你们之间穿梭。她仰头望着上方波光粼粼的水面，以及那双重月，“其实我也一直想和你去旅行，和你在一起的旅途或许比终点更重要，果然愿望总会实现的。”你已经记不清她说的话了。",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -42672,10 +42672,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "18221c9758fa192f94938b051258e01bd7dd60513d714bc52909d7b7122dec4f",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/18/18221c9758fa192f94938b051258e01bd7dd60513d714bc52909d7b7122dec4f.mp3",
+      "ttsHash": "4aa6df5e477d28e1811e63874a8e0ddc7d6e0d0cd9635692a3fa1cfee4256fbb",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/4a/4aa6df5e477d28e1811e63874a8e0ddc7d6e0d0cd9635692a3fa1cfee4256fbb.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
-      "ttsCharCount": 112
+      "ttsCharCount": 116
     },
     {
       "id": 1918,
@@ -43512,7 +43512,7 @@
       "id": 1945,
       "time": 1759677065888,
       "name": "马蒂亚·哈尔斯",
-      "text": "他穿着身不起眼的老旧风衣和一顶不怎么合适的棕色帽子，穿着一身灰色风衣。经典的为政府干事的行头，很适合他。雨水沾湿了他的裤脚。不知从哪个地方赶路至此。",
+      "text": "他穿着身不起眼的黑色风衣和一顶不怎么合适的棕色帽子，经典的为政府干事的行头，很适合他。雨水沾湿了他的裤脚。不知从哪个地方赶路至此。",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -43534,10 +43534,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "ef763188ef9c7514d9ff9d58eee01f864fe0c14d7cadff9f270d5d76a4904245",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/ef/ef763188ef9c7514d9ff9d58eee01f864fe0c14d7cadff9f270d5d76a4904245.mp3",
+      "ttsHash": "1beb201ebf2bbbc8d5a3be8cc4eee679671804ca3bb259ccabbd01fa9bdab013",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/1b/1beb201ebf2bbbc8d5a3be8cc4eee679671804ca3bb259ccabbd01fa9bdab013.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Zephyr",
-      "ttsCharCount": 74
+      "ttsCharCount": 65
     },
     {
       "id": 1946,
@@ -43605,7 +43605,7 @@
       "id": 1948,
       "time": 1759677159820,
       "name": "马蒂亚·哈尔斯",
-      "text": "他看起来是注意到了旁边有个人，把自己的笔记本合上，“女士，您在这里，一个人？我想问问……”",
+      "text": "他看起来是注意到了旁边有个人，把自己的笔记本合上。",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -43627,10 +43627,39 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "f2b8eeb876ce8d3e9f698856eb8c796e5a409d205f5f90f944db7724e355cd69",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/f2/f2b8eeb876ce8d3e9f698856eb8c796e5a409d205f5f90f944db7724e355cd69.mp3",
+      "ttsHash": "020f9bc78be13d03e6f6e09f69c6d4ddb761cf22a3452ed91a75069bd5a48dbd",
+      "ttsAudioUrl": "",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Zephyr",
-      "ttsCharCount": 45
+      "ttsCharCount": 25
+    },
+    {
+      "id": "msg-1796202219044",
+      "name": "巴特·伯格曼",
+      "text": "“女士，您在这里，一个人？我想问问……”",
+      "color": "#888888",
+      "channel": "main",
+      "icon": null,
+      "dice": null,
+      "extend": null,
+      "to": null,
+      "time": "2026-12-02T09:03:39.044Z",
+      "nameUseImage": false,
+      "nameBackground": null,
+      "nameOpacity": 0.85,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleUseImage": false,
+      "bubbleColor": null,
+      "bubbleOpacity": 0.85,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "messageImage": null,
+      "ttsHash": "625350c44bf81d7c7fc36ae85d1e0c64f53f0a0be0db1901059c24482d46494f",
+      "ttsAudioUrl": "",
+      "ttsVoiceName": "cmn-CN-Chirp3-HD-Iapetus",
+      "ttsCharCount": 20
     },
     {
       "id": 1949,
@@ -43729,7 +43758,7 @@
       "id": 1952,
       "time": 1759677362213,
       "name": "马蒂亚·哈尔斯",
-      "text": "噢，巴特·伯格曼，我忘了他还在这里，呆呆地站在这酒吧的门口，好像望见哪个久别重逢的熟人，握着自己的雨伞跟个傻子一样。管他的。布罗达尔宾。",
+      "text": "噢，巴特·伯格曼，我忘了他还在这里，此刻正呆呆地站在这酒吧的门口，好像望见哪个久别重逢的熟人，握着自己的雨伞跟个傻子一样。管他的。布罗达尔宾。",
       "color": "#888888",
       "channel": "main",
       "icon": null,
@@ -43751,10 +43780,10 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "2081b0ac4981f9bb85c6234e9f97e285964f9b1fa7045ff3eb95b6aabf9a5b42",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/20/2081b0ac4981f9bb85c6234e9f97e285964f9b1fa7045ff3eb95b6aabf9a5b42.mp3",
+      "ttsHash": "589b4a1b166ee2ba52e7e31f68e40d5356d971aa5b7ad39318c3d045887110c9",
+      "ttsAudioUrl": "",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Zephyr",
-      "ttsCharCount": 68
+      "ttsCharCount": 71
     }
   ],
   "characters": [
@@ -44199,6 +44228,33 @@
         "pitch": 0,
         "volumeGainDb": 1,
         "pitchSupported": true
+      },
+      "巴特": {
+        "enabled": false,
+        "voiceName": "",
+        "languageCode": "cmn-CN",
+        "speakingRate": 1,
+        "pitch": 0,
+        "volumeGainDb": 1,
+        "pitchSupported": true
+      },
+      "巴特·": {
+        "enabled": false,
+        "voiceName": "",
+        "languageCode": "cmn-CN",
+        "speakingRate": 1,
+        "pitch": 0,
+        "volumeGainDb": 1,
+        "pitchSupported": true
+      },
+      "巴特·伯格曼": {
+        "enabled": true,
+        "voiceName": "cmn-CN-Chirp3-HD-Iapetus",
+        "languageCode": "cmn-CN",
+        "speakingRate": 1,
+        "pitch": 0,
+        "volumeGainDb": 1,
+        "pitchSupported": false
       }
     }
   },
@@ -45191,8 +45247,8 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-12-02T07:45:49.581Z",
-    "totalMessages": 1418,
+    "exportedAt": "2026-12-02T09:04:45.255Z",
+    "totalMessages": 1419,
     "version": "8.0",
     "features": [
       "image-backgrounds",
