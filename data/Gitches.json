@@ -44258,7 +44258,7 @@
       "messageId": 665,
       "position": 411,
       "messageIndex": 411,
-      "url": "清醒梦.m4a"
+      "url": "audio/Fallen Down.mp3"
     },
     {
       "id": "bgm-event-1796195334205",
@@ -44329,6 +44329,132 @@
       "position": 765,
       "messageIndex": 765,
       "url": "audio/Are You Lost.mp3"
+    },
+    {
+      "id": "bgm-event-1796196144637",
+      "messageId": 1195,
+      "position": 802,
+      "messageIndex": 802,
+      "url": "audio/lullaby.mp3"
+    },
+    {
+      "id": "bgm-event-1796196187475",
+      "messageId": 1201,
+      "position": 808,
+      "messageIndex": 808,
+      "url": "audio/2 0 0 7 . 1 1 . 1 0.m4a"
+    },
+    {
+      "id": "bgm-event-1796196238801",
+      "messageId": 1280,
+      "position": 864,
+      "messageIndex": 864,
+      "url": "audio/green to blue.mp3"
+    },
+    {
+      "id": "bgm-event-1796196364717",
+      "messageId": 1365,
+      "position": 920,
+      "messageIndex": 920,
+      "url": "audio/Fallen Down.mp3"
+    },
+    {
+      "id": "bgm-event-1796196455202",
+      "messageId": 1475,
+      "position": 997,
+      "messageIndex": 997,
+      "url": "audio/spring world.mp3"
+    },
+    {
+      "id": "bgm-event-1796196569248",
+      "messageId": 1524,
+      "position": 1045,
+      "messageIndex": 1045,
+      "url": "audio/It.s just a burning memory.mp3"
+    },
+    {
+      "id": "bgm-event-1796196746669",
+      "messageId": 1584,
+      "position": 1099,
+      "messageIndex": 1099,
+      "url": "audio/Fallen Down.mp3"
+    },
+    {
+      "id": "bgm-event-1796196706268",
+      "messageId": 1606,
+      "position": 1108,
+      "messageIndex": 1108,
+      "url": "audio/faraway.mp3"
+    },
+    {
+      "id": "bgm-event-1796196795045",
+      "messageId": 1628,
+      "position": 1130,
+      "messageIndex": 1130,
+      "url": "audio/Chirp.mp3"
+    },
+    {
+      "id": "bgm-event-1796196849052",
+      "messageId": 1648,
+      "position": 1147,
+      "messageIndex": 1147,
+      "url": "audio/faraway.mp3"
+    },
+    {
+      "id": "bgm-event-1796196925999",
+      "messageId": 1675,
+      "position": 1170,
+      "messageIndex": 1170,
+      "url": "audio/Comfort Chain.mp3"
+    },
+    {
+      "id": "bgm-event-1796197011485",
+      "messageId": 1790,
+      "position": 1264,
+      "messageIndex": 1264,
+      "url": "audio/清醒梦.m4a"
+    },
+    {
+      "id": "bgm-event-1796197081901",
+      "messageId": 1797,
+      "position": 1271,
+      "messageIndex": 1271,
+      "url": "audio/Comfort Chain.mp3"
+    },
+    {
+      "id": "bgm-event-1796197180689",
+      "messageId": 1823,
+      "position": 1295,
+      "messageIndex": 1295,
+      "url": "audio/All You're Going to Want to Do Is Get Back There.m4a"
+    },
+    {
+      "id": "bgm-event-1796197357047",
+      "messageId": 1871,
+      "position": 1340,
+      "messageIndex": 1340,
+      "url": "audio/无法回头的脚步.m4a"
+    },
+    {
+      "id": "bgm-event-1796197367527",
+      "messageId": 1878,
+      "position": 1348,
+      "messageIndex": 1348,
+      "url": "audio/Chirp.mp3"
+    },
+    {
+      "id": "bgm-event-1796197517419",
+      "messageId": 1899,
+      "position": 1366,
+      "messageIndex": 1366,
+      "url": "audio/你与我的最终曲.m4a"
+    },
+    {
+      "id": "bgm-event-1796197537639",
+      "messageId": 1932,
+      "position": 1398,
+      "messageIndex": 1398,
+      "url": "audio/Fallen Down.mp3"
     }
   ],
   "sfxEvents": [],
@@ -44734,7 +44860,7 @@
     "vnDialogTheme": "glitch",
     "vnDialogCornerImage": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/b0df1aedfb0ebbcc392461ec356ebb27ac189086420166673d36b752e37c5aa0?t=1776966599583",
     "vnDialogOrnamentTop": 10,
-    "vnDialogOrnamentBottom": -15,
+    "vnDialogOrnamentBottom": -10,
     "vnDialogBgCustom": false,
     "vnDialogBgColor": "#000000",
     "vnDialogBgOpacity": 80
@@ -45065,7 +45191,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-12-02T07:19:08.464Z",
+    "exportedAt": "2026-12-02T07:45:49.581Z",
     "totalMessages": 1418,
     "version": "8.0",
     "features": [
