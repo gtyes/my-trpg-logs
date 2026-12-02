@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CCFOLIA 音乐下载器</title>
+    <style>
+        /* ===== 基础样式（与原版相同，已压缩） ===== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #1e2228; color: #eceff4;
+            min-height: 100vh; display: flex; justify-content: center; padding: 20px;
+        }
+        .app {
+            max-width: 800px; width: 100%; background: #24282f;
+            border-radius: 12px; padding: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4); align-self: flex-start;
+        }
+        h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 16px; color: #88c0d0; display: flex; align-items: center; gap: 10px; }
+        h1 small { font-size: 0.8rem; font-weight: 400; color: #9da5b0; }
+        .section {
+            background: #1e2228; border-radius: 8px; padding: 16px;
+            margin-bottom: 16px; border: 1px solid #2d3239;
+        }
+        .section-title { font-weight: 600; margin-bottom: 12px; color: #d8dee9; }
+
+        .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .form-row label { min-width: 60px; font-size: 0.9rem; color: #9da5b0; }
+        .form-row input {
+            flex: 1; min-width: 200px; padding: 8px 12px;
+            background: #2d3239; border: 1px solid #3d4551;
+            border-radius: 6px; color: #eceff4; font-size: 0.9rem;
+        }
+        .form-row input:focus { outline: none; border-color: #5e81ac; }
+
+        .btn {
+            padding: 8px 18px; border: none; border-radius: 6px;
+            font-weight: 500; font-size: 0.9rem; cursor: pointer;
+            transition: background 0.2s; color: #fff;
+        }
+        .btn-primary { background: #5e81ac; }
+        .btn-primary:hover { background: #6d91c0; }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-success { background: #a3be8c; color: #1e2228; }
+        .btn-success:hover { background: #b8d4a0; }
+        .btn-secondary { background: #3d4551; }
+        .btn-secondary:hover { background: #4d5664; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .status { margin-top: 8px; font-size: 0.9rem; min-height: 1.5em; color: #9da5b0; }
+        .status.error { color: #bf616a; }
+        .status.success { color: #a3be8c; }
+
+        /* 搜索框 */
+        .search-box {
+            display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+        }
+        .search-box input {
+            flex: 1; min-width: 150px; padding: 6px 12px;
+            background: #2d3239; border: 1px solid #3d4551;
+            border-radius: 6px; color: #eceff4; font-size: 0.9rem;
+        }
+        .search-box input:focus { outline: none; border-color: #5e81ac; }
+        .search-box .info {
+            font-size: 0.85rem; color: #9da5b0;
+            display: flex; align-items: center;
+        }
+
+        /* 列表控制 */
+        .list-controls {
+            display: flex; flex-wrap: wrap; gap: 10px;
+            margin-bottom: 12px; align-items: center;
+        }
+        .list-controls .info {
+            font-size: 0.85rem; color: #9da5b0; margin-right: auto;
+        }
+
+        .list-container {
+            max-height: 500px; overflow-y: auto;
+            border: 1px solid #2d3239; border-radius: 6px;
+            background: #1a1d22;
+        }
+        .list-container::-webkit-scrollbar { width: 6px; }
+        .list-container::-webkit-scrollbar-track { background: #1a1d22; }
+        .list-container::-webkit-scrollbar-thumb { background: #3d4551; border-radius: 4px; }
+
+        .list-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 12px; border-bottom: 1px solid #2d3239;
+            transition: background 0.15s;
+        }
+        .list-item:hover { background: #2a2f36; }
+        .list-item:last-child { border-bottom: none; }
+        .list-item input[type="checkbox"] {
+            width: 18px; height: 18px; cursor: pointer;
+            accent-color: #5e81ac; flex-shrink: 0;
+        }
+        .list-item .name {
+            flex: 1; font-size: 0.9rem;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .list-item .source-badge {
+            font-size: 0.65rem; padding: 2px 6px; border-radius: 10px;
+            background: #3d4551; color: #9da5b0; flex-shrink: 0;
+        }
+        .list-item .size {
+            font-size: 0.75rem; color: #9da5b0; flex-shrink: 0;
+        }
+
+        .empty-msg, .no-match {
+            padding: 30px 20px; text-align: center; color: #9da5b0;
+        }
+
+        /* 下载进度 */
+        .progress-wrapper {
+            margin-top: 12px; background: #1a1d22;
+            border-radius: 6px; padding: 12px; display: none;
+        }
+        .progress-wrapper.active { display: block; }
+        .progress-bar {
+            width: 100%; height: 6px; background: #2d3239;
+            border-radius: 4px; overflow: hidden;
+        }
+        .progress-bar .fill {
+            height: 100%; background: #5e81ac; width: 0%;
+            transition: width 0.3s;
+        }
+        .progress-text {
+            margin-top: 6px; font-size: 0.85rem; color: #9da5b0; text-align: center;
+        }
+
+        .hidden { display: none !important; }
+
+        /* 登录后隐藏登录区 */
+        .logged-in .login-section { display: none; }
+        .logged-in .music-section { display: block; }
+        .music-section { display: none; }
+    </style>
+</head>
+<body>
+<div class="app" id="app">
+    <h1>🎵 CCFOLIA 音乐下载器 <small>批量下载账号内所有音乐</small></h1>
+
+    <!-- ===== 登录区域 ===== -->
+    <div class="section login-section">
+        <div class="section-title">🔐 登录 CCFOLIA 账号</div>
+        <div class="form-row">
+            <label for="email">邮箱</label>
+            <input type="email" id="email" placeholder="your@email.com" autocomplete="email" />
+        </div>
+        <div class="form-row" style="margin-top:8px;">
+            <label for="password">密码</label>
+            <input type="password" id="password" placeholder="密码" autocomplete="current-password" />
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="loginBtn">登录并获取音乐</button>
+            <span class="status" id="loginStatus"></span>
+        </div>
+        <div style="margin-top:8px; font-size:0.75rem; color:#6a7380;">
+            ⚠️ 你的密码仅用于向 Firebase 认证服务器发送请求，不会被存储。
+        </div>
+    </div>
+
+    <!-- ===== 音乐列表区域 ===== -->
+    <div class="section music-section" id="musicSection">
+        <div class="section-title">📂 全部音乐</div>
+
+        <!-- 搜索框 -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 搜索音乐名称..." />
+            <span class="info" id="searchInfo">显示全部</span>
+        </div>
+
+        <!-- 控件行（只有一个） -->
+        <div class="list-controls">
+            <span class="info" id="musicInfo">加载中...</span>
+            <button class="btn btn-secondary" id="selectAllBtn">全选</button>
+            <button class="btn btn-secondary" id="deselectAllBtn">取消全选</button>
+            <button class="btn btn-success" id="downloadBtn">⬇️ 下载选中</button>
+        </div>
+
+        <!-- 列表 -->
+        <div class="list-container" id="musicList">
+            <div class="empty-msg">请先登录获取音乐列表</div>
+        </div>
+
+        <!-- 下载进度 -->
+        <div class="progress-wrapper" id="progressWrapper">
+            <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+            <div class="progress-text" id="progressText">准备下载...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        'use strict';
+
+        const FIREBASE_API_KEY = 'AIzaSyAMlcPs4ekVSBdzpRdEloqQ8lIgP9lEnRI';
+        const AUTH_URL = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`;
+
+        const DOM = {
+            email: document.getElementById('email'),
+            password: document.getElementById('password'),
+            loginBtn: document.getElementById('loginBtn'),
+            loginStatus: document.getElementById('loginStatus'),
+            musicSection: document.getElementById('musicSection'),
+            musicList: document.getElementById('musicList'),
+            musicInfo: document.getElementById('musicInfo'),
+            searchInput: document.getElementById('searchInput'),
+            searchInfo: document.getElementById('searchInfo'),
+            selectAllBtn: document.getElementById('selectAllBtn'),
+            deselectAllBtn: document.getElementById('deselectAllBtn'),
+            downloadBtn: document.getElementById('downloadBtn'),
+            progressWrapper: document.getElementById('progressWrapper'),
+            progressFill: document.getElementById('progressFill'),
+            progressText: document.getElementById('progressText'),
+        };
+
+        let accountToken = null, accountUserId = null;
+        let musicItems = [];
+        let filteredItems = [];
+        let isDownloading = false;
+
+        function setStatus(el, msg, type) {
+            el.textContent = msg;
+            el.className = 'status' + (type ? ' ' + type : '');
+        }
+        function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+        async function getFileSize(url) {
+            try {
+                const head = await fetch(url, { method: 'HEAD' });
+                const size = head.headers.get('content-length');
+                return size ? parseInt(size, 10) : null;
+            } catch { return null; }
+        }
+        function formatSize(bytes) {
+            if (!bytes) return '未知大小';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+
+        function getFileExtension(name, url) {
+            if (name && name.includes('.')) {
+                const parts = name.split('.');
+                let ext = parts[parts.length - 1].toLowerCase();
+                if (ext && ext.length <= 6 && !ext.includes('?')) return ext;
+            }
+            if (url) {
+                const cleanUrl = url.split('?')[0];
+                if (cleanUrl.includes('.')) {
+                    const parts = cleanUrl.split('.');
+                    let ext = parts[parts.length - 1].toLowerCase();
+                    if (ext && ext.length <= 6) return ext;
+                }
+            }
+            return 'mp3';
+        }
+
+        async function loginAndFetchMusic() {
+            const email = DOM.email.value.trim();
+            const password = DOM.password.value;
+            if (!email || !password) {
+                setStatus(DOM.loginStatus, '请输入邮箱和密码', 'error');
+                return;
+            }
+
+            DOM.loginBtn.disabled = true;
+            DOM.loginBtn.textContent = '登录中...';
+            setStatus(DOM.loginStatus, '正在认证...', '');
+
+            try {
+                const authRes = await fetch(AUTH_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, returnSecureToken: true }),
+                });
+                const authData = await authRes.json();
+
+                if (!authData.idToken) {
+                    const errMsg = authData.error?.message || '登录失败';
+                    const friendly = {
+                        EMAIL_NOT_FOUND: '邮箱不存在',
+                        INVALID_PASSWORD: '密码错误',
+                        INVALID_EMAIL: '邮箱格式无效',
+                        USER_DISABLED: '账号已被禁用',
+                        TOO_MANY_ATTEMPTS_TRY_LATER: '尝试次数过多，请稍后再试',
+                        INVALID_LOGIN_CREDENTIALS: '邮箱或密码错误',
+                    }[errMsg] || errMsg;
+                    setStatus(DOM.loginStatus, '❌ ' + friendly, 'error');
+                    DOM.loginBtn.disabled = false;
+                    DOM.loginBtn.textContent = '登录并获取音乐';
+                    return;
+                }
+
+                accountToken = authData.idToken;
+                accountUserId = authData.localId;
+
+                setStatus(DOM.loginStatus, '✅ 登录成功，正在获取音乐列表...', 'success');
+
+                let allDocs = [];
+                let pageToken = null;
+                const pageSize = 300;
+                let pageCount = 0;
+
+                do {
+                    let url =
+                        `https://firestore.googleapis.com/v1/projects/ccfolia-160aa/databases/(default)/documents/users/${accountUserId}/media?pageSize=${pageSize}`;
+                    if (pageToken) url += `&pageToken=${encodeURIComponent(pageToken)}`;
+
+                    const res = await fetch(url, {
+                        headers: { Authorization: `Bearer ${accountToken}` },
+                    });
+                    if (!res.ok) throw new Error(`Firestore 请求失败 (${res.status})`);
+                    const data = await res.json();
+                    if (data.documents && data.documents.length > 0) {
+                        allDocs = allDocs.concat(data.documents);
+                    }
+                    pageToken = data.nextPageToken || null;
+                    pageCount++;
+                    setStatus(DOM.loginStatus, `正在获取... 第 ${pageCount} 页，已获取 ${allDocs.length} 个文件`, 'success');
+                } while (pageToken);
+
+                musicItems = allDocs.map(doc => {
+                    const fields = doc.fields || {};
+                    const name = fields.name?.stringValue || '未命名';
+                    const url = fields.url?.stringValue || '';
+                    return {
+                        id: doc.name.split('/').pop(),
+                        name: name,
+                        url: url,
+                        selected: false,
+                        size: null,
+                    };
+                }).filter(item => item.url);
+
+                filteredItems = musicItems.slice();
+
+                renderMusicList();
+                fetchSizesAsync();
+
+                document.body.classList.add('logged-in');
+                DOM.musicSection.style.display = 'block';
+                setStatus(DOM.loginStatus, `✅ 成功加载 ${musicItems.length} 个音乐文件`, 'success');
+                DOM.loginBtn.textContent = '重新登录';
+
+            } catch (err) {
+                console.error(err);
+                setStatus(DOM.loginStatus, '❌ 错误: ' + err.message, 'error');
+            } finally {
+                DOM.loginBtn.disabled = false;
+                if (DOM.loginBtn.textContent === '登录中...') DOM.loginBtn.textContent = '登录并获取音乐';
+            }
+        }
+
+        function renderMusicList() {
+            const container = DOM.musicList;
+            if (musicItems.length === 0) {
+                container.innerHTML = '<div class="empty-msg">没有找到任何音乐文件</div>';
+                DOM.musicInfo.textContent = '共 0 个文件';
+                DOM.searchInfo.textContent = '显示全部';
+                return;
+            }
+
+            if (filteredItems.length === 0) {
+                container.innerHTML = '<div class="no-match">没有匹配的音乐</div>';
+                DOM.musicInfo.textContent = `共 ${musicItems.length} 个文件，筛选后 0 个`;
+                DOM.searchInfo.textContent = '无匹配';
+                return;
+            }
+
+            let html = '';
+            filteredItems.forEach((item) => {
+                const realIndex = musicItems.indexOf(item);
+                const sizeText = item.size ? formatSize(item.size) : '获取中...';
+                html += `
+                    <div class="list-item" data-index="${realIndex}">
+                        <input type="checkbox" ${item.selected ? 'checked' : ''} data-index="${realIndex}" />
+                        <span class="name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+                        <span class="source-badge">CCFOLIA</span>
+                        <span class="size">${sizeText}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+            container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    const idx = parseInt(e.target.dataset.index, 10);
+                    if (!isNaN(idx) && musicItems[idx]) {
+                        musicItems[idx].selected = e.target.checked;
+                    }
+                    updateInfo();
+                });
+            });
+
+            container.querySelectorAll('.list-item').forEach(row => {
+                row.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'INPUT') return;
+                    const cb = row.querySelector('input[type="checkbox"]');
+                    if (cb) {
+                        cb.checked = !cb.checked;
+                        cb.dispatchEvent(new Event('change'));
+                    }
+                });
+            });
+
+            updateInfo();
+            DOM.searchInfo.textContent = `显示 ${filteredItems.length} / ${musicItems.length} 个`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function updateInfo() {
+            const total = musicItems.length;
+            const selected = musicItems.filter(i => i.selected).length;
+            DOM.musicInfo.textContent = `共 ${total} 个文件，已选中 ${selected} 个`;
+        }
+
+        function filterMusic(keyword) {
+            const lower = keyword.toLowerCase().trim();
+            if (!lower) {
+                filteredItems = musicItems.slice();
+            } else {
+                filteredItems = musicItems.filter(item => item.name.toLowerCase().includes(lower));
+            }
+            renderMusicList();
+        }
+
+        async function fetchSizesAsync() {
+            const concurrency = 10;
+            for (let i = 0; i < musicItems.length; i += concurrency) {
+                const chunk = musicItems.slice(i, i + concurrency);
+                await Promise.all(chunk.map(async (item) => {
+                    if (!item.url) return;
+                    try {
+                        const size = await getFileSize(item.url);
+                        item.size = size;
+                    } catch {}
+                }));
+                renderMusicList();
+                await sleep(50);
+            }
+        }
+
+        async function downloadSelected() {
+            if (isDownloading) return;
+            const selected = filteredItems.filter(i => i.selected && i.url);
+            if (selected.length === 0) {
+                alert('请先勾选要下载的音乐（当前筛选结果中）');
+                return;
+            }
+
+            if (!confirm(`即将下载 ${selected.length} 个音乐文件，是否继续？`)) return;
+
+            isDownloading = true;
+            DOM.downloadBtn.disabled = true;
+            DOM.progressWrapper.classList.add('active');
+            DOM.progressFill.style.width = '0%';
+            DOM.progressText.textContent = '准备下载...';
+
+            let completed = 0;
+            const total = selected.length;
+
+            for (const item of selected) {
+                try {
+                    DOM.progressText.textContent = `正在下载: ${item.name} (${completed + 1}/${total})`;
+                    await downloadFile(item.url, item.name);
+                } catch (err) {
+                    console.error('下载失败:', item.name, err);
+                    DOM.progressText.textContent = `❌ ${item.name} 下载失败: ${err.message}`;
+                }
+                completed++;
+                DOM.progressFill.style.width = `${(completed / total) * 100}%`;
+                DOM.progressText.textContent = `已完成 ${completed}/${total}`;
+                await sleep(200);
+            }
+
+            DOM.progressText.textContent = `✅ 全部下载完成！成功 ${completed} 个`;
+            DOM.downloadBtn.disabled = false;
+            isDownloading = false;
+        }
+
+        function downloadFile(url, name) {
+            return new Promise((resolve, reject) => {
+                fetch(url)
+                    .then(res => {
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        return res.blob();
+                    })
+                    .then(blob => {
+                        const blobUrl = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = blobUrl;
+                        const ext = getFileExtension(name, url);
+                        a.download = name + '.' + ext;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                        resolve();
+                    })
+                    .catch(err => reject(err));
+            });
+        }
+
+        // 事件绑定
+        DOM.loginBtn.addEventListener('click', loginAndFetchMusic);
+        DOM.password.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); DOM.loginBtn.click(); }
+        });
+        DOM.searchInput.addEventListener('input', (e) => filterMusic(e.target.value));
+        DOM.selectAllBtn.addEventListener('click', () => {
+            filteredItems.forEach(item => item.selected = true);
+            renderMusicList();
+        });
+        DOM.deselectAllBtn.addEventListener('click', () => {
+            filteredItems.forEach(item => item.selected = false);
+            renderMusicList();
+        });
+        DOM.downloadBtn.addEventListener('click', downloadSelected);
+
+        setStatus(DOM.loginStatus, '请输入账号密码登录', '');
+        console.log('CCFOLIA 音乐下载器已启动');
+    })();
+</script>
+</body>
+</html>

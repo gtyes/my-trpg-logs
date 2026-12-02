@@ -3702,7 +3702,7 @@
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
       "ttsHash": "d5d96aae7d9cfa163a92c43b10342c28af20cf7a882072a8ab455ff3d32cd3fd",
-      "ttsAudioUrl": "",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/d5/d5d96aae7d9cfa163a92c43b10342c28af20cf7a882072a8ab455ff3d32cd3fd.mp3",
       "ttsVoiceName": "cmn-CN-Standard-A",
       "ttsCharCount": 26
     },
@@ -44223,7 +44223,7 @@
       "messageId": 149,
       "position": 111,
       "messageIndex": 111,
-      "url": "inside someone else.s house.mp3"
+      "url": "audio/inside someone else.s house.mp3"
     },
     {
       "id": "bgm-event-1796191955577",
@@ -44252,6 +44252,83 @@
       "position": 375,
       "messageIndex": 375,
       "url": "audio/time will tell.m4a"
+    },
+    {
+      "id": "bgm-event-1796195318042",
+      "messageId": 665,
+      "position": 411,
+      "messageIndex": 411,
+      "url": "清醒梦.m4a"
+    },
+    {
+      "id": "bgm-event-1796195334205",
+      "messageId": 697,
+      "position": 439,
+      "messageIndex": 439,
+      "url": "audio/time will tell.m4a"
+    },
+    {
+      "id": "bgm-event-1796195607343",
+      "messageId": 816,
+      "position": 525,
+      "messageIndex": 525,
+      "url": "audio/inside someone else.s house.mp3"
+    },
+    {
+      "id": "bgm-event-1796195642111",
+      "messageId": 832,
+      "position": 541,
+      "messageIndex": 541,
+      "url": "audio/time will tell.m4a"
+    },
+    {
+      "id": "bgm-event-1796194922288",
+      "messageId": 885,
+      "position": 585,
+      "messageIndex": 585,
+      "url": "audio/Hi.mp3"
+    },
+    {
+      "id": "bgm-event-1796195138746",
+      "messageId": 915,
+      "position": 610,
+      "messageIndex": 610,
+      "url": "audio/time will tell.m4a"
+    },
+    {
+      "id": "bgm-event-1796195666766",
+      "messageId": 964,
+      "position": 641,
+      "messageIndex": 641,
+      "url": "audio/inside someone else.s house.mp3"
+    },
+    {
+      "id": "bgm-event-1796195780941",
+      "messageId": 1028,
+      "position": 684,
+      "messageIndex": 684,
+      "url": "audio/time will tell.m4a"
+    },
+    {
+      "id": "bgm-event-1796195821529",
+      "messageId": 1131,
+      "position": 743,
+      "messageIndex": 743,
+      "url": "audio/2 0 0 7 . 1 1 . 1 0.m4a"
+    },
+    {
+      "id": "bgm-event-1796195855621",
+      "messageId": 1141,
+      "position": 753,
+      "messageIndex": 753,
+      "url": "audio/Chirp.mp3"
+    },
+    {
+      "id": "bgm-event-1796195722170",
+      "messageId": 1156,
+      "position": 765,
+      "messageIndex": 765,
+      "url": "audio/Are You Lost.mp3"
     }
   ],
   "sfxEvents": [],
@@ -44562,6 +44639,13 @@
       "messageId": 1616,
       "position": 1118,
       "messageIndex": 1118,
+      "url": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/e3306b8185e5ab4ee95059cfc1bec9d89ef3dab6b44fda03d9807e714fe3c8ae?t=1758825685798"
+    },
+    {
+      "id": "bg-event-1796195534769",
+      "messageId": 1621,
+      "position": 1123,
+      "messageIndex": 1123,
       "url": "https://storage.ccfolia-cdn.net/users/lWJ5sP1WgvUG5imUb88oC49iJP13/files/52e63f81b44b52d3e39b2e3dfdbbc66883163be35e6bba34059971993d1748a1"
     },
     {
@@ -44981,7 +45065,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-12-02T06:20:22.482Z",
+    "exportedAt": "2026-12-02T07:19:08.464Z",
     "totalMessages": 1418,
     "version": "8.0",
     "features": [
