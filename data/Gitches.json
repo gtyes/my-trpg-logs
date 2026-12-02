@@ -43628,7 +43628,7 @@
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
       "ttsHash": "020f9bc78be13d03e6f6e09f69c6d4ddb761cf22a3452ed91a75069bd5a48dbd",
-      "ttsAudioUrl": "",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/02/020f9bc78be13d03e6f6e09f69c6d4ddb761cf22a3452ed91a75069bd5a48dbd.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Zephyr",
       "ttsCharCount": 25
     },
@@ -43657,7 +43657,7 @@
       "bubbleImageOpacity": 1,
       "messageImage": null,
       "ttsHash": "625350c44bf81d7c7fc36ae85d1e0c64f53f0a0be0db1901059c24482d46494f",
-      "ttsAudioUrl": "",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/62/625350c44bf81d7c7fc36ae85d1e0c64f53f0a0be0db1901059c24482d46494f.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Iapetus",
       "ttsCharCount": 20
     },
@@ -43781,7 +43781,7 @@
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
       "ttsHash": "589b4a1b166ee2ba52e7e31f68e40d5356d971aa5b7ad39318c3d045887110c9",
-      "ttsAudioUrl": "",
+      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/58/589b4a1b166ee2ba52e7e31f68e40d5356d971aa5b7ad39318c3d045887110c9.mp3",
       "ttsVoiceName": "cmn-CN-Chirp3-HD-Zephyr",
       "ttsCharCount": 71
     }
@@ -45247,7 +45247,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-12-02T09:04:45.255Z",
+    "exportedAt": "2026-12-02T09:05:20.899Z",
     "totalMessages": 1419,
     "version": "8.0",
     "features": [
