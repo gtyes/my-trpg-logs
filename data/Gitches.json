@@ -3678,7 +3678,7 @@
     {
       "id": 161,
       "time": 1757752163984,
-      "name": "亚当森·考克斯，特工汉斯",
+      "name": "掌局者",
       "text": "他干枯而瘦弱的形象让你有种很长时间没有见过他的错觉。",
       "color": "#888888",
       "channel": "main",
@@ -3701,9 +3701,9 @@
       "bubbleImageSize": "cover",
       "bubbleImageOpacity": 1,
       "ttsDisabled": false,
-      "ttsHash": "65dbf259fa6960a14738207f6d81f8f8aa66612d04bab7a7ca04b35c140b25a4",
-      "ttsAudioUrl": "https://pub-f6af11ad7b604bbf9450247911014ab7.r2.dev/audio/65/65dbf259fa6960a14738207f6d81f8f8aa66612d04bab7a7ca04b35c140b25a4.mp3",
-      "ttsVoiceName": "cmn-CN-Chirp3-HD-Algieba",
+      "ttsHash": "d5d96aae7d9cfa163a92c43b10342c28af20cf7a882072a8ab455ff3d32cd3fd",
+      "ttsAudioUrl": "",
+      "ttsVoiceName": "cmn-CN-Standard-A",
       "ttsCharCount": 26
     },
     {
@@ -44163,6 +44163,42 @@
         "pitch": 0,
         "volumeGainDb": 1,
         "pitchSupported": true
+      },
+      "z": {
+        "enabled": false,
+        "voiceName": "",
+        "languageCode": "cmn-CN",
+        "speakingRate": 1,
+        "pitch": 0,
+        "volumeGainDb": 1,
+        "pitchSupported": true
+      },
+      "zh": {
+        "enabled": false,
+        "voiceName": "",
+        "languageCode": "cmn-CN",
+        "speakingRate": 1,
+        "pitch": 0,
+        "volumeGainDb": 1,
+        "pitchSupported": true
+      },
+      "zha": {
+        "enabled": false,
+        "voiceName": "",
+        "languageCode": "cmn-CN",
+        "speakingRate": 1,
+        "pitch": 0,
+        "volumeGainDb": 1,
+        "pitchSupported": true
+      },
+      "zhan": {
+        "enabled": false,
+        "voiceName": "",
+        "languageCode": "cmn-CN",
+        "speakingRate": 1,
+        "pitch": 0,
+        "volumeGainDb": 1,
+        "pitchSupported": true
       }
     }
   },
@@ -44174,6 +44210,48 @@
       "position": 1,
       "messageIndex": 1,
       "url": "audio/In Between Breaths.m4a"
+    },
+    {
+      "id": "bgm-event-1796191359055",
+      "messageId": 25,
+      "position": 21,
+      "messageIndex": 21,
+      "url": "audio/time will tell.m4a"
+    },
+    {
+      "id": "bgm-event-1796191519886",
+      "messageId": 149,
+      "position": 111,
+      "messageIndex": 111,
+      "url": "inside someone else.s house.mp3"
+    },
+    {
+      "id": "bgm-event-1796191955577",
+      "messageId": 221,
+      "position": 149,
+      "messageIndex": 149,
+      "url": "audio/Chirp.mp3"
+    },
+    {
+      "id": "bgm-event-1796192055552",
+      "messageId": 227,
+      "position": 154,
+      "messageIndex": 154,
+      "url": "audio/time will tell.m4a"
+    },
+    {
+      "id": "bgm-event-1796192193513",
+      "messageId": 396,
+      "position": 249,
+      "messageIndex": 249,
+      "url": "audio/2 0 0 7 . 1 1 . 1 0.m4a"
+    },
+    {
+      "id": "bgm-event-1796192241024",
+      "messageId": 582,
+      "position": 375,
+      "messageIndex": 375,
+      "url": "audio/time will tell.m4a"
     }
   ],
   "sfxEvents": [],
@@ -44903,7 +44981,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-12-02T06:00:03.129Z",
+    "exportedAt": "2026-12-02T06:20:22.482Z",
     "totalMessages": 1418,
     "version": "8.0",
     "features": [
