@@ -9894,20 +9894,13 @@ autoImportCharacterColors() {
                     alert('请选择角色');
                     return;
                 }
-                if (!this.characterAvatarEdit.newAvatarUrl) {
-                    alert('请输入新的头像图片URL');
-                    return;
-                }
-                if (!this.characterAvatarEdit.oldAvatarUrl) {
-                    alert('请选择要替换的头像差分（或选择"全部头像"）');
-                    return;
-                }
-
-                // 简单 URL 验证
-                if (!this.characterAvatarEdit.newAvatarUrl.startsWith('http://') &&
-                    !this.characterAvatarEdit.newAvatarUrl.startsWith('https://')) {
-                    if (!confirm('图片链接不是标准的http/https格式，是否继续使用？')) {
-                        return;
+                // 如果填了新头像 URL，做简单格式验证；留空则表示清空头像
+                if (this.characterAvatarEdit.newAvatarUrl) {
+                    if (!this.characterAvatarEdit.newAvatarUrl.startsWith('http://') &&
+                        !this.characterAvatarEdit.newAvatarUrl.startsWith('https://')) {
+                        if (!confirm('图片链接不是标准的http/https格式，是否继续使用？')) {
+                            return;
+                        }
                     }
                 }
 
