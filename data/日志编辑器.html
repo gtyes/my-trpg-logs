@@ -425,7 +425,7 @@
                 gap: 8px;
                 flex-wrap: wrap;
             }
-
+            .tts-role-settings .tts-engine-label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #666; }
             .tts-role-title {
                 margin-bottom: 8px;
             }
@@ -3593,7 +3593,18 @@
                                             </button>
                                         </div>
                                         <div class="tts-role-settings">
-                                            <select v-model="ttsConfig.roles[character].voiceName"
+                                            <!-- 引擎切换 -->
+                                            <label class="tts-engine-label">
+                                                引擎
+                                                <select v-model="ttsConfig.roles[character].engine"
+                                                    @change="handleTtsEngineChange(character)">
+                                                    <option value="google">Google TTS</option>
+                                                    <option value="fish">🐟 Fish Audio</option>
+                                                </select>
+                                            </label>
+                                            <!-- Google 音色下拉 -->
+                                            <select v-if="ttsConfig.roles[character].engine === 'google'"
+                                                v-model="ttsConfig.roles[character].voiceName"
                                                 @change="handleTtsVoiceChange(character)"
                                                 :disabled="!ttsVoiceList.length"
                                                 :aria-label="character + '语音音色'">
@@ -3602,7 +3613,26 @@
                                                     {{ voice.name }} · {{ voice.languageCodes[0] }}{{ ttsVoiceRoleUsage[voice.name] ? ' · 已选：' + ttsVoiceRoleUsage[voice.name].join('、') : '' }}
                                                 </option>
                                             </select>
-                                            <input type="text" v-model="ttsConfig.roles[character].languageCode"
+                                            <!-- Fish 音色下拉 -->
+                                            <select v-if="ttsConfig.roles[character].engine === 'fish'"
+                                                v-model="ttsConfig.roles[character].referenceId"
+                                                @change="handleTtsVoiceChange(character)"
+                                                :disabled="!fishVoiceList.length"
+                                                :aria-label="character + 'Fish 音色'">
+                                                <option value="">选择 Fish 音色</option>
+                                                <option v-for="voice in fishVoiceList" :key="voice._id" :value="voice._id">
+                                                    {{ voice.title }}{{ voice.tags && voice.tags.includes('female') ? ' ♀' : voice.tags && voice.tags.includes('male') ? ' ♂' : '' }}
+                                                </option>
+                                            </select>
+                                            <!-- Fish 手动 ID（最高优先级） -->
+                                            <input v-if="ttsConfig.roles[character].engine === 'fish'"
+                                                type="text" v-model="ttsConfig.roles[character].fishManualVoiceId"
+                                                @change="handleTtsVoiceChange(character)"
+                                                :aria-label="character + 'Fish 手动音色 ID'"
+                                                placeholder="或手动粘贴 reference_id（24位hex）">
+                                            <!-- Google 语言代码 -->
+                                            <input v-if="ttsConfig.roles[character].engine === 'google'"
+                                                type="text" v-model="ttsConfig.roles[character].languageCode"
                                                 @change="invalidateRoleTtsAudio(character)"
                                                 :aria-label="character + '语言代码'" placeholder="cmn-CN">
                                         </div>
@@ -3653,8 +3683,19 @@
                             <input type="password" v-model="googleTtsApiKey" autocomplete="off"
                                 placeholder="Google TTS API Key" @change="saveGoogleTtsApiKey">
                         </label>
+                        <label class="tts-field">
+                            🐟 Fish Audio API Key（可选，永久免费）
+                            <input type="password" v-model="fishAudioApiKey" autocomplete="off"
+                                placeholder="sk-fish-xxxxxxxxxxxx" @change="saveFishAudioApiKey">
+                        </label>
                         <div class="tts-runner-actions">
                             <button type="button" class="secondary" @click="saveGoogleTtsApiKey">保存 Google Key</button>
+                            <button type="button" class="secondary" @click="saveFishAudioApiKey">保存 Fish Key</button>
+                            <button type="button" class="secondary" @click="fetchFishVoiceList"
+                                :disabled="fishVoiceLoading">
+                                {{ fishVoiceLoading ? '获取中…' : '获取 Fish 音色' }}
+                            </button>
+                            <span class="tts-small">Fish 音色 {{ fishVoiceList.length }} 个</span>
                             <button type="button" class="secondary" @click="fetchTtsVoiceList"
                                 :disabled="ttsVoiceLoading">
                                 {{ ttsVoiceLoading ? '获取中…' : '获取语音列表' }}
@@ -4560,6 +4601,9 @@
                     roles: {}
                 },
                 googleTtsApiKey: '',
+                fishAudioApiKey: '',
+                fishVoiceList: [],
+                fishVoiceLoading: false,
                 ttsR2Config: {
                     accountId: '',
                     accessKeyId: '',
@@ -4840,6 +4884,7 @@
             this.loadCharacterRules();
             this.loadGlobalChannelSettings();
             this.loadTtsLocalSettings();
+            this.loadFishAudioSettings();
             this.loadTtsManifestDirectoryHandle();
             this.syncTtsRoleConfigurations();
             // 加载网站设置
@@ -6204,12 +6249,15 @@
             createDefaultTtsRoleConfig() {
                 return {
                     enabled: false,
-                    voiceName: '',
-                    languageCode: 'cmn-CN',
-                    speakingRate: 1,
-                    pitch: 0,
-                    volumeGainDb: 1.0,
-                    pitchSupported: true
+                    engine: 'google',          // 'google' | 'fish'
+                    voiceName: '',             // Google: voice name; Fish: 显示名（仅展示用）
+                    referenceId: '',           // Fish 音色 reference_id（Mongo ObjectId）
+                    fishManualVoiceId: '',     // Fish 手动粘贴 ID（最高优先级）
+                    languageCode: 'cmn-CN',    // Google 专用
+                    speakingRate: 1,           // 通用
+                    pitch: 0,                  // Google 专用
+                    volumeGainDb: 1.0,         // Google 专用
+                    pitchSupported: true       // Google 专用
                 };
             },
 
@@ -6232,9 +6280,13 @@
                         const number = Number(input);
                         return Number.isFinite(number) ? number : fallback;
                     };
+                    const engine = role.engine === 'fish' ? 'fish' : 'google';
                     roles[name] = {
                         enabled: role.enabled === true,
+                        engine,
                         voiceName,
+                        referenceId: typeof role.referenceId === 'string' ? role.referenceId : '',
+                        fishManualVoiceId: typeof role.fishManualVoiceId === 'string' ? role.fishManualVoiceId : '',
                         languageCode: typeof role.languageCode === 'string' ? role.languageCode : defaults.languageCode,
                         speakingRate: Math.min(2, Math.max(0.5, numberOrDefault(role.speakingRate, defaults.speakingRate))),
                         pitch: Math.min(20, Math.max(-20, numberOrDefault(role.pitch, defaults.pitch))),
@@ -6556,6 +6608,69 @@
                 }
             },
 
+            saveFishAudioApiKey() {
+                try {
+                    if (this.fishAudioApiKey.trim()) {
+                        localStorage.setItem('trpg-fish-api-key', this.fishAudioApiKey.trim());
+                        this.fishAudioApiKey = this.fishAudioApiKey.trim();
+                        this.ttsStatus = 'Fish API Key 已保存。';
+                    } else {
+                        localStorage.removeItem('trpg-fish-api-key');
+                        this.ttsStatus = 'Fish API Key 已清除。';
+                    }
+                } catch (e) { this.ttsStatus = '保存 Fish Key 失败：' + e.message; }
+            },
+
+            loadFishAudioSettings() {
+                try { this.fishAudioApiKey = localStorage.getItem('trpg-fish-api-key') || ''; } catch (e) {}
+                if (this.fishAudioApiKey) this.fetchFishVoiceList();
+            },
+
+            async fetchFishVoiceList() {
+                if (!this.fishAudioApiKey) {
+                    this.ttsStatus = '请先保存 Fish Audio API Key。';
+                    return;
+                }
+                try {
+                    const cache = JSON.parse(localStorage.getItem('trpg-fish-voice-cache') || 'null');
+                    if (cache && cache.version === 1 && Array.isArray(cache.voices) && cache.voices.length > 0
+                        && Date.now() - cache.fetchedAt < 30 * 24 * 60 * 60 * 1000) {
+                        this.fishVoiceList = cache.voices;
+                        this.ttsStatus = `已从缓存读取 Fish ${cache.voices.length} 个音色。`;
+                        return;
+                    }
+                } catch (e) {}
+
+                this.fishVoiceLoading = true;
+                this.ttsStatus = '正在拉取 Fish Audio 音色列表…';
+                try {
+                    const headers = { 'Authorization': 'Bearer ' + this.fishAudioApiKey };
+                    const [r1, r2] = await Promise.all([
+                        fetch('https://api.fish.audio/model/recommended-voices?language=zh', { headers }),
+                        fetch('https://api.fish.audio/model/default-voices?language=zh', { headers })
+                    ]);
+                    if (!r1.ok || !r2.ok) throw new Error('HTTP ' + Math.max(r1.status, r2.status) + '（浏览器可能被 CORS 阻止，需本地服务代理）');
+
+                    const all = [].concat(
+                        ((await r1.json()).items || []),
+                        ((await r2.json()).items || [])
+                    );
+                    const seen = new Set();
+                    this.fishVoiceList = all.filter(v => {
+                        if (!v._id || seen.has(v._id)) return false;
+                        seen.add(v._id);
+                        return true;
+                    });
+                    localStorage.setItem('trpg-fish-voice-cache', JSON.stringify({
+                        version: 1, fetchedAt: Date.now(), voices: this.fishVoiceList
+                    }));
+                    this.ttsStatus = `已获取 Fish ${this.fishVoiceList.length} 个音色。`;
+                } catch (error) {
+                    console.error('Fish 音色列表失败:', error);
+                    this.ttsStatus = 'Fish 列表失败：' + error.message;
+                } finally { this.fishVoiceLoading = false; }
+            },
+
             getTtsVoiceLanguageCode(voiceName) {
                 const voice = this.ttsVoiceList.find(item => item.name === voiceName);
                 if (!voice || !Array.isArray(voice.languageCodes)) return;
@@ -6575,6 +6690,15 @@
                 const role = this.ttsConfig.roles[roleName];
                 role.pitchSupported = this.isTtsPitchSupported(role.voiceName);
                 if (!role.pitchSupported) role.pitch = 0;
+                this.invalidateRoleTtsAudio(roleName);
+            },
+
+            handleTtsEngineChange(roleName) {
+                const role = this.ttsConfig.roles[roleName];
+                if (!role) return;
+                role.voiceName = '';
+                role.referenceId = '';
+                role.fishManualVoiceId = '';
                 this.invalidateRoleTtsAudio(roleName);
             },
 
@@ -6666,9 +6790,18 @@
 
             async previewTtsVoice(roleName) {
                 const role = this.ttsConfig.roles[roleName];
-                if (!role || !role.voiceName || !this.googleTtsApiKey) {
-                    this.ttsStatus = '试听前请保存 API Key 并选择音色。';
-                    return;
+                if (!role) { this.ttsStatus = '角色语音配置不存在。'; return; }
+                if (role.engine === 'fish') {
+                    const fishRef = role.fishManualVoiceId || role.referenceId;
+                    if (!fishRef || !this.fishAudioApiKey) {
+                        this.ttsStatus = 'Fish 试听前请保存 Fish API Key 并选择/粘贴音色 ID。';
+                        return;
+                    }
+                } else {
+                    if (!role.voiceName || !this.googleTtsApiKey) {
+                        this.ttsStatus = '试听前请保存 Google API Key 并选择音色。';
+                        return;
+                    }
                 }
 
                 const text = '你好，这是一段语音试听。';
@@ -6681,62 +6814,84 @@
 
                 this.ttsStatus = `正在试听 ${roleName} 的语音…`;
                 try {
-                    const synthesize = includePitch => {
-                        const audioConfig = {
-                            audioEncoding: 'MP3',
-                            speakingRate: role.speakingRate,
-                            volumeGainDb: role.volumeGainDb
-                        };
-                        if (includePitch) audioConfig.pitch = role.pitch;
-                        return fetch(
-                            `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(this.googleTtsApiKey)}`,
-                            {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                    input: { text },
-                                    voice: { languageCode: role.languageCode, name: role.voiceName },
-                                    audioConfig
-                                })
-                            }
-                        );
-                    };
-
+                    let audioBlob = null;
                     let pitchWasUnsupported = false;
-                    let response = await synthesize(role.pitchSupported !== false);
-                    let result = await response.json();
-                    const apiError = result.error && result.error.message ? result.error.message : '';
-                    if (!response.ok && role.pitchSupported !== false
-                        && /does not support pitch parameters|pitch parameters?.*not supported/i.test(apiError)) {
-                        role.pitchSupported = false;
-                        role.pitch = 0;
-                        this.invalidateRoleTtsAudio(roleName);
-                        pitchWasUnsupported = true;
-                        response = await synthesize(false);
-                        result = await response.json();
-                    }
-                    if (!response.ok || !result.audioContent) {
-                        throw new Error(result.error && result.error.message
-                            ? result.error.message
-                            : `Google API 返回 HTTP ${response.status}`);
+
+                    if (role.engine === 'fish') {
+                        // Fish Audio：手动 ID 优先，其次下拉 referenceId
+                        const fishRef = role.fishManualVoiceId || role.referenceId;
+                        const resp = await fetch('https://api.fish.audio/v1/tts', {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': 'Bearer ' + this.fishAudioApiKey,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                text,
+                                reference_id: fishRef,
+                                format: 'mp3',
+                                speed_factor: role.speakingRate,
+                                model: 's3-pro-free'
+                            })
+                        });
+                        if (!resp.ok) {
+                            const err = await resp.text();
+                            throw new Error('Fish HTTP ' + resp.status + ': ' + err.slice(0, 200));
+                        }
+                        audioBlob = await resp.blob();
+                    } else {
+                        // Google TTS
+                        const synthesize = includePitch => {
+                            const audioConfig = {
+                                audioEncoding: 'MP3',
+                                speakingRate: role.speakingRate,
+                                volumeGainDb: role.volumeGainDb
+                            };
+                            if (includePitch) audioConfig.pitch = role.pitch;
+                            return fetch(
+                                `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(this.googleTtsApiKey)}`,
+                                {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({
+                                        input: { text },
+                                        voice: { languageCode: role.languageCode, name: role.voiceName },
+                                        audioConfig
+                                    })
+                                }
+                            );
+                        };
+                        let response = await synthesize(role.pitchSupported !== false);
+                        let result = await response.json();
+                        const apiError = result.error && result.error.message ? result.error.message : '';
+                        if (!response.ok && role.pitchSupported !== false
+                            && /does not support pitch parameters|pitch parameters?.*not supported/i.test(apiError)) {
+                            role.pitchSupported = false;
+                            role.pitch = 0;
+                            this.invalidateRoleTtsAudio(roleName);
+                            pitchWasUnsupported = true;
+                            response = await synthesize(false);
+                            result = await response.json();
+                        }
+                        if (!response.ok || !result.audioContent) {
+                            throw new Error(result.error && result.error.message || `Google HTTP ${response.status}`);
+                        }
+                        const month = new Date().toISOString().slice(0, 7);
+                        const prior = this.ttsPreviewUsage.month === month ? (Number(this.ttsPreviewUsage.characters) || 0) : 0;
+                        this.ttsPreviewUsage = { month, characters: prior + characters };
+                        localStorage.setItem('trpg-google-tts-preview-usage', JSON.stringify(this.ttsPreviewUsage));
+                        audioBlob = new Blob([Uint8Array.from(atob(result.audioContent), c => c.charCodeAt(0))], { type: 'audio/mpeg' });
                     }
 
-                    const month = new Date().toISOString().slice(0, 7);
-                    const priorCharacters = this.ttsPreviewUsage.month === month
-                        ? Number(this.ttsPreviewUsage.characters) || 0
-                        : 0;
-                    this.ttsPreviewUsage = { month, characters: priorCharacters + characters };
-                    localStorage.setItem('trpg-google-tts-preview-usage', JSON.stringify(this.ttsPreviewUsage));
-
-                    const audio = new Audio(`data:audio/mpeg;base64,${result.audioContent}`);
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    const audio = new Audio(audioUrl);
                     try {
                         await audio.play();
-                        this.ttsStatus = pitchWasUnsupported
-                            ? `试听成功。该音色不支持音调，已自动关闭音调调节；本次试听已计入月度用量。`
-                            : `试听完成；本月试听已计入 ${this.ttsPreviewUsage.characters.toLocaleString()} 个字符。`;
+                        this.ttsStatus = role.engine === 'fish' ? 'Fish Audio 试听成功。'
+                            : (pitchWasUnsupported ? '试听成功（音调已自动关闭）' : '试听完成。');
                     } catch (playError) {
-                        this.ttsStatus = `试听音频已生成，但浏览器无法播放：${playError.message}`;
-                    }
+                        this.ttsStatus = `试听已生成但播放失败：${playError.message}`;
+                    } finally { setTimeout(() => URL.revokeObjectURL(audioUrl), 3000); }
                 } catch (error) {
                     console.error('Google TTS 试听失败:', error);
                     this.ttsStatus = `试听失败：${error.message}`;
@@ -7021,13 +7176,18 @@
                         const channel = this.getTtsMessageChannel(message);
                         if (!this.ttsConfig.includeChat && this.isNonMainChannel(channel)) continue;
 
+                        const engine = role.engine === 'fish' ? 'fish' : 'google';
                         const voice = {
+                            engine,
                             voiceName,
+                            referenceId: engine === 'fish' ? (role.fishManualVoiceId || role.referenceId || '') : '',
                             languageCode,
                             speakingRate: Number(role.speakingRate),
                             pitch: Number(role.pitch),
-                            pitchSupported: this.isTtsPitchSupported(voiceName)
-                                && (Boolean(messageVoiceName) || role.pitchSupported !== false),
+                            pitchSupported: engine === 'fish' ? false : (
+                                this.isTtsPitchSupported(voiceName)
+                                && (Boolean(messageVoiceName) || role.pitchSupported !== false)
+                            ),
                             volumeGainDb: Number(role.volumeGainDb)
                         };
                         const regenerationId = typeof message.ttsRegenerationId === 'string'
