@@ -20,6 +20,7 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 import generate
+import cleanup_orphaned_audio
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
@@ -151,7 +152,8 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
         if not self.is_expected_host() or not self.is_expected_origin():
             self.send_json(403, {"error": "请求必须来自本机日志编辑器页面。"})
             return
-        if urlsplit(self.path).path != "/api/tts/generate":
+        path = urlsplit(self.path).path
+        if path not in ("/api/tts/generate", "/api/tts/cleanup"):
             self.send_json(404, {"error": "未知的本地 API 路径。"})
             return
         if self.headers.get_content_type() != "application/json":
@@ -173,6 +175,10 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
             return
         if not isinstance(payload, dict):
             self.send_json(400, {"error": "请求内容必须是 JSON 对象。"})
+            return
+
+        if path == "/api/tts/cleanup":
+            self._handle_cleanup(payload)
             return
 
         credentials = {
@@ -269,6 +275,46 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
             daemon=True,
         ).start()
         self.send_json(202, job_to_payload(job))
+
+    def _handle_cleanup(self, payload: dict) -> None:
+        credentials = {
+            "R2_ACCOUNT_ID": payload.get("r2AccountId", ""),
+            "R2_ACCESS_KEY_ID": payload.get("r2AccessKeyId", ""),
+            "R2_SECRET_ACCESS_KEY": payload.get("r2SecretAccessKey", ""),
+            "R2_BUCKET_NAME": payload.get("r2BucketName", ""),
+            "R2_ENDPOINT_URL": payload.get("r2EndpointUrl", ""),
+            "R2_PUBLIC_BASE_URL": payload.get("r2PublicBaseUrl", ""),
+        }
+        credentials = {k: (v.strip() if isinstance(v, str) else "") for k, v in credentials.items()}
+        missing = [k for k, v in credentials.items() if not v]
+        if missing:
+            self.send_json(400, {"error": f"缺少 R2 凭证：{', '.join(missing)}"})
+            return
+        min_age = int(payload.get("minAgeDays", 30) or 30)
+        do_delete = bool(payload.get("doDelete", False))
+        if do_delete and not bool(payload.get("confirmed", False)):
+            self.send_json(400, {"error": "删除操作需要二次确认。"})
+            return
+        env = os.environ.copy()
+        env.update(credentials)
+        env["PYTHONIOENCODING"] = "utf-8"
+        cleanup_script = Path(__file__).with_name("cleanup_orphaned_audio.py")
+        args = [sys.executable, "-u", str(cleanup_script), "--min-age-days", str(min_age)]
+        if do_delete:
+            args.append("--delete")
+        try:
+            process = subprocess.run(
+                args, cwd=REPOSITORY_ROOT, env=env,
+                capture_output=True, text=True, timeout=300,
+            )
+        except subprocess.TimeoutExpired:
+            self.send_json(504, {"error": "清理脚本执行超时。"})
+            return
+        self.send_json(200, {
+            "exitCode": process.returncode,
+            "stdout": process.stdout,
+            "stderr": process.stderr,
+        })
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)

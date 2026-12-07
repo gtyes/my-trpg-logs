@@ -734,6 +734,11 @@ def run(args: argparse.Namespace) -> int:
         if upload_enabled:
             upload_audio(s3_client, bucket, object_key, audio_path)
             audio_url = f"{public_base_url}/{object_key}"
+            # 上传成功后删除本地文件，节省磁盘空间
+            try:
+                audio_path.unlink()
+            except OSError:
+                pass
         else:
             audio_url = object_key
 

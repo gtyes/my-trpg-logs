@@ -3758,6 +3758,18 @@
                                 title="首次选择 .tts-output 文件夹，之后直接导入其中的 manifest.json">
                                 导入语音清单
                             </button>
+                            <button type="button" class="warning" @click="runCleanupOrphans(false)"
+                                :disabled="cleanupRunning">
+                                {{ cleanupRunning ? '扫描中…' : '预览孤儿音频' }}
+                            </button>
+                            <button v-if="cleanupOrphanCount > 0" type="button" class="danger"
+                                @click="confirmDeleteOrphans" :disabled="cleanupRunning">
+                                删除 {{ cleanupOrphanCount }} 个孤儿
+                            </button>
+                        </div>
+                        <div v-if="cleanupResult" class="tts-summary">
+                            <strong>清理结果</strong>
+                            <div style="white-space:pre-wrap;font-family:monospace;font-size:12px;">{{ cleanupResult }}</div>
                         </div>
                         <div v-if="ttsScanSummary" class="tts-summary">
                             <strong>扫描结果</strong>
@@ -4632,6 +4644,10 @@
                 ttsExportPayload: null,
                 ttsExportFileName: '',
                 ttsScanSummary: null,
+                cleanupRunning: false,
+                cleanupOrphanCount: 0,
+                cleanupDeleted: 0,
+                cleanupResult: '',
                 ttsCopySourceRole: '',
                 ttsCopyTargetRole: '',
                 // 本地存储键名
@@ -6491,6 +6507,57 @@
                     this.ttsGenerationStatus = `生成失败：${message} 请检查连接设置。`;
                 } finally {
                     this.ttsGenerationRunning = false;
+                }
+            },
+
+            async runCleanupOrphans(doDelete) {
+                if (this.cleanupRunning) return;
+                if (window.location.protocol !== 'http:' || window.location.hostname !== '127.0.0.1') {
+                    this.cleanupResult = '请先运行 local_server.py 并通过 127.0.0.1 打开编辑器。';
+                    return;
+                }
+                const req = [this.r2AccountId, this.r2AccessKeyId, this.r2SecretAccessKey, this.r2BucketName, this.r2PublicBaseUrl];
+                if (req.some(v => !v || !v.trim())) {
+                    this.cleanupResult = '请先在 R2 设置里填好所有字段并保存。';
+                    return;
+                }
+                this.cleanupRunning = true;
+                this.cleanupResult = doDelete ? '正在扫描并删除孤儿音频…' : '正在扫描孤儿音频…';
+                this.cleanupOrphanCount = 0;
+                try {
+                    const resp = await fetch('/api/tts/cleanup', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            r2AccountId: this.r2AccountId.trim(),
+                            r2AccessKeyId: this.r2AccessKeyId.trim(),
+                            r2SecretAccessKey: this.r2SecretAccessKey.trim(),
+                            r2BucketName: this.r2BucketName.trim(),
+                            r2EndpointUrl: (this.r2EndpointUrl || '').trim(),
+                            r2PublicBaseUrl: this.r2PublicBaseUrl.trim(),
+                            minAgeDays: 30,
+                            doDelete,
+                            confirmed: doDelete,
+                        }),
+                    });
+                    const data = await resp.json();
+                    if (!resp.ok) { this.cleanupResult = `错误：${data.error || '未知'}`; return; }
+                    const out = ((data.stdout || '') + '\n' + (data.stderr || '')).trim();
+                    const m1 = out.match(/共找到\s+(\d+)\s+个孤儿/);
+                    const m2 = out.match(/已删除\s+(\d+)\s+个/);
+                    this.cleanupOrphanCount = m1 ? parseInt(m1[1], 10) : 0;
+                    this.cleanupDeleted = m2 ? parseInt(m2[1], 10) : 0;
+                    this.cleanupResult = doDelete
+                        ? `扫描到 ${this.cleanupOrphanCount} 个孤儿，已删除 ${this.cleanupDeleted} 个。\n${out}`
+                        : `预览结果：扫描到 ${this.cleanupOrphanCount} 个孤儿（超过 30 天未被引用）。\n${out}`;
+                } catch (err) {
+                    this.cleanupResult = `执行失败：${err.message}`;
+                } finally { this.cleanupRunning = false; }
+            },
+
+            confirmDeleteOrphans() {
+                if (confirm(`确认删除 ${this.cleanupOrphanCount} 个孤儿音频？此操作不可恢复。`)) {
+                    this.runCleanupOrphans(true);
                 }
             },
 
