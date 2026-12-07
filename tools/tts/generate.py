@@ -40,6 +40,7 @@ _configure_stdio_encoding()
 
 
 ENGINE_VERSION = "google-cloud-tts-v1"
+FISH_ENGINE_VERSION = "fish-audio-s3-pro-free"
 AUDIO_ENCODING = "MP3"
 MAX_TEXT_BYTES = 4500
 MAX_SENTENCE_CHARS = 80
@@ -65,18 +66,30 @@ def js_number(value: Any) -> int | float:
 
 def normalize_voice(voice: dict[str, Any]) -> dict[str, Any]:
     try:
+        engine = "fish" if voice.get("engine") == "fish" else "google"
         normalized = {
-            "voiceName": str(voice["voiceName"]),
-            "languageCode": str(voice["languageCode"]),
+            "engine": engine,
             "speakingRate": js_number(voice["speakingRate"]),
-            "pitch": js_number(voice["pitch"]),
-            "volumeGainDb": js_number(voice["volumeGainDb"]),
-            "pitchSupported": voice.get("pitchSupported") is not False,
         }
+        if engine == "fish":
+            normalized["referenceId"] = str(voice.get("referenceId", "")).strip()
+            if not normalized["referenceId"]:
+                raise TtsError("Fish Audio 任务必须指定 referenceId。")
+            normalized["voiceName"] = str(voice.get("voiceName", ""))
+            normalized["languageCode"] = ""
+            normalized["pitch"] = 0
+            normalized["volumeGainDb"] = 1.0
+            normalized["pitchSupported"] = False
+        else:
+            normalized["voiceName"] = str(voice["voiceName"])
+            normalized["languageCode"] = str(voice["languageCode"])
+            normalized["pitch"] = js_number(voice["pitch"])
+            normalized["volumeGainDb"] = js_number(voice["volumeGainDb"])
+            normalized["pitchSupported"] = voice.get("pitchSupported") is not False
     except (KeyError, TypeError, ValueError) as error:
         raise TtsError(f"任务缺少有效的语音配置：{error}") from None
-    if not normalized["voiceName"] or not normalized["languageCode"]:
-        raise TtsError("任务必须指定音色和语言代码。")
+    if engine == "google" and (not normalized["voiceName"] or not normalized["languageCode"]):
+        raise TtsError("Google TTS 任务必须指定音色和语言代码。")
     return normalized
 
 
@@ -86,19 +99,30 @@ def content_hash(
     regeneration_id: str | None = None,
 ) -> str:
     voice = normalize_voice(voice)
-    payload = {
-        "text": normalize_text(text),
-        "voiceName": voice["voiceName"],
-        "languageCode": voice["languageCode"],
-        "speakingRate": voice["speakingRate"],
-    }
-    if voice["pitchSupported"]:
-        payload["pitch"] = voice["pitch"]
+    if voice["engine"] == "fish":
+        payload = {
+            "text": normalize_text(text),
+            "engine": "fish",
+            "referenceId": voice["referenceId"],
+            "speakingRate": voice["speakingRate"],
+            "model": "s3-pro-free",
+            "audioEncoding": AUDIO_ENCODING,
+            "engineVersion": FISH_ENGINE_VERSION,
+        }
     else:
-        payload["pitchSupported"] = False
-    payload["volumeGainDb"] = voice["volumeGainDb"]
-    payload["audioEncoding"] = AUDIO_ENCODING
-    payload["engineVersion"] = ENGINE_VERSION
+        payload = {
+            "text": normalize_text(text),
+            "voiceName": voice["voiceName"],
+            "languageCode": voice["languageCode"],
+            "speakingRate": voice["speakingRate"],
+        }
+        if voice["pitchSupported"]:
+            payload["pitch"] = voice["pitch"]
+        else:
+            payload["pitchSupported"] = False
+        payload["volumeGainDb"] = voice["volumeGainDb"]
+        payload["audioEncoding"] = AUDIO_ENCODING
+        payload["engineVersion"] = ENGINE_VERSION
     if regeneration_id is not None:
         if not isinstance(regeneration_id, str) or not regeneration_id.strip():
             raise TtsError("任务的 regenerationId 必须是非空字符串。")
@@ -279,7 +303,48 @@ def _google_request(api_key: str, payload: dict[str, Any], timeout: int = 60) ->
             ) from None
 
 
+def _fish_request(api_key: str, payload: dict[str, Any], timeout: int = 120) -> bytes:
+    endpoint = "https://api.fish.audio/v1/tts"
+    request = urllib.request.Request(
+        endpoint,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    for attempt in range(GOOGLE_REQUEST_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            body = error.read().decode("utf-8", errors="replace")
+            detail = body[:300]
+            raise TtsError(f"Fish Audio 返回 HTTP {error.code}：{detail}") from None
+        except (http.client.HTTPException, OSError) as error:
+            if attempt + 1 < GOOGLE_REQUEST_ATTEMPTS:
+                time.sleep(2 ** attempt)
+                continue
+            raise TtsError(f"Fish Audio 传输失败：{error}") from None
+
 def synthesize_piece(text: str, voice: dict[str, Any], api_key: str) -> bytes:
+    if voice["engine"] == "fish":
+        try:
+            audio = _fish_request(api_key, {
+                "text": text,
+                "reference_id": voice["referenceId"],
+                "format": "mp3",
+                "speed_factor": voice["speakingRate"],
+                "model": "s3-pro-free",
+            })
+        except TtsError as error:
+            raise TtsError(f"Fish Audio 失败：{error}") from None
+        if not audio:
+            raise TtsError("Fish Audio 返回了空音频。")
+        return audio
+
+    # Google TTS（原逻辑）
     audio_config = {
         "audioEncoding": AUDIO_ENCODING,
         "speakingRate": voice["speakingRate"],
@@ -579,8 +644,8 @@ def read_tasks(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         raise TtsError(f"无法读取任务文件 {path}：{error}") from None
     if not isinstance(payload, dict) or payload.get("schemaVersion") != 1:
         raise TtsError("不支持的生成任务格式；请从日志编辑器重新导出。")
-    if payload.get("engineVersion") != ENGINE_VERSION or payload.get("audioEncoding") != AUDIO_ENCODING:
-        raise TtsError("任务中的 TTS 引擎或音频格式与当前生成脚本不一致。")
+    if payload.get("audioEncoding") != AUDIO_ENCODING:
+        raise TtsError("任务中的音频格式与当前生成脚本不一致。")
     tasks = payload.get("tasks")
     if not isinstance(tasks, list):
         raise TtsError("任务文件中缺少 tasks 列表。")
@@ -644,9 +709,15 @@ def run(args: argparse.Namespace) -> int:
         return 0
 
     print(f"待处理任务：{len(missing)} 个。", flush=True)
-    api_key = os.environ.get("GOOGLE_TTS_API_KEY", "").strip()
-    if missing and not api_key:
-        raise TtsError("请通过环境变量 GOOGLE_TTS_API_KEY 设置 Google TTS API Key。")
+    google_api_key = os.environ.get("GOOGLE_TTS_API_KEY", "").strip()
+    fish_api_key = os.environ.get("FISH_AUDIO_API_KEY", "").strip()
+    if missing:
+        needs_google = any(t["voice"]["engine"] == "google" for t in missing)
+        needs_fish = any(t["voice"]["engine"] == "fish" for t in missing)
+        if needs_google and not google_api_key:
+            raise TtsError("请通过环境变量 GOOGLE_TTS_API_KEY 设置 Google TTS API Key。")
+        if needs_fish and not fish_api_key:
+            raise TtsError("请通过环境变量 FISH_AUDIO_API_KEY 设置 Fish Audio API Key。")
 
     current_usage = month_usage(manifest, month, preview_characters)
     print(f"TTS_PROGRESS 0/{len(missing)}", flush=True)
@@ -655,7 +726,8 @@ def run(args: argparse.Namespace) -> int:
         audio_path = output_directory / object_key
         if not audio_path.exists():
             print(f"[{index}/{len(missing)}] 生成 {task['hash'][:12]}…")
-            synthesize_task(task, api_key, audio_path)
+            key = fish_api_key if task["voice"]["engine"] == "fish" else google_api_key
+            synthesize_task(task, key, audio_path)
         else:
             print(f"[{index}/{len(missing)}] 使用本地音频 {task['hash'][:12]}…")
 

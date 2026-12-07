@@ -177,6 +177,7 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
 
         credentials = {
             "GOOGLE_TTS_API_KEY": payload.get("googleTtsApiKey"),
+            "FISH_AUDIO_API_KEY": payload.get("fishAudioApiKey", ""),
             "R2_ACCOUNT_ID": payload.get("r2AccountId"),
             "R2_ACCESS_KEY_ID": payload.get("r2AccessKeyId"),
             "R2_SECRET_ACCESS_KEY": payload.get("r2SecretAccessKey"),
@@ -193,7 +194,6 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
             return
         credentials = {name: value.strip() for name, value in credentials.items()}
         required_fields = (
-            "GOOGLE_TTS_API_KEY",
             "R2_ACCOUNT_ID",
             "R2_ACCESS_KEY_ID",
             "R2_SECRET_ACCESS_KEY",
@@ -202,7 +202,7 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
         )
         missing_fields = [name for name in required_fields if not credentials[name]]
         if missing_fields:
-            self.send_json(400, {"error": "请填写 Google TTS 与 R2 所需的连接设置。"})
+            self.send_json(400, {"error": "请填写 R2 所需的连接设置。"})
             return
         if not TASK_FILE.is_file():
             self.send_json(400, {"error": "找不到仓库 .tts-output\\tasks.json，请先更新任务清单。"})

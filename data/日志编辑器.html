@@ -3588,7 +3588,9 @@
                                             </span>
                                             <button type="button" class="secondary" style="margin-left:auto;"
                                                 @click="previewTtsVoice(character)"
-                                                :disabled="!ttsConfig.roles[character].voiceName">
+                                                :disabled="ttsConfig.roles[character].engine === 'fish'
+                                                    ? (!ttsConfig.roles[character].referenceId && !ttsConfig.roles[character].fishManualVoiceId)
+                                                    : !ttsConfig.roles[character].voiceName">
                                                 试听
                                             </button>
                                         </div>
@@ -6463,6 +6465,7 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             googleTtsApiKey: this.googleTtsApiKey.trim(),
+                            fishAudioApiKey: this.fishAudioApiKey.trim(),
                             r2AccountId: this.ttsR2Config.accountId,
                             r2AccessKeyId: this.ttsR2Config.accessKeyId,
                             r2SecretAccessKey: this.ttsR2Config.secretAccessKey,
@@ -6651,9 +6654,11 @@
                     ]);
                     if (!r1.ok || !r2.ok) throw new Error('HTTP ' + Math.max(r1.status, r2.status) + '（浏览器可能被 CORS 阻止，需本地服务代理）');
 
+                    const arr1 = await r1.json();
+                    const arr2 = await r2.json();
                     const all = [].concat(
-                        ((await r1.json()).items || []),
-                        ((await r2.json()).items || [])
+                        Array.isArray(arr1) ? arr1 : (arr1.items || []),
+                        Array.isArray(arr2) ? arr2 : (arr2.items || [])
                     );
                     const seen = new Set();
                     this.fishVoiceList = all.filter(v => {
@@ -7108,26 +7113,38 @@
                     throw new Error('当前浏览器不支持安全的 SHA-256 计算，请使用 Edge 等现代浏览器。');
                 }
 
-                const payload = {
-                    text,
-                    voiceName: voice.voiceName,
-                    languageCode: voice.languageCode,
-                    speakingRate: voice.speakingRate
-                };
-                if (voice.pitchSupported === false) {
-                    payload.pitchSupported = false;
+                let payload;
+                if (voice.engine === 'fish') {
+                    payload = {
+                        text,
+                        engine: 'fish',
+                        referenceId: voice.referenceId,
+                        speakingRate: voice.speakingRate,
+                        model: 's3-pro-free',
+                        audioEncoding: 'MP3',
+                        engineVersion: 'fish-audio-s3-pro-free'
+                    };
                 } else {
-                    payload.pitch = voice.pitch;
+                    payload = {
+                        text,
+                        voiceName: voice.voiceName,
+                        languageCode: voice.languageCode,
+                        speakingRate: voice.speakingRate
+                    };
+                    if (voice.pitchSupported === false) {
+                        payload.pitchSupported = false;
+                    } else {
+                        payload.pitch = voice.pitch;
+                    }
+                    payload.volumeGainDb = voice.volumeGainDb;
+                    payload.audioEncoding = 'MP3';
+                    payload.engineVersion = 'google-cloud-tts-v1';
                 }
-                payload.volumeGainDb = voice.volumeGainDb;
-                payload.audioEncoding = 'MP3';
-                payload.engineVersion = 'google-cloud-tts-v1';
                 if (regenerationId) payload.regenerationId = regenerationId;
                 const bytes = new TextEncoder().encode(JSON.stringify(payload));
                 const digest = await window.crypto.subtle.digest('SHA-256', bytes);
                 return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
             },
-
             async scanTtsMessages() {
                 if (this.ttsScanning) return;
                 this.ttsScanning = true;
@@ -7156,6 +7173,7 @@
                         const role = this.ttsConfig.roles[roleName];
                         if (!role || !role.enabled) continue;
 
+                        const engine = role.engine === 'fish' ? 'fish' : 'google';
                         const messageVoiceName = typeof message.ttsVoiceOverride === 'string'
                             ? message.ttsVoiceOverride.trim()
                             : '';
@@ -7168,19 +7186,26 @@
                                 || this.getTtsVoiceLanguageCode(messageVoiceName)
                                 || role.languageCode
                             : role.languageCode;
-                        if (!voiceName || !languageCode) {
-                            missingVoiceRoles.add(roleName);
-                            continue;
+                        const referenceId = engine === 'fish'
+                            ? (role.fishManualVoiceId || role.referenceId || '')
+                            : '';
+                        if (engine === 'fish') {
+                            if (!referenceId) {
+                                missingVoiceRoles.add(roleName);
+                                continue;
+                            }
+                        } else {
+                            if (!voiceName || !languageCode) {
+                                missingVoiceRoles.add(roleName);
+                                continue;
+                            }
                         }
-
                         const channel = this.getTtsMessageChannel(message);
                         if (!this.ttsConfig.includeChat && this.isNonMainChannel(channel)) continue;
 
-                        const engine = role.engine === 'fish' ? 'fish' : 'google';
                         const voice = {
-                            engine,
-                            voiceName,
-                            referenceId: engine === 'fish' ? (role.fishManualVoiceId || role.referenceId || '') : '',
+                            engine,                            voiceName,
+                            referenceId,
                             languageCode,
                             speakingRate: Number(role.speakingRate),
                             pitch: Number(role.pitch),
