@@ -6516,9 +6516,9 @@
                     this.cleanupResult = '请先运行 local_server.py 并通过 127.0.0.1 打开编辑器。';
                     return;
                 }
-                const req = [this.r2AccountId, this.r2AccessKeyId, this.r2SecretAccessKey, this.r2BucketName, this.r2PublicBaseUrl];
+                const req = [this.ttsR2Config.accountId, this.ttsR2Config.accessKeyId, this.ttsR2Config.secretAccessKey, this.ttsR2Config.bucketName];
                 if (req.some(v => !v || !v.trim())) {
-                    this.cleanupResult = '请先在 R2 设置里填好所有字段并保存。';
+                    this.cleanupResult = '请先在 R2 设置里填好 Account ID / Access Key / Secret / Bucket 并保存。';
                     return;
                 }
                 this.cleanupRunning = true;
@@ -6529,12 +6529,12 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            r2AccountId: this.r2AccountId.trim(),
-                            r2AccessKeyId: this.r2AccessKeyId.trim(),
-                            r2SecretAccessKey: this.r2SecretAccessKey.trim(),
-                            r2BucketName: this.r2BucketName.trim(),
-                            r2EndpointUrl: (this.r2EndpointUrl || '').trim(),
-                            r2PublicBaseUrl: this.r2PublicBaseUrl.trim(),
+                            r2AccountId: this.ttsR2Config.accountId.trim(),
+                            r2AccessKeyId: this.ttsR2Config.accessKeyId.trim(),
+                            r2SecretAccessKey: this.ttsR2Config.secretAccessKey.trim(),
+                            r2BucketName: this.ttsR2Config.bucketName.trim(),
+                            r2EndpointUrl: (this.ttsR2Config.endpointUrl || '').trim(),
+                            r2PublicBaseUrl: (this.ttsR2Config.publicBaseUrl || '').trim(),
                             minAgeDays: 30,
                             doDelete,
                             confirmed: doDelete,

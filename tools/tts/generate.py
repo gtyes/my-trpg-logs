@@ -304,30 +304,36 @@ def _google_request(api_key: str, payload: dict[str, Any], timeout: int = 60) ->
 
 
 def _fish_request(api_key: str, payload: dict[str, Any], timeout: int = 120) -> bytes:
+    import requests as requests_lib
     endpoint = "https://api.fish.audio/v1/tts"
-    request = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
     for attempt in range(GOOGLE_REQUEST_ATTEMPTS):
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                return response.read()
-        except urllib.error.HTTPError as error:
-            body = error.read().decode("utf-8", errors="replace")
-            detail = body[:300]
-            raise TtsError(f"Fish Audio 返回 HTTP {error.code}：{detail}") from None
-        except (http.client.HTTPException, OSError) as error:
+            response = requests_lib.post(
+                endpoint,
+                json=payload,
+                headers=headers,
+                timeout=timeout,
+            )
+            if response.status_code == 200:
+                return response.content
+            detail = response.text[:300]
+            raise TtsError(f"Fish Audio 返回 HTTP {response.status_code}：{detail}")
+        except requests_lib.exceptions.ConnectionError as error:
             if attempt + 1 < GOOGLE_REQUEST_ATTEMPTS:
                 time.sleep(2 ** attempt)
                 continue
-            raise TtsError(f"Fish Audio 传输失败：{error}") from None
-
+            raise TtsError(f"Fish Audio 连接失败：{error}") from None
+        except requests_lib.exceptions.Timeout as error:
+            if attempt + 1 < GOOGLE_REQUEST_ATTEMPTS:
+                time.sleep(2 ** attempt)
+                continue
+            raise TtsError(f"Fish Audio 请求超时：{error}") from None
+        except requests_lib.exceptions.RequestException as error:
+            raise TtsError(f"Fish Audio 请求失败：{error}") from None
 def synthesize_piece(text: str, voice: dict[str, Any], api_key: str) -> bytes:
     if voice["engine"] == "fish":
         try:
