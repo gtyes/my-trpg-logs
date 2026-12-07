@@ -286,7 +286,10 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
             "R2_PUBLIC_BASE_URL": payload.get("r2PublicBaseUrl", ""),
         }
         credentials = {k: (v.strip() if isinstance(v, str) else "") for k, v in credentials.items()}
-        missing = [k for k, v in credentials.items() if not v]
+        missing = [
+            k for k in ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET_NAME")
+            if not credentials.get(k)
+        ]
         if missing:
             self.send_json(400, {"error": f"缺少 R2 凭证：{', '.join(missing)}"})
             return
@@ -296,16 +299,18 @@ class LocalTtsHandler(SimpleHTTPRequestHandler):
             self.send_json(400, {"error": "删除操作需要二次确认。"})
             return
         env = os.environ.copy()
-        env.update(credentials)
+        env.update({k: v for k, v in credentials.items() if v})
         env["PYTHONIOENCODING"] = "utf-8"
         cleanup_script = Path(__file__).with_name("cleanup_orphaned_audio.py")
         args = [sys.executable, "-u", str(cleanup_script), "--min-age-days", str(min_age)]
         if do_delete:
             args.append("--delete")
+        stdin_input = f"DELETE {credentials['R2_BUCKET_NAME']}\n" if do_delete else None
         try:
             process = subprocess.run(
                 args, cwd=REPOSITORY_ROOT, env=env,
                 capture_output=True, text=True, timeout=300,
+                input=stdin_input,
             )
         except subprocess.TimeoutExpired:
             self.send_json(504, {"error": "清理脚本执行超时。"})
