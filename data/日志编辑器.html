@@ -1878,7 +1878,7 @@
                             </button>
                             <input ref="editorFileInput" type="file" accept=".json,.html,.htm"
                                 @change="handleEditorFileSelect" style="display: none;">
-                            <button v-if="isEditing" @click="saveChanges" :disabled="!currentFileName" class="success">
+                            <button type="button" v-if="isEditing" @click="saveChanges" :disabled="!currentFileName" class="success">
                                 保存修改
                             </button>
                             <button v-if="isEditing" @click="downloadJson" class="success">
@@ -7116,9 +7116,19 @@
                     if (!config.roles || typeof config.roles !== 'object' || Array.isArray(config.roles)) {
                         throw new Error('配置文件中没有有效的 roles 对象。');
                     }
-                    this.ttsConfig = this.normalizeTtsConfig(config);
+                    const imported = this.normalizeTtsConfig(config);
+                    const existing = this.ttsConfig?.roles || {};
+                    const mergedRoles = { ...existing };
+                    for (const [name, role] of Object.entries(imported.roles)) {
+                        mergedRoles[name] = role;
+                    }
+                    this.ttsConfig = { ...this.ttsConfig, ...imported, roles: mergedRoles };
                     this.syncTtsRoleConfigurations();
-                    this.ttsStatus = `已导入 ${Object.keys(config.roles).length} 个角色的语音配置。`;
+                    const importedNames = Object.keys(imported.roles);
+                    const overwrittenCount = importedNames.filter(n => existing[n]).length;
+                    const addedCount = importedNames.length - overwrittenCount;
+                    const keptCount = Object.keys(existing).filter(n => !imported.roles[n]).length;
+                    this.ttsStatus = `导入 ${importedNames.length} 个角色：覆盖 ${overwrittenCount}，新增 ${addedCount}；保留原有 ${keptCount} 个未受影响。`;
                 } catch (error) {
                     console.error('导入角色语音配置失败:', error);
                     this.ttsStatus = `导入角色语音配置失败：${error.message}`;
