@@ -22343,7 +22343,7 @@
       "icon": null,
       "dice": null,
       "extend": null,
-      "messageImage": null,
+      "messageImage": "https://storage.ccfolia-cdn.net/users/kHHA9H02fTgN201ubbqLFRvxuX12/files/68e5dd596a0a49aeb9bf57965f61194ae080b7fc789fa6978416f50c82ca9420?t=1793957197630",
       "to": null,
       "isChapter": false,
       "nameUseImage": false,
@@ -24295,7 +24295,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 997,
@@ -35365,7 +35372,9 @@
       "bubbleImageOpacity": 1,
       "messageImage": null,
       "ttsHash": "",
-      "ttsAudioUrl": ""
+      "ttsAudioUrl": "",
+      "isChapter": false,
+      "ttsDisabled": false
     },
     {
       "id": 1443,
@@ -35682,7 +35691,14 @@
       "bubbleColor": "#f8f9fa",
       "bubbleOpacity": 0.9,
       "messageImage": null,
-      "isChapter": true
+      "isChapter": true,
+      "nameImage": "",
+      "nameImageSize": "cover",
+      "nameImageOpacity": 1,
+      "bubbleImage": "",
+      "bubbleImageSize": "cover",
+      "bubbleImageOpacity": 1,
+      "ttsDisabled": false
     },
     {
       "id": 1455,
@@ -113574,11 +113590,6 @@
       "enabled": false
     },
     {
-      "name": "Caster",
-      "file": "Caster.json",
-      "enabled": false
-    },
-    {
       "name": "KP",
       "file": "KP.json",
       "enabled": false
@@ -114312,7 +114323,7 @@
     "bubbleImageOpacity": 1
   },
   "meta": {
-    "exportedAt": "2026-12-10T14:01:57.566Z",
+    "exportedAt": "2026-12-11T02:46:35.376Z",
     "totalMessages": 4202,
     "version": "8.0",
     "features": [
