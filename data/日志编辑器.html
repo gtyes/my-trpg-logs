@@ -11070,7 +11070,7 @@ autoImportCharacterColors() {
                         throw new Error('未获得写入文件的权限');
                     }
 
-                    const jsonData = JSON.stringify(this.getExportData(), null, 2);
+                    const jsonData = JSON.stringify(this.getExportData());
                     const writable = await fileHandle.createWritable();
                     try {
                         await writable.write(jsonData);
