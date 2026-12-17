@@ -481,6 +481,21 @@ def new_manifest() -> dict[str, Any]:
     return {"schemaVersion": 1, "entries": {}, "usage": {}}
 
 
+def to_thin_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
+    """把完整 manifest 转为瘦版：entries 里只留 url 和 objectKey。"""
+    thin_entries: dict[str, Any] = {}
+    for hash_key, entry in manifest.get("entries", {}).items():
+        if isinstance(entry, dict):
+            thin_entries[hash_key] = {
+                "url": entry.get("url", ""),
+                "objectKey": entry.get("objectKey", ""),
+            }
+    return {
+        "schemaVersion": manifest.get("schemaVersion", 1),
+        "entries": thin_entries,
+    }
+
+
 def read_manifest(path: Path) -> dict[str, Any]:
     if not path.exists():
         return new_manifest()
@@ -621,7 +636,9 @@ def read_remote_manifest(client: Any, bucket: str) -> dict[str, Any]:
 
 
 def upload_manifest(client: Any, bucket: str, manifest: dict[str, Any]) -> None:
-    body = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    """把完整 manifest 转成瘦版（仅 url + objectKey）后 minify 上传到 R2。"""
+    thin = to_thin_manifest(manifest)
+    body = json.dumps(thin, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     client.put_object(
         Bucket=bucket,
         Key=MANIFEST_OBJECT_KEY,
@@ -763,7 +780,6 @@ def run(args: argparse.Namespace) -> int:
             "audioEncoding": AUDIO_ENCODING,
             "engineVersion": ENGINE_VERSION,
             "generatedAt": generated_at,
-            "textSummary": task["text"][:120],
         }
         current_usage["generatedCharacters"] += task["characterCount"]
         current_usage["generationCount"] += 1
