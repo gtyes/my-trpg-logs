@@ -2230,6 +2230,8 @@
             position: relative;
             left: 0;
             right: 0;
+            width: 100%;
+            height: 100%;
             aspect-ratio: auto;
             background: #000;
         }
