@@ -4717,7 +4717,7 @@
                 const end = Number(this.deleteEndPage);
                 if (isNaN(start) || isNaN(end)) return false;
                 if (start < 1 || end > this.totalPages) return false;
-                if (start > end) return false;
+                if (start > end) return false;  
                 return true;
             },
             // 当前页的起始和结束索引
